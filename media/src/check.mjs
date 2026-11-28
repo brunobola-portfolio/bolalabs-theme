@@ -48,6 +48,7 @@ const CHECKS = {
     ["composer strip", "[data-slot=composer-context-strip]"],
     ["branch chip", '[data-slot=composer-context-strip] [aria-label^="Branch:"]'],
     ["model picker trigger", "[data-chat-provider-model-picker]"],
+    ["composer effort label", "[data-chat-provider-model-picker] [data-composer-control-label]"],
   ],
   folders: [
     ["project folder row", "li[data-testid=sidebar-project-folder]>button[data-sidebar-row]"],
@@ -68,6 +69,7 @@ const CHECKS = {
     ["model picker", "[data-model-picker-content]"],
     ["model picker providers", "[data-model-picker-provider]"],
     ["model picker items", "[data-model-picker-content] [data-slot=combobox-item]"],
+    ["effort levels", "[data-model-picker-effort] [role=radiogroup]>[role=radio][data-effort-level]"],
   ],
   projectPicker: [
     ["command palette", "[data-command-palette]"],
@@ -103,6 +105,9 @@ await page.goto(URL + "/");
 await page.waitForTimeout(2500);
 
 // a thread with usage and context in its details card
+// threads can all be settled: open that group first
+const shelf = page.locator('[data-testid=sidebar-settled-shelf-toggle][aria-expanded=false]');
+if (await shelf.count()) { await shelf.first().click(); await page.waitForTimeout(500); }
 await page.locator("[data-thread-item], [data-testid=sidebar-row-card]").last().click();
 await page.waitForTimeout(2500);
 await run("thread");
