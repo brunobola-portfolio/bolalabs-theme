@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+### Changed
+- **BolaLabs look**: night navy and slate surfaces with the BolaLabs lime accent, in dark and light. Text on lime is
+  navy. Status colours (green, amber, red) stay apart from the lime.
+- **Typography**: IBM Plex Sans and Plex Mono, as on bolalabs.pt, when installed; otherwise Segoe UI Variable and
+  Cascadia Code. Section titles are small mono capitals, and the header badge is a Labs pill with a lime dot.
+- The new thread screen has the bolalabs.pt dotted grid and a soft lime glow, and the project name in the accent.
+
+### Added
+- **Model picker**: the reasoning levels fill like a gauge up to the chosen one (amber from Extra High up, where turns
+  get slow and costly), and a line under them says what the level trades, such as "Balanced · a good default".
+- **Composer**: signal bars before the reasoning level (one to three bars, four amber bars from Extra High up).
+- The active provider in the model picker is underlined in the accent, and favourite stars are filled.
+
 ## [0.7.0] - 2026-11-22
 
 ### Added

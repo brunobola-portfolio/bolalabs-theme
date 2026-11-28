@@ -21,7 +21,7 @@ Guidance for agents working on T3 Code Labs, a T3 Code theme (one JSON file with
 
 ## What a theme can and cannot do
 
-- `css` is capped at 50,000 characters. No `@import`; `url()` only with `data:` or `#id`. Icons are inline SVG masks.
+- `css` is capped at 50,000 characters (`build.py` prints the count; the theme is close to it, so trim before adding). No `@import`; `url()` only with `data:` or `#id`. Icons are inline SVG masks.
 - CSS restyles the DOM that exists. It cannot add data (repo, cost, session) that T3 does not render; prefer turning
   on T3 settings (Thread details → Usage limits / Context window; Advanced → Composer context) and styling those.
 - On the desktop app, context menus are native Electron menus (`desktopBridge.showContextMenu`) and cannot be styled.
@@ -64,7 +64,9 @@ Guidance for agents working on T3 Code Labs, a T3 Code theme (one JSON file with
 - Composer footer: `[data-chat-composer-footer]>div:first-child` (attach button) carries the key hints, shown while
   `[data-chat-composer-surface]` has focus. The text changes with the state: a new thread (`body:has([data-draft-project-trigger])`), a running agent (the footer holds a button labelled `Stop generation` or `Stopping`, or `Steer message` / `Queue message` once there is text), and a queued message (`[aria-label^="Queued message"]`).
 - Model picker: `[data-model-picker-content]` (providers `[data-model-picker-provider]`, models
-  `[data-slot=combobox-item]`), effort `[data-model-picker-effort] [role=radio]`; the hint footer is `::after` on its parent.
+  `[data-slot=combobox-item]`), effort `[data-model-picker-effort] [role=radio]` with `data-effort-level` (Low, Medium,
+  High, Extra High, Max, Ultra); the hint footer is `::after` on its parent. The composer trigger
+  `[data-chat-provider-model-picker]` is labelled `<model>, <level> · <mode>`; its level text is `[data-composer-control-label]`.
 - Command palette: `[data-command-palette]`, rows `[data-slot=command-item]` (`[data-highlighted]`), footer
   `[data-slot=command-footer]`. The project picker that New thread opens (`chat.new`) is the palette with a
   `[aria-label=Back]` button; Ctrl K's palette has none. A theme cannot change what the click does.

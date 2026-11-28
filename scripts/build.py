@@ -27,11 +27,12 @@ def rep(old, new):
 # 1. Header: "T3 Code" + "Labs" badge
 rep('&::before{content:"T3";font-size:14.5px;font-weight:700;letter-spacing:-.02em}'
     '&::after{content:"Clawd";font-size:14.5px;font-weight:500;letter-spacing:-.01em;color:var(--o)}',
-    '&::before{content:"T3 Code";font-size:14.5px;font-weight:650;letter-spacing:-.02em;white-space:nowrap}'
-    '&::after{content:"Labs";font-size:9.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;'
-    'line-height:1;padding:3px 6px 3px;border-radius:5px;color:var(--ot);'
-    'background:color-mix(in srgb,var(--o) 13%,transparent);'
-    'border:1px solid color-mix(in srgb,var(--o) 32%,transparent)}')
+    '&::before{content:"T3 Code";font-size:14.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}'
+    # BolaLabs eyebrow pill: mono caps, a lime dot, a lime hairline
+    '&::after{content:"Labs";font:600 9.5px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;'
+    'padding:3px 7px 3px 15px;border-radius:999px;color:var(--ot);'
+    'background:radial-gradient(circle at 7.5px 50%,var(--o) 2.5px,transparent 3px),color-mix(in srgb,var(--o) 9%,transparent);'
+    'border:1px solid color-mix(in srgb,var(--o) 40%,transparent)}')
 
 
 def icon(body):
@@ -98,7 +99,8 @@ extra = (
 U = 'section[aria-label="Usage limits"] [aria-label$="% left"]'
 X = 'section[aria-label="Context window"] [aria-label$="% used"]'
 def any_pct(base, nums, suffix):
-    return f"{base}:is(" + ",".join(f'[aria-label*=": {n}% {suffix}"]' for n in nums) + ")"
+    # " 5% l" is unique in "Session: 5% left" and "Claude: 5% left, resets…" (" 15% l" has a digit before the 5)
+    return f"{base}:is(" + ",".join(f'[aria-label*=" {n}% {suffix[0]}"]' for n in nums) + ")"
 u_low, u_mid = range(0, 15), range(15, 35)
 x_high, x_mid = range(85, 101), range(65, 85)
 extra += (
@@ -107,20 +109,21 @@ extra += (
     "&>span:nth-child(2){height:5px!important;background:rgba(127,127,127,.16)!important}"
     "&>span:nth-child(2)>span{background:var(--meter)!important;"
     "box-shadow:0 0 8px color-mix(in srgb,var(--meter) 45%,transparent)}"
-    "&>span:last-child{color:var(--meter)!important;font-weight:600!important}}"
-    f"{X}{{--meter:var(--om)}}"
-    f"{any_pct(U, u_mid, 'left')},{any_pct(X, x_mid, 'used')}{{--meter:var(--warn)}}"
-    f"{any_pct(U, u_low, 'left')},{any_pct(X, x_high, 'used')}{{--meter:var(--err)}}"
+    "&>span:last-child{color:var(--mt,var(--meter))!important;font-weight:600!important}}"
+    f"{X}{{--meter:var(--om);--mt:var(--ot)}}"
+    f"{any_pct(U, u_mid, 'left')},{any_pct(X, x_mid, 'used')}{{--meter:var(--warn);--mt:initial}}"
+    f"{any_pct(U, u_low, 'left')},{any_pct(X, x_high, 'used')}{{--meter:var(--err);--mt:initial}}"
     ':is(section[aria-label="Usage limits"],section[aria-label="Context window"])'
     "{border-top:1px solid var(--line)!important}"
 )
 # Thread details card: section eyebrows, "left" on usage values, a clear "add script" affordance.
 D = "[data-thread-details-card]"
+# BolaLabs eyebrow: small mono caps, wide tracking
+EYEBROW = "font:600 10px/1.4 var(--fm)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--mu2)!important"
 extra += (
     f"{D} section[aria-label]>div:first-child:has(>h3){{display:flex!important;min-height:0!important;"
     "margin:0 0 3px!important;padding:2px 10px 0!important}"
-    f"{D} section[aria-label]>div:first-child>h3{{font-size:10.5px!important;font-weight:600!important;"
-    "letter-spacing:.07em;text-transform:uppercase;color:var(--mu2)!important}"
+    f"{D} section[aria-label]>div:first-child>h3{{{EYEBROW}}}"
     f"{U}>span:last-child::after{{content:\" left\";font-weight:400;font-size:11px;color:var(--mu2)}}"
     f"{D} button[aria-label=\"Add project script\"]{{border:1px dashed color-mix(in srgb,var(--mu) 38%,transparent)!important;"
     "border-radius:8px!important;margin-top:4px!important;color:var(--mu)!important;"
@@ -200,11 +203,11 @@ rep('&>div.shrink-0>[aria-label="Add project"]::after{content:"Add project"}'
     '&:hover{color:var(--hi)!important;border-color:rgba(127,127,127,.3)!important}}'
     '&>div.shrink-0>:not([aria-label="New thread"],[aria-label="Add project"]){order:-1}')
 rep('&>div.shrink-0>[aria-label="New thread"]{order:5;margin-top:8px!important;',
-    '&>div.shrink-0>[aria-label="New thread"]{order:5;margin-top:4px!important;--o:#B85A3C;--o2:#A94F33;--o3:#96452C;white-space:nowrap;')
+    '&>div.shrink-0>[aria-label="New thread"]{order:5;margin-top:4px!important;white-space:nowrap;')
 rep('justify-content:center!important;gap:8px!important;background:var(--o)!important;',
     'justify-content:flex-start!important;padding:0 7px 0 12px!important;gap:8px!important;background:var(--o)!important;')
-KEY = ("font-size:11px;font-weight:500;letter-spacing:0;line-height:1;white-space:nowrap;"
-       "color:rgba(255,255,255,.85);background:rgba(0,0,0,.15);padding:4px 6px;border-radius:5px")
+KEY = ("font:500 10.5px/1 var(--fm);letter-spacing:0;white-space:nowrap;"
+       "color:var(--on);background:rgba(2,6,23,.13);padding:4px 5px;border-radius:5px")
 rep('&::after{content:"New chat"}&::before{content:"Ctrl+N";position:absolute;right:12px;top:50%;'
     'transform:translateY(-50%);font-size:11.5px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.8);'
     'background:rgba(0,0,0,.14);padding:2px 6px;border-radius:5px}',
@@ -213,7 +216,7 @@ rep('&::after{content:"New chat"}&::before{content:"Ctrl+N";position:absolute;ri
     f'&::before{{content:"Ctrl N";order:2;margin-left:auto;{KEY}}}'
     '&>span[aria-hidden]{display:inline-flex!important;order:3;position:static!important;width:auto!important;'
     'height:auto!important;translate:none!important;transform:none!important;'
-    f'&::after{{content:"\\21E7  project";{KEY};background:rgba(0,0,0,.1);color:#fff}}}}')
+    f'&::after{{content:"\\21E7 project";{KEY};background:rgba(2,6,23,.08)}}}}')
 
 # Active project filter: the 34px icon becomes a chip above the list: funnel, project name, Clear pill.
 # The name comes from the trigger's label ("Filter threads by project: <name>", or "Projects: <name>" in T3 builds
@@ -320,7 +323,9 @@ extra += (
 MP = "[data-model-picker-content]"
 extra += (
     f"{MP} [data-model-picker-provider] button[aria-pressed=true]{{"
-    "background:color-mix(in srgb,var(--o) 16%,transparent)!important;color:var(--hi)!important;border-radius:8px!important}"
+    "background:color-mix(in srgb,var(--o) 16%,transparent)!important;color:var(--hi)!important;border-radius:8px!important;"
+    "box-shadow:inset 0 -2px 0 var(--o)}"
+    f'{MP} button[aria-label="Remove from favorites"] svg{{color:var(--o)!important;fill:var(--o)!important}}'
     f"{MP} [data-slot=combobox-item]{{border-radius:8px!important;transition:background-color .1s}}"
     f"{MP} [data-slot=combobox-item][data-highlighted]{{background:color-mix(in srgb,var(--o) 12%,transparent)!important}}"
     f"{MP} [data-slot=combobox-item][aria-selected=true]{{color:var(--hi)!important;font-weight:600;"
@@ -329,6 +334,39 @@ extra += (
     f"div:has(>{MP})::after{{content:\"\\2191\\2193  move   \\B7   \\21B5  choose   \\B7   Esc  close   \\B7   Ctrl \\21E7 M  toggle\";"
     "display:block;white-space:pre;padding:7px 14px 8px;font-size:11px;color:var(--mu2);"
     "border-top:1px solid var(--line)}"
+)
+# Reasoning effort, read at a glance. In the picker: the segments up to the chosen level fill like a gauge
+# (warm from Extra High up, where turns get slow and costly) and a caption under them says what the level trades.
+# In the composer: signal bars before the level name. T3 marks each row with data-effort-level, and the trigger's
+# label reads "<model>, <level> · <mode>".
+E = "[data-model-picker-effort]"
+EG = f"{E} [role=radiogroup]"
+EFFORT = {"Low": "Fastest replies \\B7  fewest tokens", "Medium": "Balanced \\B7  a good default",
+          "High": "Thinks longer \\B7  for harder tasks", "Extra High": "Deep reasoning \\B7  slower",
+          "Max": "Maximum depth \\B7  slow, uses the most tokens", "Ultra": "Longest thinking \\B7  use sparingly"}
+HOTLV = ':is([data-effort-level="Extra High"],[data-effort-level=Max],[data-effort-level=Ultra])'
+extra += (
+    f"{E}>div:first-child span:first-child{{{EYEBROW}}}"
+    f"{EG}{{--eg:var(--o);position:relative;margin-bottom:22px!important}}"
+    f"{EG}:has({HOTLV}[aria-checked=true]){{--eg:var(--warn);&>[aria-checked=true]{{color:var(--eg)!important}}}}"
+    f"{EG}:not(:has([data-effort-level=High])){{margin-bottom:4px!important}}"
+    f"{EG}>[role=radio]{{position:static!important}}"
+    f"{EG}>:is([role=radio]:has(~[aria-checked=true]),[aria-checked=true]){{box-shadow:inset 0 -2px 0 var(--eg)!important}}"
+    f"{EG}>[aria-checked=true]::after{{content:var(--ec,\"\");position:absolute;left:2px;top:calc(100% + 6px);"
+    "font-size:11.5px;font-weight:400;white-space:pre;color:var(--mu)}"
+    + "".join(f'[data-effort-level={k if " " not in k else repr(k)}]{{--ec:"{v}"}}' for k, v in EFFORT.items())
+)
+CM = "[data-chat-provider-model-picker]"
+BAR = "linear-gradient(var(--b{0}),var(--b{0})) {1}px 100%/2.5px {2}px no-repeat"
+extra += (
+    f"{CM}{{--q:rgba(127,127,127,.35);--f:var(--ot);--b1:var(--q);--b2:var(--q);--b3:var(--q);--b4:var(--q)}}"
+    f"{CM} [data-composer-control-label]::before{{content:\"\";display:var(--bd,none);width:14px;height:10px;margin-right:5px;"
+    "background:" + ",".join(BAR.format(i + 1, round(i * 3.8, 1), 4 + 2 * i) for i in range(4)) + "}"
+    f'{CM}:is([aria-label*=", Low"],[aria-label*=", Medium"],[aria-label*=", High"]){{--b1:var(--f);--bd:inline-block}}'
+    f'{CM}:is([aria-label*=", Medium"],[aria-label*=", High"]){{--b2:var(--f)}}'
+    f'{CM}[aria-label*=", High"]{{--b3:var(--f)}}'
+    f'{CM}:is([aria-label*=", Extra High"],[aria-label*=", Max"],[aria-label*=", Ultra"]){{--f:var(--warn);--bd:inline-block;'
+    "--b1:var(--f);--b2:var(--f);--b3:var(--f);--b4:var(--f)}"
 )
 
 # Command palette (Ctrl K, and the project picker New chat opens): accent row, and in the project picker a tip
@@ -347,19 +385,101 @@ extra += (
     f"@media (max-width:700px){{{P} [data-slot=command-footer]::after{{display:none}}}}"
 )
 
-# Small things: selection in the accent.
-extra += "::selection{background:color-mix(in srgb,var(--o) 30%,transparent)}"
+# BolaLabs look on the new thread screen: the dotted grid and the lime glow of bolalabs.pt behind the question,
+# and the project name in the accent.
+extra += (
+    "[data-chat-canvas]:has([data-draft-project-trigger])::before{content:\"\";position:absolute;inset:0;z-index:1;pointer-events:none;"
+    "background:radial-gradient(ellipse 34% 26% at 50% 40%,color-mix(in srgb,var(--o) 10%,transparent),transparent 70%),"
+    "radial-gradient(circle,var(--dot) 1px,transparent 1.5px) 0 0/28px 28px;"
+    "-webkit-mask:radial-gradient(ellipse 65% 60% at 50% 42%,#000 25%,transparent 80%)}"
+    "h1:has([data-draft-project-trigger]){font-weight:600!important;letter-spacing:-.025em}"
+    "h1 [data-draft-project-trigger]{color:var(--ot)!important}"
+    # numbers line up
+    ":is([aria-label$=\"% left\"],[aria-label$=\"% used\"],span.tabular-nums,[data-slot=badge]){font-variant-numeric:tabular-nums}"
+    "::selection{background:color-mix(in srgb,var(--o) 30%,transparent)}"
+)
 c = c + extra
 assert c.count("{") == c.count("}"), "unbalanced braces"
+# The accent is lime now: whatever sits on it is ink (--on), not white.
+c = c.replace("color:#fff!important", "color:var(--on)!important").replace("stroke:#fff!important", "stroke:var(--on)!important")
+for old in ("rgba(217,119,87,.6)", "rgba(217,119,87,.15)", "rgba(217,119,87,.14)"):
+    assert old in c, old
+    c = c.replace(old, "rgba(127,197,40," + old[16:])
+c = c.replace("switch-thumb]{background:#fff", "switch-thumb]{background:var(--on)")
+# Clawd's fixed dark greys (composer, code blocks) move to the navy scale.
+for old, new in {"#2A2A2A": "#152033", "#3C3C3C": "#22304A", "#505050": "#33445F", "#1F1F1F": "#0D1526"}.items():
+    assert old in c, old
+    c = c.replace(old, new)
 
-# tokens for both appearances: accent text (ot), context meter (om), chip border (ob), counts (mc), row tint (ro), status
-rep(":root{--sb:", ":root{--ot:#EFA58F;--om:#D97757;--ob:color-mix(in srgb,#D97757 38%,transparent);--mc:#A3A3A3;"
-    "--ro:color-mix(in srgb,#D97757 14%,transparent);--err:#E5644E;--warn:#E0A458;--ok:#6DBE8C;--sb:")
-rep(":root:not(.dark){--pk:", ":root:not(.dark){--ot:#8F3D24;--om:#B5573A;--ob:color-mix(in srgb,#B5573A 80%,transparent);--mc:#5F5E58;"
-    "--err:#B5452F;--warn:#8F5712;--ok:#227A4B;--pk:")
-# quiet text, at AA contrast
-rep("--mu2:#7E7F80", "--mu2:#969696")
-rep("--mu2:#87867F", "--mu2:#6F6E67")
+# Typography: IBM Plex, as on bolalabs.pt, when installed; otherwise Windows 11's Segoe UI Variable and Cascadia.
+rep('body{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;',
+    'body{font-family:var(--fs);')
+
+
+def setvars(block, values):
+    """Rewrite custom properties inside the first `block{...}` rule, adding the ones it lacks."""
+    global c
+    i = c.index(block + "{") + len(block) + 1
+    j = c.index("}", i)
+    props = dict(p.split(":", 1) for p in c[i:j].split(";") if p)
+    props.update(values)
+    c = c[:i] + ";".join(f"{k}:{v}" for k, v in props.items()) + c[j:]
+
+
+# BolaLabs palette (bolalabs.pt): night navy and slate, lime accent. Status colours stay apart from the lime.
+setvars(":root", {
+    "--fs": '"IBM Plex Sans","Segoe UI Variable Text","Segoe UI",ui-sans-serif,system-ui,sans-serif',
+    "--fm": '"IBM Plex Mono","Cascadia Code","Cascadia Mono",ui-monospace,Consolas,monospace',
+    "--o": "#7FC528", "--o2": "#A3E635", "--o3": "#6BAA1F", "--o4": "#A3E635", "--on": "#0B1222",
+    "--ot": "#A3E635", "--om": "#7FC528", "--ob": "color-mix(in srgb,#7FC528 40%,transparent)", "--mc": "#94A3B8",
+    "--ro": "color-mix(in srgb,#7FC528 12%,transparent)", "--err": "#F87171", "--warn": "#FBBF24", "--ok": "#34D399",
+    "--hi": "#F1F5F9", "--hi2": "#fff", "--mu": "#94A3B8", "--mu2": "#8391A7", "--mu3": "#8492A9",
+    "--seg": "#22304A", "--pop": "#152033", "--off": "#22304A", "--offi": "#64748B", "--dot": "rgba(148,163,184,.11)",
+    "--sb": "rgba(148,163,184,.07)", "--sbb": "rgba(148,163,184,.16)", "--sh": "rgba(2,6,23,.55)",
+    "--line": "rgba(148,163,184,.14)",
+})
+setvars(":root:not(.dark)", {
+    "--o2": "#8FD13A", "--o3": "#6BAA1F", "--o4": "#3F6212", "--pk": "#3F6212",
+    "--ot": "#3F6212", "--om": "#65A30D", "--ob": "color-mix(in srgb,#65A30D 75%,transparent)", "--mc": "#475569",
+    "--ro": "color-mix(in srgb,#7FC528 18%,transparent)", "--err": "#B91C1C", "--warn": "#A16207", "--ok": "#047857",
+    "--sb": "#fff", "--sbb": "#E2E8F0", "--sh": "rgba(15,23,42,.1)", "--cb": "#E2E8F0",
+    "--csh": "0 1px 3px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.05)",
+    "--hi": "#0F172A", "--hi2": "#0F172A", "--mu": "#475569", "--mu2": "#5B6B82", "--mu3": "#5B6B82",
+    "--seg": "#fff", "--pop": "#fff", "--off": "#E2E8F0", "--offi": "#94A3B8", "--dot": "rgba(15,23,42,.09)",
+    "--line": "rgba(15,23,42,.09)",
+})
+
+DARK = dict(
+    canvas="#0B1220", chrome="#0D1526", toolbar="#0B1220", toolbarForeground="#CBD5E1", toolbarBorder="#17223A",
+    toolbarControl="#131C30", toolbarControlForeground="#CBD5E1", toolbarControlHover="#1A2540", surface="#111A2C",
+    surfaceRaised="#152033", surfaceOverlay="#152033", text="#E2E8F0", textMuted="#94A3B8", border="#1E2A40",
+    input="#172238", focus="#7FC528", accent="#7FC528", accentForeground="#0B1222", secondary="#1A2540",
+    secondaryForeground="#E2E8F0", muted="#101929", mutedForeground="#94A3B8", placeholder="#64748B",
+    secondaryLabel="#8492A9", iconMuted="#8492A9", accentSurface="#172338", accentSurfaceForeground="#A3E635",
+    messageSurface="#142034", messageForeground="#E2E8F0", messageAction="#7FC528", messageActionForeground="#0B1222",
+    messageActionHover="#A3E635", codeBackground="#0D1526", codeForeground="#CBD5E1", sidebar="#0D1526",
+    sidebarForeground="#E2E8F0", sidebarMutedForeground="#8492A9", sidebarControlSurface="#141E32",
+    sidebarRowHover="#131D31", sidebarRowActive="#19253D", sidebarRowSelected="#19253D", sidebarBorder="#16213A",
+    terminalBackground="#0B1220", terminalForeground="#CBD5E1", terminalCursor="#A3E635", terminalSelection="#2B3D1E",
+    error="#F87171", warning="#FBBF24", searchMatchBackground="#3A5218", searchMatchForeground="#FFFFFF",
+    searchMatchActiveBackground="#7FC528", searchMatchActiveForeground="#0B1222")
+LIGHT = dict(
+    canvas="#F8FAFC", chrome="#F1F5F9", toolbar="#F8FAFC", toolbarForeground="#334155", toolbarBorder="#E2E8F0",
+    toolbarControl="#FFFFFF", toolbarControlForeground="#334155", toolbarControlHover="#EDF1F6", surface="#FFFFFF",
+    surfaceRaised="#FFFFFF", surfaceOverlay="#FFFFFF", text="#0F172A", textMuted="#475569", border="#E2E8F0",
+    input="#FFFFFF", focus="#65A30D", accent="#7FC528", accentForeground="#0B1222", secondary="#EEF2F6",
+    secondaryForeground="#1E293B", muted="#F1F5F9", mutedForeground="#475569", placeholder="#8A97AA",
+    secondaryLabel="#5B6B82", iconMuted="#64748B", accentSurface="#EEF5E3", accentSurfaceForeground="#3F6212",
+    messageSurface="#F1F5F9", messageForeground="#0F172A", messageAction="#7FC528", messageActionForeground="#0B1222",
+    messageActionHover="#6DB31F", codeBackground="#F1F5F9", codeForeground="#1E293B", sidebar="#F1F5F9",
+    sidebarForeground="#1E293B", sidebarMutedForeground="#5B6B82", sidebarControlSurface="#E8EDF3",
+    sidebarRowHover="#E8EDF3", sidebarRowActive="#E2E8F0", sidebarRowSelected="#E2E8F0", sidebarBorder="#E2E8F0",
+    terminalBackground="#F1F5F9", terminalForeground="#1E293B", terminalCursor="#4D7C0F", terminalSelection="#D9F0B8",
+    error="#B91C1C", warning="#A16207", searchMatchBackground="#D9F0B8", searchMatchForeground="#0F172A",
+    searchMatchActiveBackground="#7FC528", searchMatchActiveForeground="#0B1222")
+assert set(DARK) == set(t["colors"]) == set(LIGHT) == set(t["variants"]["light"]), "palette keys drifted"
+t["colors"], t["variants"]["light"] = DARK, LIGHT
+t["canvas"], t["accent"] = DARK["canvas"], DARK["accent"]
 
 t["name"] = "T3 Code Labs"
 t["css"] = c
