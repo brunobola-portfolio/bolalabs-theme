@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-11-29
+
 ### Changed
 - **BolaLabs look**: night navy and slate surfaces with the BolaLabs lime accent, in dark and light. Text on lime is
   navy. Status colours (green, amber, red) stay apart from the lime.
