@@ -1,14 +1,15 @@
 {
-  "name": "t3-code-labs-media",
+  "name": "bolalabs-theme-media",
   "private": true,
   "type": "module",
-  "description": "Renders the README media and launch film for T3 Code Labs from a demo T3 Code instance.",
+  "description": "Renders the README media and launch film for the BolaLabs theme from a demo T3 Code instance.",
   "scripts": {
     "capture": "node capture.mjs",
     "film": "node film.mjs",
     "audio": "node audio.mjs",
     "check": "node check.mjs",
-    "all": "node capture.mjs && node audio.mjs && node film.mjs && node gifs.mjs"
+    "social": "node social.mjs",
+    "all": "node capture.mjs && node audio.mjs && node film.mjs && node gifs.mjs && node social.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.65.1"

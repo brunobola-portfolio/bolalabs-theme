@@ -1,16 +1,18 @@
-# T3 Code Labs
+# BolaLabs
 
-Um tema premium para o [T3 Code](https://github.com/pingdotgg/t3code), pensado para dar mais visibilidade ao uso e ao contexto. Um só ficheiro, sem fork.
+Um tema calmo para o [T3 Code](https://github.com/pingdotgg/t3code), com superfícies discretas e cor só onde diz alguma coisa. O estado das conversas, os limites de uso e a janela de contexto leem-se de relance, num só ficheiro e sem fork.
 
 **Tema não oficial.** Sem ligação à T3 Tools, Inc., nem aprovado ou mantido por ela. "T3 Code" é uma marca da T3 Tools, Inc.
 
-[![Release](https://img.shields.io/github/v/release/brunobola-portfolio/t3-code-labs?color=7FC528&label=release)](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-34D399)](LICENSE) [![T3 Code theme](https://img.shields.io/badge/T3%20Code-theme-0B1220)](https://github.com/pingdotgg/t3code)
+[![Release](https://img.shields.io/github/v/release/brunobola-portfolio/bolalabs-theme?color=7FC528&label=release)](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-34D399)](LICENSE) [![T3 Code theme](https://img.shields.io/badge/T3%20Code-theme-0B1220)](https://github.com/pingdotgg/t3code)
 
 [English](README.md)
 
-[![T3 Code Labs: ver o filme de apresentação](media/poster.png)](media/t3-code-labs-film.mp4)
+> **Novo nome.** Este tema chamava-se T3 Code Labs até à v0.9.0. Se o tinhas instalado, instala o `bolalabs.json` e escolhe **BolaLabs** uma vez em **Settings → Appearance**. Os links de download antigos continuam a funcionar, por agora.
 
-O T3 Code Labs mantém o nome T3 Code e acrescenta um pequeno selo **Labs**. Dá à app o visual BolaLabs (azul-noite, ardósia e verde-lima, com a letra IBM Plex), uma barra lateral e uma caixa de texto mais limpas, indicadores de uso e de contexto com cores, e níveis de raciocínio que se leem de relance.
+[![BolaLabs: ver o filme de apresentação](media/poster.png)](media/bolalabs-film.mp4)
+
+O BolaLabs dá ao T3 Code o visual BolaLabs: azul-noite e ardósia, a letra IBM Plex e um verde-lima usado com moderação. A cor fica para o que precisa da tua atenção: o estado das conversas, os indicadores de uso e de contexto e os níveis de raciocínio.
 
 ## O que muda
 
@@ -18,7 +20,7 @@ O T3 Code Labs mantém o nome T3 Code e acrescenta um pequeno selo **Labs**. Dá
 - Azul-noite e ardósia no modo escuro, ardósia clara no modo claro, com o verde-lima da BolaLabs como cor de destaque. O texto sobre o verde é azul-escuro, e o verde, o âmbar e o vermelho dos indicadores distinguem-se do verde-lima.
 - Superfícies calmas: preenchimentos suaves em vez de contornos, linhas finas e discretas, e cor só onde tem significado (estado, limites, contexto, a escolha atual).
 - IBM Plex Sans e Plex Mono, a letra da BolaLabs, se estiverem instaladas; senão, Segoe UI Variable e Cascadia Code. Os títulos das secções são maiúsculas pequenas em letra mono.
-- Cabeçalho "T3 Code" com a etiqueta **Labs**.
+- Cabeçalho "T3 Code" com um pequeno selo **Labs**; o ponto dele é o farol da barra lateral (ver Observabilidade).
 - O ecrã de conversa nova tem uma grelha de pontos e um brilho verde suave atrás da pergunta, e o nome do projeto na cor de destaque.
 - Cabeçalho da barra lateral compacto: pesquisa, Projects e Add project numa só linha e, por baixo, **New chat…** com os atalhos ao lado. Um clique ou **Ctrl N** abre o seletor de projetos do T3 (Enter escolhe o atual); **⇧ project** (Shift+clique ou Ctrl+Shift+N) cria logo a conversa no projeto atual.
 - Quando a barra lateral agrupa as conversas por projeto, cada pasta mostra um botão **New** ao passar o rato: um clique abre logo uma conversa nesse projeto, sem seletor.
@@ -27,7 +29,7 @@ O T3 Code Labs mantém o nome T3 Code e acrescenta um pequeno selo **Labs**. Dá
 - Um filtro de projeto ativo passa a ser uma etiqueta com o nome do projeto e um botão **✕ Clear**: vê-se que há um filtro e tira-se sem procurar "All projects" na lista. Carrega em Clear e larga; se o seletor ficar aberto, clica em Clear outra vez.
 - O projeto no breadcrumb mostra um **+** ao passar o rato: um clique abre uma conversa nova nesse projeto.
 - Conversas em duas linhas, título "Recents" e secções Working / Settled mais arrumadas.
-- Seletor de modelos numa só coluna, com o fornecedor ativo sublinhado, as estrelas dos favoritos preenchidas, o modelo sob o rato na cor de destaque, e um rodapé com as teclas (↑↓ mover, ↵ escolher, Esc fechar, Ctrl+Shift+M abrir/fechar).
+- Seletor de modelos numa só coluna, com o fornecedor ativo realçado, as estrelas dos favoritos preenchidas, o modelo sob o rato na cor de destaque, e um rodapé com as teclas (↑↓ mover, ↵ escolher, Esc fechar, Ctrl+Shift+M abrir/fechar).
 - Menus de contexto mais arredondados e suaves, com a cor de destaque ao passar o rato. O menu de seleção múltipla ganha ícones (Settle, Snooze, Regenerate titles, Mark unread, Delete) quando o T3 Code o desenha em HTML.
 
 **Observabilidade**
@@ -46,9 +48,9 @@ O T3 Code Labs mantém o nome T3 Code e acrescenta um pequeno selo **Labs**. Dá
 
 | Menus (web) | Antes → depois | Escuro ↔ claro |
 | --- | --- | --- |
-| ![Menu de seleção múltipla com ícones](media/menu.gif) | ![Transição do T3 Code original para o T3 Code Labs](media/before-after.gif) | ![Modos escuro e claro](media/dark-light.gif) |
+| ![Menu de seleção múltipla com ícones](media/menu.gif) | ![Transição do T3 Code original para o BolaLabs](media/before-after.gif) | ![Modos escuro e claro](media/dark-light.gif) |
 
-**Antes e depois** (T3 Code original à esquerda, T3 Code Labs à direita)
+**Antes e depois** (T3 Code original à esquerda, BolaLabs à direita)
 
 ![Antes e depois](media/before-after.png)
 
@@ -72,22 +74,22 @@ O T3 Code Labs mantém o nome T3 Code e acrescenta um pequeno selo **Labs**. Dá
 
 ![Estado das conversas antes e depois](media/thread-states.png)
 
-[Ver o filme de apresentação](media/t3-code-labs-film.mp4) (66 s, com som). Toda a interface que aparece é a web app real do T3 Code a correr numa instância de demonstração, montada em HTML; a música e os efeitos sonoros são sintetizados de raiz em cerca de 200 linhas de JavaScript. A [transição antes/depois](media/before-after.mp4) também existe como clip curto. Todos os media usam dados fictícios e podem ser gerados de novo com os scripts em [`media/src`](media/src/README.md).
+[Ver o filme de apresentação](media/bolalabs-film.mp4) (66 s, com som). Toda a interface que aparece é a web app real do T3 Code a correr numa instância de demonstração, montada em HTML; a música e os efeitos sonoros são sintetizados de raiz em cerca de 200 linhas de JavaScript. A [transição antes/depois](media/before-after.mp4) também existe como clip curto. Todos os media usam dados fictícios e podem ser gerados de novo com os scripts em [`media/src`](media/src/README.md).
 
 ## Instalar
 
 **Com a linha de comandos do T3** (publica o tema e muda o T3 Code para ele):
 
 ```sh
-curl -LO https://github.com/brunobola-portfolio/t3-code-labs/releases/latest/download/t3-code-labs.json
-t3 theme set ./t3-code-labs.json
+curl -LO https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json
+t3 theme set ./bolalabs.json
 ```
 
-**Ou à mão:** descarrega o [`t3-code-labs.json`](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest/download/t3-code-labs.json) da [última versão](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest). No T3 Code abre **Settings → Appearance → Add theme**, arrasta o ficheiro (ou cola-o em **Theme JSON**) e escolhe **T3 Code Labs**.
+**Ou à mão:** descarrega o [`bolalabs.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json) da [última versão](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest). No T3 Code abre **Settings → Appearance → Add theme**, arrasta o ficheiro (ou cola-o em **Theme JSON**) e escolhe **BolaLabs**.
 
 Inclui modo escuro e claro.
 
-**Só as cores?** O [`t3-code-labs-palette.json`](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest/download/t3-code-labs-palette.json) é um tema irmão, **T3 Code Labs Palette**: o azul-noite, o ardósia e o lima da BolaLabs e a letra IBM Plex sobre o T3 Code original, sem mudar o layout. Instala-se da mesma forma.
+**Só as cores?** O [`bolalabs-palette.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs-palette.json) é um tema irmão, **BolaLabs Palette**: o azul-noite, o ardósia e o lima da BolaLabs e a letra IBM Plex sobre o T3 Code original, sem mudar o layout. Instala-se da mesma forma.
 
 ### Definições recomendadas
 
@@ -104,11 +106,11 @@ Para custos por modelo, tokens e poupança de cache, abre a página de uso do T3
 - Na app de desktop, os menus de clique direito são menus nativos do sistema e um tema não os consegue alterar. Os ícones aparecem quando o T3 Code corre no browser. Tudo o resto (barra lateral, caixa de texto, seletor de modelos, indicadores, página Usage) fica igual no desktop e na web.
 - Um tema é só CSS, por isso o Clear usa o seletor de projetos do próprio T3: abre debaixo do rato e a escolha faz-se ao largar. Com o rato totalmente parado, ou em ecrã tátil, precisa de um segundo clique. A etiqueta só aparece com o T3 Code em inglês; noutras línguas o filtro mantém o ícone.
 - As dicas de teclado mostram os atalhos predefinidos do T3 Code (com nomes de teclas de Windows e Linux). Se os mudaste, as dicas não sabem.
-- O aspeto interno do T3 Code pode mudar entre versões. O tema usa os seletores estáveis do T3 sempre que possível; se algo ficar estranho depois de uma atualização, [abre uma issue](https://github.com/brunobola-portfolio/t3-code-labs/issues).
+- O aspeto interno do T3 Code pode mudar entre versões. O tema usa os seletores estáveis do T3 sempre que possível; se algo ficar estranho depois de uma atualização, [abre uma issue](https://github.com/brunobola-portfolio/bolalabs-theme/issues).
 
 ## Gerar a partir do código
 
-O `t3-code-labs.json` é gerado. Edita `scripts/build.py` (ou `src/base.json`) e corre:
+O `bolalabs.json` é gerado. Edita `scripts/build.py` (ou `src/base.json`) e corre:
 
 ```sh
 python scripts/build.py
@@ -116,7 +118,7 @@ python scripts/build.py
 
 ## Apoiar
 
-Se o T3 Code Labs te torna o dia um pouco melhor, podes [pagar-me um café no Ko-fi](https://ko-fi.com/brunobola) ou no [Buy Me a Coffee](https://buymeacoffee.com/brunobola). Estrelas e issues também ajudam.
+Se o BolaLabs te torna o dia um pouco melhor, podes [pagar-me um café no Ko-fi](https://ko-fi.com/brunobola) ou no [Buy Me a Coffee](https://buymeacoffee.com/brunobola). Estrelas e issues também ajudam.
 
 ## Créditos
 

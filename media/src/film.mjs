@@ -1,6 +1,6 @@
 // Renders film.html frame by frame and encodes the launch film with the synthesized soundtrack.
 //
-//   node film.mjs                 -> ../t3-code-labs-film.mp4 (1080p30, H.264 + AAC)
+//   node film.mjs                 -> ../bolalabs-film.mp4 (1080p30, H.264 + AAC)
 //   node film.mjs --stills 2,9,17 -> out/preview-<t>.png only (quick check of single moments)
 import { chromium } from "playwright-core";
 import { createServer } from "node:http";
@@ -56,7 +56,7 @@ async function main() {
     await close();
     return;
   }
-  const out = join(MEDIA, "t3-code-labs-film.mp4");
+  const out = join(MEDIA, "bolalabs-film.mp4");
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error",
     "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "png", "-i", "-",
     "-i", join(HERE, "out", "soundtrack.wav"),

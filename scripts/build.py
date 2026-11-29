@@ -1,10 +1,10 @@
-"""Build t3-code-labs.json from src/base.json.
+"""Build bolalabs.json (and bolalabs-palette.json) from src/base.json.
 
 src/base.json is T3 Clawd (MIT, rohit3a/t3-clawd) with the ⌘N label changed to Ctrl+N.
 This script layers the Labs changes on top and writes the theme file at the repo root.
 
-    python scripts/build.py            # writes ./t3-code-labs.json
-    t3 theme set ./t3-code-labs.json   # publishes it and switches T3 Code to it
+    python scripts/build.py        # writes ./bolalabs.json and ./bolalabs-palette.json
+    t3 theme set ./bolalabs.json   # publishes it and switches T3 Code to it
 """
 import json
 import sys
@@ -13,7 +13,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "src" / "base.json"
-dst = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "t3-code-labs.json"
+dst = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "bolalabs.json"
 t = json.load(open(src, encoding="utf-8"))
 c = t["css"]
 
@@ -533,7 +533,8 @@ assert set(DARK) == set(t["colors"]) == set(LIGHT) == set(t["variants"]["light"]
 t["colors"], t["variants"]["light"] = DARK, LIGHT
 t["canvas"], t["accent"] = DARK["canvas"], DARK["accent"]
 
-t["name"] = "T3 Code Labs"
+# The name sets the theme id (bolalabs). It matches the built-in id in Blabs, which ships this same file.
+t["name"] = "BolaLabs"
 t["css"] = c
 assert len(c) <= 50000, len(c)
 with open(dst, "w", encoding="utf-8") as f:
@@ -542,9 +543,9 @@ print("css chars", len(c))
 
 # Sibling theme: the BolaLabs palette and type on stock T3 Code, with no layout changes.
 p = {k: t[k] for k in ("version", "appearance", "canvas", "accent", "colors", "variants")}
-p["name"] = "T3 Code Labs Palette"
+p["name"] = "BolaLabs Palette"
 p["css"] = ('body{font-family:"IBM Plex Sans","Segoe UI Variable Text","Segoe UI",ui-sans-serif,system-ui,sans-serif}'
             "::selection{background:color-mix(in srgb,#7FC528 30%,transparent)}")
-with open(dst.with_name("t3-code-labs-palette.json"), "w", encoding="utf-8") as f:
+with open(dst.with_name("bolalabs-palette.json"), "w", encoding="utf-8") as f:
     json.dump({"version": p.pop("version"), "name": p.pop("name"), **p}, f, ensure_ascii=False, indent=2)
 print("palette written")

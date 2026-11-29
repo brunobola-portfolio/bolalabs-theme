@@ -9,9 +9,10 @@ launch film. The UI in every frame is the real T3 Code web app, running on a **d
 | `timeline.mjs` | Scene timing shared by the picture and the music. |
 | `audio.mjs` | Synthesizes the soundtrack (pad, arpeggio, bass, soft drums, UI sound effects) into `out/soundtrack.wav`. |
 | `film.html` | The compositor: draws the captured frames, titles and transitions for any time `t`, plus the poster and before/after layouts. |
-| `film.mjs` | Renders `film.html` frame by frame and encodes `../t3-code-labs-film.mp4` (1080p30, H.264 + AAC). `--stills 2,9,17` previews single moments. |
+| `film.mjs` | Renders `film.html` frame by frame and encodes `../bolalabs-film.mp4` (1080p30, H.264 + AAC). `--stills 2,9,17` previews single moments. |
 | `check.mjs` | `npm run check`: opens the demo and confirms every selector the theme relies on still matches (exit code 1 if not). Run it after each T3 Code update. |
 | `gifs.mjs` | Writes `../poster.png`, `../before-after.png`, `../usage-limits.png`, `../composer-picker.png`, `../new-thread.png`, `../project-filter.png`, `../thread-states.png`, `../before-after.mp4` and the GIFs (cut from the film, `reasoning.gif` included). |
+| `social.mjs` | Writes `../social/bolalabs-square.mp4` (1080x1080, ~30 s, for social posts) and `../social/social-preview.png` (1280x640, for GitHub's social preview). |
 
 ## Requirements
 
@@ -30,7 +31,7 @@ t3 serve --base-dir D:\t3-demo\.home --port 3791 --host 127.0.0.1 --no-browser
 t3 project add --base-dir D:\t3-demo\.home D:\t3-demo\aurora-api      # and the others
 t3 thread start --base-dir D:\t3-demo\.home --provider claudeAgent --model claude-haiku-4-5 \
   --title "Add rate limiting to the public API" D:\t3-demo\aurora-api "Without using tools, ..."
-t3 theme set --base-dir D:\t3-demo\.home ..\..\t3-code-labs.json
+t3 theme set --base-dir D:\t3-demo\.home ..\..\bolalabs.json
 ```
 
 The film opens the thread titled **Add rate limiting to the public API**; the other threads only fill the sidebar.
@@ -45,6 +46,7 @@ npm run capture      # pairs with the demo server itself (t3 pair)
 npm run audio
 npm run film         # ~6 minutes
 node gifs.mjs
+node social.mjs      # square clip and GitHub social preview
 ```
 
 ## Privacy

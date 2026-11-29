@@ -1,4 +1,4 @@
-// Checks that every selector T3 Code Labs relies on still matches the T3 Code DOM, on a DEMO instance.
+// Checks that every selector the BolaLabs theme relies on still matches the T3 Code DOM, on a DEMO instance.
 // Run it after a T3 Code update, before cutting a patch release. Exit code 1 if anything is missing.
 //
 //   T3_DEMO_HOME=D:\t3-demo\.home T3_DEMO_URL=http://127.0.0.1:3791 node check.mjs

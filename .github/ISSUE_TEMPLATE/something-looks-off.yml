@@ -1,5 +1,5 @@
 name: Something looks off
-description: A part of T3 Code looks wrong or unstyled with T3 Code Labs, often after a T3 Code update.
+description: A part of T3 Code looks wrong or unstyled with the BolaLabs theme, often after a T3 Code update.
 labels: ["bug"]
 body:
   - type: markdown
@@ -41,7 +41,7 @@ body:
   - type: input
     id: theme-version
     attributes:
-      label: T3 Code Labs version
+      label: BolaLabs theme version
       description: The release you installed, for example v0.3.0.
   - type: textarea
     id: screenshot

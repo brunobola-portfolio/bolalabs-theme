@@ -1,16 +1,18 @@
-# T3 Code Labs
+# BolaLabs
 
-A premium, observability-first theme for [T3 Code](https://github.com/pingdotgg/t3code). One file, no fork.
+A calm theme for [T3 Code](https://github.com/pingdotgg/t3code), with quiet surfaces and colour only where it tells you something. Thread state, usage limits and the context window read at a glance, from one file and with no fork.
 
 **Unofficial theme.** Not affiliated with, endorsed by or maintained by T3 Tools, Inc. "T3 Code" is their trademark.
 
-[![Release](https://img.shields.io/github/v/release/brunobola-portfolio/t3-code-labs?color=7FC528&label=release)](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-34D399)](LICENSE) [![T3 Code theme](https://img.shields.io/badge/T3%20Code-theme-0B1220)](https://github.com/pingdotgg/t3code)
+[![Release](https://img.shields.io/github/v/release/brunobola-portfolio/bolalabs-theme?color=7FC528&label=release)](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-34D399)](LICENSE) [![T3 Code theme](https://img.shields.io/badge/T3%20Code-theme-0B1220)](https://github.com/pingdotgg/t3code)
 
 [Português](README.pt.md)
 
-[![T3 Code Labs: watch the launch film](media/poster.png)](media/t3-code-labs-film.mp4)
+> **New name.** This theme was called T3 Code Labs up to v0.9.0. If you had it installed, install `bolalabs.json` and pick **BolaLabs** once in **Settings → Appearance**. Old download links still work for now.
 
-T3 Code Labs keeps the T3 Code name and adds a small **Labs** badge. It restyles the app in the BolaLabs look (night navy, slate and lime, with IBM Plex type), with a cleaner sidebar and composer, colour-coded usage and context meters, and reasoning levels you can read at a glance.
+[![BolaLabs: watch the launch film](media/poster.png)](media/bolalabs-film.mp4)
+
+BolaLabs restyles T3 Code in the BolaLabs look: night navy and slate, IBM Plex type, and a lime accent used sparingly. Colour is kept for what needs your attention: thread states, usage and context meters, and reasoning levels.
 
 ## What changes
 
@@ -18,7 +20,7 @@ T3 Code Labs keeps the T3 Code name and adds a small **Labs** badge. It restyles
 - Night navy and slate in dark mode, cool slate in light mode, with the BolaLabs lime as the accent. Text on lime is navy, and the green, amber and red of the meters stay apart from the lime.
 - Quiet surfaces: soft fills instead of outlines, faint hairlines, and colour only where it means something (state, limits, context, the current choice).
 - IBM Plex Sans and Plex Mono, the BolaLabs type, when they are installed; otherwise Segoe UI Variable and Cascadia Code. Section titles are small mono capitals.
-- "T3 Code" header with a **Labs** pill.
+- "T3 Code" header with a small **Labs** pill; its dot is the sidebar beacon (see Observability).
 - The new thread screen has a dotted grid and a soft lime glow behind the question, and the project name in the accent.
 - A compact sidebar header: search, Projects and Add project on one row, then **New chat…** with its shortcuts beside the label. A click or **Ctrl N** opens T3's project picker (Enter picks the current one); **⇧ project** (Shift+click or Ctrl+Shift+N) starts a thread in the current project straight away.
 - When the sidebar groups threads by project, each project folder shows a **New** pill on hover: one click starts a thread in that project, no picker.
@@ -27,7 +29,7 @@ T3 Code Labs keeps the T3 Code name and adds a small **Labs** badge. It restyles
 - An active project filter becomes a chip with the project's name and a **✕ Clear** pill, so you can see that a filter is on and remove it without hunting for "All projects" in the list. Press Clear and release to remove it; if the picker stays open, click Clear once more.
 - The project in the breadcrumb shows a **+** on hover: one click starts a new thread there.
 - Two-line thread rows, a "Recents" heading, and tidier Working / Settled shelves.
-- A single-column model picker with the active provider underlined, filled favourite stars, the hovered model in the accent, and a key-hint footer (↑↓ move, ↵ choose, Esc close, Ctrl+Shift+M toggle).
+- A single-column model picker with the active provider highlighted, filled favourite stars, the hovered model in the accent, and a key-hint footer (↑↓ move, ↵ choose, Esc close, Ctrl+Shift+M toggle).
 - Rounded, softer context menus with an accent hover. Icons are added to the multi-select menu (Settle, Snooze, Regenerate titles, Mark unread, Delete) when T3 Code renders it in HTML.
 
 **Observability**
@@ -46,9 +48,9 @@ T3 Code Labs keeps the T3 Code name and adds a small **Labs** badge. It restyles
 
 | Menus (web) | Before → after | Dark ↔ light |
 | --- | --- | --- |
-| ![Multi-select menu with icons](media/menu.gif) | ![Wipe from stock T3 Code to T3 Code Labs](media/before-after.gif) | ![Dark and light modes](media/dark-light.gif) |
+| ![Multi-select menu with icons](media/menu.gif) | ![Wipe from stock T3 Code to BolaLabs](media/before-after.gif) | ![Dark and light modes](media/dark-light.gif) |
 
-**Before and after** (stock T3 Code on the left, T3 Code Labs on the right)
+**Before and after** (stock T3 Code on the left, BolaLabs on the right)
 
 ![Before and after](media/before-after.png)
 
@@ -72,22 +74,22 @@ T3 Code Labs keeps the T3 Code name and adds a small **Labs** badge. It restyles
 
 ![Thread states before and after](media/thread-states.png)
 
-[Watch the launch film](media/t3-code-labs-film.mp4) (66 s, with sound). Every frame of the UI is the real T3 Code web app running on a demo instance, composited from HTML; the music and sound effects are synthesized from scratch in about 200 lines of JavaScript. The [before/after wipe](media/before-after.mp4) is also available as a short clip. All media use demo data, and you can regenerate them with the scripts in [`media/src`](media/src/README.md).
+[Watch the launch film](media/bolalabs-film.mp4) (66 s, with sound). Every frame of the UI is the real T3 Code web app running on a demo instance, composited from HTML; the music and sound effects are synthesized from scratch in about 200 lines of JavaScript. The [before/after wipe](media/before-after.mp4) is also available as a short clip. All media use demo data, and you can regenerate them with the scripts in [`media/src`](media/src/README.md).
 
 ## Install
 
 **With the T3 CLI** (publishes the theme and switches T3 Code to it):
 
 ```sh
-curl -LO https://github.com/brunobola-portfolio/t3-code-labs/releases/latest/download/t3-code-labs.json
-t3 theme set ./t3-code-labs.json
+curl -LO https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json
+t3 theme set ./bolalabs.json
 ```
 
-**Or by hand:** download [`t3-code-labs.json`](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest/download/t3-code-labs.json) from the [latest release](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest). In T3 Code, open **Settings → Appearance → Add theme**, drop the file in (or paste it into **Theme JSON**), then pick **T3 Code Labs**.
+**Or by hand:** download [`bolalabs.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json) from the [latest release](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest). In T3 Code, open **Settings → Appearance → Add theme**, drop the file in (or paste it into **Theme JSON**), then pick **BolaLabs**.
 
 Dark and light modes are both included.
 
-**Just the colours?** [`t3-code-labs-palette.json`](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest/download/t3-code-labs-palette.json) is a sibling theme, **T3 Code Labs Palette**: the BolaLabs navy, slate and lime and the IBM Plex type on stock T3 Code, with no layout changes. Install it the same way.
+**Just the colours?** [`bolalabs-palette.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs-palette.json) is a sibling theme, **BolaLabs Palette**: the BolaLabs navy, slate and lime and the IBM Plex type on stock T3 Code, with no layout changes. Install it the same way.
 
 ### Recommended settings
 
@@ -104,11 +106,11 @@ For cost per model, tokens and cache savings, open T3 Code's built-in usage page
 - On the desktop app, right-click menus are native OS menus, which themes cannot style. The menu icons show up when T3 Code runs in the browser. Everything else (sidebar, composer, model picker, meters, Usage page) looks the same on desktop and web.
 - Themes are CSS only, so Clear works through T3's own project picker: it opens right under the pointer and choosing happens on release. With a perfectly still mouse, or on touch, it takes a second click. The chip needs T3 Code in English; in other languages the filter keeps its icon.
 - The key hints show T3 Code's default shortcuts (Windows and Linux labels). If you remapped them, the hints do not know.
-- T3 Code styles can change between releases. The theme uses T3's stable selectors where it can; if something looks off after an update, [open an issue](https://github.com/brunobola-portfolio/t3-code-labs/issues).
+- T3 Code styles can change between releases. The theme uses T3's stable selectors where it can; if something looks off after an update, [open an issue](https://github.com/brunobola-portfolio/bolalabs-theme/issues).
 
 ## Build from source
 
-`t3-code-labs.json` is generated. Edit `scripts/build.py` (or `src/base.json`), then run:
+`bolalabs.json` is generated. Edit `scripts/build.py` (or `src/base.json`), then run:
 
 ```sh
 python scripts/build.py
@@ -116,7 +118,7 @@ python scripts/build.py
 
 ## Support
 
-If T3 Code Labs makes your day a little nicer, you can [buy me a coffee on Ko-fi](https://ko-fi.com/brunobola) or [Buy Me a Coffee](https://buymeacoffee.com/brunobola). Stars and issues help too.
+If BolaLabs makes your day a little nicer, you can [buy me a coffee on Ko-fi](https://ko-fi.com/brunobola) or [Buy Me a Coffee](https://buymeacoffee.com/brunobola). Stars and issues help too.
 
 ## Credits
 

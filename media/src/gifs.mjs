@@ -12,7 +12,7 @@ import { SCENES } from "./timeline.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MEDIA = join(HERE, "..");
-const FILM = join(MEDIA, "t3-code-labs-film.mp4");
+const FILM = join(MEDIA, "bolalabs-film.mp4");
 const ff = (args) => {
   const r = spawnSync("ffmpeg", ["-y", "-loglevel", "error", ...args], { stdio: "inherit" });
   if (r.status !== 0) throw new Error("ffmpeg failed: " + args.join(" "));

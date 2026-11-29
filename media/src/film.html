@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>T3 Code Labs film</title>
+<title>BolaLabs film</title>
 <style>
   :root { --bg:#0B1220; --ink:#E2E8F0; --mute:#94A3B8; --clay:#A3E635; --lime:#7FC528; --ok:#34D399; --warn:#FBBF24; --err:#F87171;
     --mono:"IBM Plex Mono","Cascadia Code",Consolas,monospace; }
@@ -34,8 +34,8 @@
 <canvas id="c" width="1920" height="1080"></canvas>
 <div class="layer" id="ui">
   <!-- intro -->
-  <div class="t" id="introBrand" style="left:0;right:0;top:390px;text-align:center;font-size:150px"><span class="brand" id="typed"></span><span class="badge" id="introBadge">Labs</span></div>
-  <div class="t p" id="introSub" style="left:0;right:0;top:600px;text-align:center;font-size:34px">A premium, observability-first theme for T3 Code</div>
+  <div class="t" id="introBrand" style="left:0;right:0;top:390px;text-align:center;font-size:150px"><span class="brand" id="typed"></span><span class="badge" id="introBadge">Theme</span></div>
+  <div class="t p" id="introSub" style="left:0;right:0;top:600px;text-align:center;font-size:34px">A quiet, premium theme for T3 Code · unofficial</div>
   <div class="t small" id="introFoot" style="left:0;right:0;top:980px;text-align:center">One JSON file · no fork · dark &amp; light</div>
 
   <!-- section titles -->
@@ -48,16 +48,16 @@
 
   <!-- before/after labels -->
   <div class="t label" id="lblBefore" style="left:250px;top:112px">Before · stock T3 Code</div>
-  <div class="t label" id="lblAfter" style="right:250px;top:112px;color:var(--clay)">After · T3 Code Labs</div>
+  <div class="t label" id="lblAfter" style="right:250px;top:112px;color:var(--clay)">After · BolaLabs</div>
   <div class="t label" id="lblDark" style="left:250px;top:184px">Dark</div>
   <div class="t label" id="lblLight" style="right:250px;top:184px;color:#0F172A;background:rgba(248,250,252,.92);border-color:rgba(0,0,0,.1)">Light</div>
 
   <!-- outro -->
   <div class="t" id="outro" style="left:0;right:0;top:250px;text-align:center">
-    <div style="font-size:110px"><span class="brand">T3 Code</span><span class="badge">Labs</span></div>
+    <div style="font-size:110px"><span class="brand">BolaLabs</span><span class="badge">Theme</span></div>
     <div class="p" style="margin-top:26px">Install in one line</div>
-    <div style="margin-top:22px;display:inline-block" class="code"><b>t3</b> theme set ./t3-code-labs.json</div>
-    <div class="small" style="margin-top:64px">github.com/brunobola-portfolio/t3-code-labs</div>
+    <div style="margin-top:22px;display:inline-block" class="code"><b>t3</b> theme set ./bolalabs.json</div>
+    <div class="small" style="margin-top:64px">github.com/brunobola-portfolio/bolalabs-theme</div>
     <div class="small" style="margin-top:12px;opacity:.75">Built on T3 Clawd by @rohit3a (MIT) · Unofficial, not affiliated with T3 Tools Inc.</div>
   </div>
 </div>
@@ -131,7 +131,7 @@ async function render(t) {
   const S = TL.SCENES;
 
   if (t < S.intro[1]) {
-    const word = "T3 Code", n = Math.round(clamp((t - .4) / 1.1) * word.length);
+    const word = "BolaLabs", n = Math.round(clamp((t - .4) / 1.1) * word.length);
     $("typed").textContent = word.slice(0, n) || "​";
     const bo = easeOut(span(t, 1.75, 2.15));
     $("introBadge").style.opacity = bo; $("introBadge").style.transform = `scale(${lerp(.6, 1, bo) + Math.sin(span(t, 1.75, 2.4) * Math.PI) * .08})`;
@@ -257,9 +257,9 @@ async function poster() {
   // magnified meters, floating over the screenshot
   const m = await img(seq("meters", 118));
   shot(m, MCROP, { x: 1320, y: 640, w: 540, h: 540 * MCROP.h / MCROP.w }, { radius: 18 });
-  $("secEyebrow").textContent = "A theme for T3 Code";
-  $("secH").innerHTML = `<span style="font-size:118px;letter-spacing:-.04em">T3 Code</span><span class="badge" style="font-size:40px;top:-.9em">Labs</span>`;
-  $("secP").innerHTML = "BolaLabs navy and lime, in dark and light. Usage, context and reasoning, readable at a glance.";
+  $("secEyebrow").textContent = "An unofficial theme for T3 Code";
+  $("secH").innerHTML = `<span style="font-size:96px;letter-spacing:-.035em">BolaLabs</span><span class="badge" style="font-size:32px;top:-.9em">Theme</span>`;
+  $("secP").innerHTML = "Quiet surfaces, clear signals. Thread states, usage, context and reasoning at a glance, in dark and light.";
   $("secChips").innerHTML = ["#34D399:Room to spare", "#FBBF24:Getting close", "#F87171:Nearly out"]
     .map((s) => { const [c, n] = s.split(":"); return `<span class="chip" style="border-color:${c}66;color:${c}"><i style="background:${c}"></i>${n}</span>`; }).join("");
   const st = $("secTitle"); st.style.top = "300px"; st.style.left = "110px"; st.style.opacity = 1; st.style.transform = "none";
