@@ -216,7 +216,7 @@ rep('&>div.shrink-0>[aria-label="New thread"]{order:5;margin-top:8px!important;'
     '&>div.shrink-0>[aria-label="New thread"]{order:5;margin-top:4px!important;white-space:nowrap;')
 rep('justify-content:center!important;gap:8px!important;background:var(--o)!important;',
     'justify-content:flex-start!important;padding:0 7px 0 12px!important;gap:8px!important;background:var(--o)!important;')
-KEY = ("font:500 10.5px/1 var(--fm);letter-spacing:0;white-space:nowrap;"
+KEY = ("font:500 10px/1 var(--fm);letter-spacing:-.03em;white-space:nowrap;"
        "color:var(--on);background:rgba(2,6,23,.13);padding:4px 5px;border-radius:5px")
 rep('&::after{content:"New chat"}&::before{content:"Ctrl+N";position:absolute;right:12px;top:50%;'
     'transform:translateY(-50%);font-size:11.5px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.8);'
