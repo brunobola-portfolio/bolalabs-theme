@@ -7,6 +7,7 @@ Guidance for agents working on T3 Code Labs, a T3 Code theme (one JSON file with
 - `t3-code-labs.json`: the theme users install. Generated; never edit it by hand.
 - `src/base.json`: T3 Clawd (MIT, rohit3a/t3-clawd) with ⌘N changed to Ctrl+N. The layout base.
 - `scripts/build.py`: applies the Labs changes to the base and writes `t3-code-labs.json`. Every change goes here.
+- `t3-code-labs-palette.json`: the sibling theme (colours and type only), also written by `build.py`. Ship both in a release.
 
 ## Workflow
 
@@ -63,6 +64,9 @@ Guidance for agents working on T3 Code Labs, a T3 Code theme (one JSON file with
   `[data-slot=combobox-trigger]` (`aria-label="Branch: …"`) and `button[aria-label^="Permissions:"]`.
 - Composer footer: `[data-chat-composer-footer]>div:first-child` (attach button) carries the key hints, shown while
   `[data-chat-composer-surface]` has focus. The text changes with the state: a new thread (`body:has([data-draft-project-trigger])`), a running agent (the footer holds a button labelled `Stop generation` or `Stopping`, or `Steer message` / `Queue message` once there is text), and a queued message (`[aria-label^="Queued message"]`).
+- Sidebar thread rows: `[data-thread-item]>[data-sidebar-row]` (`sidebar-row-card` flat, `sidebar-row-folder` inside project folders), labelled `<title>, <status>, <project>` (no project: the label
+  ends with the status). Statuses: Working, Setting up, Goal, Waiting, Approval, Input, Request, Limited, Failed, Woke, Done.
+  The rails and the Labs beacon read them from the label.
 - Model picker: `[data-model-picker-content]` (providers `[data-model-picker-provider]`, models
   `[data-slot=combobox-item]`), effort `[data-model-picker-effort] [role=radio]` with `data-effort-level` (Low, Medium,
   High, Extra High, Max, Ultra); the hint footer is `::after` on its parent. The composer trigger

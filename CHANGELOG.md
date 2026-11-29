@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### Added
+- **Thread states**: each sidebar row has a rail in its state's colour: lime while the agent works, amber when it
+  needs approval or input (with a faint amber tint), red when it failed, green when a reply is waiting.
+- **Labs beacon**: the dot in the Labs pill blinks while any thread works, and turns amber when one needs you or red
+  when one failed. It stays still with reduced motion.
+- **T3 Code Labs Palette** (`t3-code-labs-palette.json`): a sibling theme with the BolaLabs colours and IBM Plex type
+  on stock T3 Code, with no layout changes.
+- README and media: a "Thread states" before/after image.
+
+### Changed
+- The multi-select menu icons are one nested CSS block, which frees room under the 50,000-character limit.
+
 ## [0.8.1] - 2026-11-29
 
 ### Fixed

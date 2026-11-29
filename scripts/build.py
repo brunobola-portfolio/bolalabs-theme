@@ -31,7 +31,7 @@ rep('&::before{content:"T3";font-size:14.5px;font-weight:700;letter-spacing:-.02
     # BolaLabs eyebrow pill: mono caps, a lime dot, a lime hairline
     '&::after{content:"Labs";font:600 9.5px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;'
     'padding:3px 7px 3px 15px;border-radius:999px;color:var(--ot);'
-    'background:radial-gradient(circle at 7.5px 50%,var(--o) 2.5px,transparent 3px),color-mix(in srgb,var(--o) 9%,transparent);'
+    'background:radial-gradient(circle at 7.5px 50%,var(--bk,var(--o)) 2.5px,transparent 3px),color-mix(in srgb,var(--o) 9%,transparent);'
     'border:1px solid color-mix(in srgb,var(--o) 40%,transparent)}')
 
 
@@ -71,19 +71,19 @@ extra = (
     "background:color-mix(in srgb,var(--o) 13%,transparent)!important}"
     "[data-context-menu] button[role=menuitem]>svg:first-child{width:15px;height:15px;flex:none;opacity:.8}"
     "[data-context-menu] [role=separator]{margin:4px 6px!important;opacity:.7}"
-    # icons for the multi-select menu
-    f"{M} {B}::before{{content:\"\";flex:0 0 15px;width:15px;height:15px;opacity:.8;background:currentColor;"
+    # icons for the multi-select menu (one nested block: the menu selector is long)
+    f"{M}{{& {B}{{&::before{{content:\"\";flex:0 0 15px;width:15px;height:15px;opacity:.8;background:currentColor;"
     f"-webkit-mask:var(--ic,{IC['dot']}) center/contain no-repeat}}"
     # Anchored on what T3 marks semantically, not on position: the submenu (Snooze) has aria-haspopup and
     # Delete is painted with the destructive colour. The others are placed relative to those two anchors.
-    f"{M} {B}:has(+{B}[aria-haspopup]),{M} {B}:first-of-type:not(:has(+{B}+{B}[aria-haspopup])){{--ic:{IC['check']}}}"
-    f"{M} {B}:has(+{B}+{B}[aria-haspopup]){{--ic:{IC['pin']}}}"
-    f"{M} {B}[aria-haspopup]{{--ic:{IC['clock']}}}"
-    f"{M} {B}[aria-haspopup]+{B}:not(:has(+{DEL})){{--ic:{IC['refresh']}}}"
-    f"{M} {B}:has(+{DEL}){{--ic:{IC['mail']}}}"
-    f"{M} {DEL}{{--ic:{IC['trash']}}}"
-    f"{M} {DEL}:not([aria-disabled=true]){{color:var(--err)!important;"
-    f"&:is(:hover,:focus-visible){{background:color-mix(in srgb,var(--err) 13%,transparent)!important}}}}"
+    f"&:has(+{B}[aria-haspopup]),&:first-of-type:not(:has(+{B}+{B}[aria-haspopup])){{--ic:{IC['check']}}}"
+    f"&:has(+{B}+{B}[aria-haspopup]){{--ic:{IC['pin']}}}"
+    f"&[aria-haspopup]{{--ic:{IC['clock']}}}"
+    f"&[aria-haspopup]+{B}:not(:has(+{DEL})){{--ic:{IC['refresh']}}}"
+    f"&:has(+{DEL}){{--ic:{IC['mail']}}}"
+    f"&{DEL[len(B):]}{{--ic:{IC['trash']}}}"
+    f"&{DEL[len(B):]}:not([aria-disabled=true]){{color:var(--err)!important;"
+    f"&:is(:hover,:focus-visible){{background:color-mix(in srgb,var(--err) 13%,transparent)!important}}}}}}}}"
     # composer: accent focus glow + context strip as chips
     "[data-slot=composer-host]:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--o) 13%,transparent),var(--csh)!important}"
     ":is([data-slot=composer-context-strip] [data-composer-context-control],[data-slot=composer-context-strip] [data-slot=combobox-trigger]){height:26px!important;padding:0 10px!important;"
@@ -408,6 +408,32 @@ extra += (
     ":is([aria-label$=\"% left\"],[aria-label$=\"% used\"],span.tabular-nums,[data-slot=badge]){font-variant-numeric:tabular-nums}"
     "::selection{background:color-mix(in srgb,var(--o) 30%,transparent)}"
 )
+# Thread states at a glance. T3 labels each sidebar row "<title>, <status>, <project>" (no project: ends with
+# the status). A rail on the left of the row takes the state's colour: lime while the agent works, amber when it
+# needs you, red when it failed, green when a reply is ready. The Labs pill's dot is the beacon for the whole
+# sidebar: it blinks while any thread works, turns red if one failed and amber if one needs you.
+R = "[data-thread-item]>[data-sidebar-row]"  # flat rows (sidebar-row-card) and rows in project folders
+HOME = 'a[aria-label="T3 Code home"]'
+
+
+def st(*words):
+    return ":is(" + ",".join(f'[aria-label*=", {w}, "],[aria-label$=", {w}"]' for w in words) + ")"
+
+
+RUN, ATT, BAD = st("Working", "Setting up", "Goal"), st("Approval", "Input", "Request", "Limited"), st("Failed")
+TINT = "background-image:linear-gradient(var(--sx),var(--sx))"
+extra += (
+    f"{R}{{box-shadow:inset 3px 0 0 var(--st,transparent)}}"
+    f"{R}{RUN}{{--st:var(--o)}}"
+    f"{R}{st('Done', 'Woke')}{{--st:color-mix(in srgb,var(--ok) 75%,transparent)}}"
+    f"{R}{ATT}{{--st:var(--warn);--sx:color-mix(in srgb,var(--warn) 6%,transparent);{TINT}}}"
+    f"{R}{BAD}{{--st:var(--err);--sx:color-mix(in srgb,var(--err) 6%,transparent);{TINT}}}"
+    f"body:has({R}{RUN}) {HOME}::after{{animation:t3bk 1.2s steps(1) infinite}}"
+    f"body:has({R}{BAD}) {HOME}{{--bk:var(--err);&::after{{animation:none}}}}"
+    f"body:has({R}{ATT}) {HOME}{{--bk:var(--warn);&::after{{animation:none}}}}"
+    "@keyframes t3bk{50%{--bk:transparent}}"
+    f"@media (prefers-reduced-motion:reduce){{{HOME}::after{{animation:none!important}}}}"
+)
 c = c + extra
 assert c.count("{") == c.count("}"), "unbalanced braces"
 # The accent is lime now: whatever sits on it is ink (--on), not white.
@@ -497,3 +523,12 @@ assert len(c) <= 50000, len(c)
 with open(dst, "w", encoding="utf-8") as f:
     json.dump(t, f, ensure_ascii=False, indent=2)
 print("css chars", len(c))
+
+# Sibling theme: the BolaLabs palette and type on stock T3 Code, with no layout changes.
+p = {k: t[k] for k in ("version", "appearance", "canvas", "accent", "colors", "variants")}
+p["name"] = "T3 Code Labs Palette"
+p["css"] = ('body{font-family:"IBM Plex Sans","Segoe UI Variable Text","Segoe UI",ui-sans-serif,system-ui,sans-serif}'
+            "::selection{background:color-mix(in srgb,#7FC528 30%,transparent)}")
+with open(dst.with_name("t3-code-labs-palette.json"), "w", encoding="utf-8") as f:
+    json.dump({"version": p.pop("version"), "name": p.pop("name"), **p}, f, ensure_ascii=False, indent=2)
+print("palette written")

@@ -37,6 +37,7 @@ function pairUrl() {
 const CHECKS = {
   thread: [
     ["header", 'a[aria-label="T3 Code home"]'],
+    ["thread rows (status in label)", "[data-thread-item]>[data-sidebar-row][aria-label]"],
     ["sidebar header", 'div:has(>div.shrink-0>[aria-label="New thread"])'],
     ["sidebar New thread touch target", '[aria-label="New thread"]>span[aria-hidden]'],
     ["breadcrumb crumb", 'nav[aria-label="Thread breadcrumb"] button[aria-label^="New thread in "]'],
