@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <title>T3 Code Labs film</title>
 <style>
-  :root { --bg:#121110; --ink:#F3EFE9; --mute:#A9A39A; --clay:#D97757; --ok:#6DBE8C; --warn:#E0A458; --err:#E5644E; }
+  :root { --bg:#0B1220; --ink:#E2E8F0; --mute:#94A3B8; --clay:#A3E635; --lime:#7FC528; --ok:#34D399; --warn:#FBBF24; --err:#F87171;
+    --mono:"IBM Plex Mono","Cascadia Code",Consolas,monospace; }
   * { box-sizing:border-box; margin:0; }
   html,body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); }
-  body { font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
+  body { font-family:"IBM Plex Sans","Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
   canvas { position:absolute; inset:0; }
   .layer { position:absolute; inset:0; pointer-events:none; }
   .t { position:absolute; opacity:0; will-change:transform,opacity; white-space:nowrap; }
   .brand { font-weight:700; letter-spacing:-.035em; }
-  .badge { display:inline-block; font-size:.34em; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
-    color:var(--clay); background:rgba(217,119,87,.14); border:2px solid rgba(217,119,87,.45); border-radius:.35em;
-    padding:.28em .5em .24em; vertical-align:middle; margin-left:.35em; position:relative; top:-.12em; }
-  .eyebrow { font-size:22px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--clay); }
+  .badge { display:inline-block; font-family:var(--mono); font-size:.3em; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--clay); background:radial-gradient(circle at .78em 50%,var(--lime) .2em,transparent .24em),rgba(127,197,40,.09);
+    border:2px solid rgba(127,197,40,.45); border-radius:999px; padding:.3em .62em .26em 1.42em; vertical-align:middle; margin-left:.35em; position:relative; top:-.12em; }
+  .eyebrow { font-family:var(--mono); font-size:21px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--clay); }
   .h { font-size:64px; font-weight:700; letter-spacing:-.03em; line-height:1.05; }
   .p { font-size:28px; color:var(--mute); line-height:1.4; }
   .chip { display:inline-flex; align-items:center; gap:10px; font-size:22px; font-weight:600; padding:10px 18px; border-radius:999px;
     background:rgba(255,255,255,.05); border:1.5px solid rgba(255,255,255,.1); margin-right:12px; transition:none; }
   .chip i { width:14px; height:14px; border-radius:50%; display:inline-block; }
   .label { font-size:22px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:10px 16px; border-radius:10px;
-    background:rgba(18,17,16,.82); border:1.5px solid rgba(255,255,255,.12); backdrop-filter:blur(6px); }
+    background:rgba(11,18,32,.82); border:1.5px solid rgba(255,255,255,.12); backdrop-filter:blur(6px); }
   .code { font-family:"Cascadia Code","Consolas",monospace; font-size:30px; padding:22px 30px; border-radius:16px;
-    background:#1c1b19; border:1.5px solid rgba(255,255,255,.1); color:#EDE7DF; }
+    background:#0D1526; border:1.5px solid rgba(148,163,184,.16); color:#E2E8F0; }
   .code b { color:var(--clay); font-weight:500; }
   .small { font-size:22px; color:var(--mute); }
 </style>
@@ -49,7 +50,7 @@
   <div class="t label" id="lblBefore" style="left:250px;top:112px">Before · stock T3 Code</div>
   <div class="t label" id="lblAfter" style="right:250px;top:112px;color:var(--clay)">After · T3 Code Labs</div>
   <div class="t label" id="lblDark" style="left:250px;top:184px">Dark</div>
-  <div class="t label" id="lblLight" style="right:250px;top:184px;color:#3d3d3a;background:rgba(250,249,245,.9);border-color:rgba(0,0,0,.1)">Light</div>
+  <div class="t label" id="lblLight" style="right:250px;top:184px;color:#0F172A;background:rgba(248,250,252,.92);border-color:rgba(0,0,0,.1)">Light</div>
 
   <!-- outro -->
   <div class="t" id="outro" style="left:0;right:0;top:250px;text-align:center">
@@ -86,16 +87,16 @@ const seq = (dir, i) => `seq/${dir}/${String(i).padStart(4, "0")}.png`;
 
 // ---- drawing helpers
 function bg(t) {
-  g.fillStyle = "#121110"; g.fillRect(0, 0, 1920, 1080);
+  g.fillStyle = "#0B1220"; g.fillRect(0, 0, 1920, 1080);
   const x = 960 + Math.sin(t * .23) * 380, y = 540 + Math.cos(t * .17) * 160;
   const r = g.createRadialGradient(x, y, 0, x, y, 1100);
-  r.addColorStop(0, "rgba(217,119,87,.20)"); r.addColorStop(.45, "rgba(217,119,87,.05)"); r.addColorStop(1, "rgba(217,119,87,0)");
+  r.addColorStop(0, "rgba(127,197,40,.17)"); r.addColorStop(.45, "rgba(127,197,40,.045)"); r.addColorStop(1, "rgba(127,197,40,0)");
   g.fillStyle = r; g.fillRect(0, 0, 1920, 1080);
   const r2 = g.createRadialGradient(1920 - x * .6, 1080 - y * .4, 0, 1920 - x * .6, 1080 - y * .4, 800);
-  r2.addColorStop(0, "rgba(109,190,140,.06)"); r2.addColorStop(1, "rgba(109,190,140,0)");
+  r2.addColorStop(0, "rgba(56,189,248,.05)"); r2.addColorStop(1, "rgba(56,189,248,0)");
   g.fillStyle = r2; g.fillRect(0, 0, 1920, 1080);
   // fine dot grid
-  g.fillStyle = "rgba(255,255,255,.035)";
+  g.fillStyle = "rgba(148,163,184,.06)";
   for (let gx = 30; gx < 1920; gx += 40) for (let gy = 30; gy < 1080; gy += 40) g.fillRect(gx, gy, 2, 2);
 }
 function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
@@ -146,7 +147,7 @@ async function render(t) {
     if (w > 0) {
       shot(aft, FULL, d, { alpha: o, shadow: false, clip: () => { g.beginPath(); g.rect(cut, d.y, d.x + d.w - cut, d.h); g.clip(); } });
       g.save(); g.globalAlpha = o * (w < 1 ? 1 : 1 - span(t, TL.WIPE[1], TL.WIPE[1] + .4));
-      g.fillStyle = "#D97757"; g.shadowColor = "rgba(217,119,87,.9)"; g.shadowBlur = 24; g.fillRect(cut - 2, d.y, 4, d.h); g.restore();
+      g.fillStyle = "#7FC528"; g.shadowColor = "rgba(127,197,40,.9)"; g.shadowBlur = 24; g.fillRect(cut - 2, d.y, 4, d.h); g.restore();
     }
     show("lblBefore", win(t, a + .5, TL.WIPE[0] + 1.3, .4));
     show("lblAfter", win(t, TL.WIPE[0] + .7, b, .4));
@@ -162,8 +163,8 @@ async function render(t) {
     const e = TL.METER_EVENTS, lvl = t >= e[2].t ? 2 : t >= e[0].t ? 1 : 0;
     const chip = (k, name, col) => `<span class="chip" style="${lvl === k ? `border-color:${col};color:${col};background:${col}22` : "opacity:.5"}"><i style="background:${col}"></i>${name}</span>`;
     section(t, S.meters, "Observability", "Usage and context,<br>at a glance", "Limits and the context window are colour-coded, so you see a thread filling up before it hits the wall.",
-      chip(0, "Room to spare", "#6DBE8C") + chip(1, "Getting close", "#E0A458") + chip(2, "Nearly out", "#E5644E"));
-    $("secChips").innerHTML = chip(0, "Room to spare", "#6DBE8C") + chip(1, "Getting close", "#E0A458") + chip(2, "Nearly out", "#E5644E");
+      chip(0, "Room to spare", "#34D399") + chip(1, "Getting close", "#FBBF24") + chip(2, "Nearly out", "#F87171"));
+    $("secChips").innerHTML = chip(0, "Room to spare", "#34D399") + chip(1, "Getting close", "#FBBF24") + chip(2, "Nearly out", "#F87171");
     $("secTitle").style.top = "330px";
   } else if (t < S.composer[1]) {
     const [a, b] = S.composer, [p0, p1] = TL.COMPOSER_PLAY;
@@ -176,6 +177,18 @@ async function render(t) {
     shot(im, src, dst, { alpha: o });
     section(t, S.composer, "Composer", "A composer that feels alive", "Key hints while you type. Checkout, branch and access sit below as chips, full access in amber.");
     $("secTitle").style.top = "96px";
+  } else if (t < S.reasoning[1]) {
+    // reasoning: the picker steps from Low to Max; the gauge fills and turns amber, the caption changes
+    const [a, b] = S.reasoning;
+    const EFF = { x: 866, y: 2, w: 507, h: 612 };  // the model picker on the new thread screen, in capture pixels
+    const f = (t - TL.EFFORT_START) / TL.EFFORT_STEP, k = clamp(Math.floor(f), 0, 4), x = clamp((f - k) / .2);
+    const [cur, prev] = await Promise.all([img(`stills/effort-${k}-dark.png`), img(`stills/effort-${Math.max(0, k - 1)}-dark.png`)]);
+    const o = win(t, a, b, .5), pop = easeOut(span(t, a + .1, a + 1));
+    const d = fit(EFF, 1300, 545, 640 * lerp(.94, 1, pop));
+    shot(k > 0 && x < 1 ? prev : cur, EFF, d, { alpha: o, radius: 18 });
+    if (k > 0 && x < 1) shot(cur, EFF, d, { alpha: o * x, radius: 18, shadow: false });
+    section(t, S.reasoning, "Model picker", "Reasoning,<br>at a glance", "The levels fill like a gauge, amber where turns get slow and costly, and a caption says what each level trades.");
+    $("secTitle").style.top = "330px";
   } else if (t < S.menu[1]) {
     const [a, b] = S.menu;
     const k = clamp(Math.floor((t - TL.MENU_START) / TL.MENU_STEP), -1, 4);
@@ -201,7 +214,7 @@ async function render(t) {
     const srcA = mix(A, PILL, ease(span(t, a + .4, TL.QUICK_PILL)));
     shot(nt, srcA, mix(dst(A), dst(PILL), ease(span(t, a + .4, TL.QUICK_PILL))), { alpha: o * (1 - sw) * lerp(.85, 1, zoom) });
     if (sw > 0) shot(pp, PICK, dst(PICK), { alpha: o * sw });
-    section(t, S.quick, "New threads", "One click into<br>any project", "Hover a project and click <b style='color:#D97757'>New</b>. No picker in the way.");
+    section(t, S.quick, "New threads", "One click into<br>any project", "Hover a project and click <b style='color:#A3E635'>New</b>. No picker in the way.");
     $("secTitle").style.top = "330px";
   } else if (t < S.filter[1]) {
     // project filter: the chip, the picker opening over it, the cleared sidebar
@@ -215,7 +228,7 @@ async function render(t) {
     shot(chip, src, d, { alpha: o });
     if (k1 > 0) shot(open, src, d, { alpha: o * k1, shadow: false });
     if (k2 > 0) shot(done, src, d, { alpha: o * k2, shadow: false });
-    section(t, S.filter, "Project filter", "See it.<br>Clear it.", "An active filter becomes a chip with the project's name and a <b style='color:#EFA58F'>Clear</b> pill.");
+    section(t, S.filter, "Project filter", "See it.<br>Clear it.", "An active filter becomes a chip with the project's name and a <b style='color:#A3E635'>Clear</b> pill.");
     $("secTitle").style.top = "330px";
   } else if (t < S.modes[1]) {
     const [a, b] = S.modes, [m0, m1] = TL.MODE_SWITCH;
@@ -246,8 +259,8 @@ async function poster() {
   shot(m, MCROP, { x: 1320, y: 640, w: 540, h: 540 * MCROP.h / MCROP.w }, { radius: 18 });
   $("secEyebrow").textContent = "A theme for T3 Code";
   $("secH").innerHTML = `<span style="font-size:118px;letter-spacing:-.04em">T3 Code</span><span class="badge" style="font-size:40px;top:-.9em">Labs</span>`;
-  $("secP").innerHTML = "Warm dark &amp; light palettes, a cleaner sidebar and composer, and colour-coded usage and context meters.";
-  $("secChips").innerHTML = ["#6DBE8C:Room to spare", "#E0A458:Getting close", "#E5644E:Nearly out"]
+  $("secP").innerHTML = "BolaLabs navy and lime, in dark and light. Usage, context and reasoning, readable at a glance.";
+  $("secChips").innerHTML = ["#34D399:Room to spare", "#FBBF24:Getting close", "#F87171:Nearly out"]
     .map((s) => { const [c, n] = s.split(":"); return `<span class="chip" style="border-color:${c}66;color:${c}"><i style="background:${c}"></i>${n}</span>`; }).join("");
   const st = $("secTitle"); st.style.top = "300px"; st.style.left = "110px"; st.style.opacity = 1; st.style.transform = "none";
   $("secP").style.width = "620px";

@@ -53,8 +53,9 @@ console.log("before-after.mp4", size(join(MEDIA, "before-after.mp4")));
 // GIFs: palette per clip for clean colours
 const GIFS = {
   "meters.gif": [SCENES.meters[0] + 0.6, SCENES.meters[1] - 1.6],
-  "before-after.gif": [SCENES.beforeAfter[0] + 0.6, SCENES.beforeAfter[1] - 0.6],
+  "before-after.gif": [SCENES.beforeAfter[0] + 0.9, SCENES.beforeAfter[1] - 0.9],
   "composer.gif": [SCENES.composer[0] + 0.6, SCENES.composer[1] - 0.4],
+  "reasoning.gif": [SCENES.reasoning[0] + 0.6, SCENES.reasoning[1] - 0.4],
   "menu.gif": [SCENES.menu[0] + 0.6, SCENES.menu[1] - 0.4],
   "dark-light.gif": [SCENES.modes[0] + 0.6, SCENES.modes[1] - 0.5],
 };

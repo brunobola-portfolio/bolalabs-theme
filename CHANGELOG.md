@@ -14,6 +14,19 @@
   get slow and costly), and a line under them says what the level trades, such as "Balanced · a good default".
 - **Composer**: signal bars before the reasoning level (one to three bars, four amber bars from Extra High up).
 - The active provider in the model picker is underlined in the accent, and favourite stars are filled.
+- The launch film has a "Reasoning, at a glance" scene (66 s), and the README a reasoning GIF. Film, poster, GIFs
+  and stills recaptured in the new look.
+
+### Fixed
+- The "⇧ project" chip on New chat no longer gets cut off.
+- The sidebar's "Recents" title uses the mono caps of the other section titles.
+- `npm run check` opens the Settled group when every demo thread is settled.
+- The "before" images and film shots show stock T3 Code. They used to keep the theme's colours, because only
+  its CSS was removed.
+
+### Internal
+- The meter colour rules test a whole decade at once (": 2" but not ": 2%"), which frees about 900 characters of
+  the 50,000 the CSS may use.
 
 ## [0.7.0] - 2026-11-22
 

@@ -4,19 +4,21 @@ A premium, observability-first theme for [T3 Code](https://github.com/pingdotgg/
 
 **Unofficial theme.** Not affiliated with, endorsed by or maintained by T3 Tools, Inc. "T3 Code" is their trademark.
 
-[![Release](https://img.shields.io/github/v/release/brunobola-portfolio/t3-code-labs?color=D97757&label=release)](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-6DBE8C)](LICENSE) [![T3 Code theme](https://img.shields.io/badge/T3%20Code-theme-191919)](https://github.com/pingdotgg/t3code)
+[![Release](https://img.shields.io/github/v/release/brunobola-portfolio/t3-code-labs?color=7FC528&label=release)](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-34D399)](LICENSE) [![T3 Code theme](https://img.shields.io/badge/T3%20Code-theme-0B1220)](https://github.com/pingdotgg/t3code)
 
 [Português](README.pt.md)
 
 [![T3 Code Labs: watch the launch film](media/poster.png)](media/t3-code-labs-film.mp4)
 
-T3 Code Labs keeps the T3 Code name and adds a small **Labs** badge. It restyles the app with warm clay colours, a cleaner sidebar and composer, and colour-coded usage and context meters, so you can see at a glance how much of your limits and context window a thread has used.
+T3 Code Labs keeps the T3 Code name and adds a small **Labs** badge. It restyles the app in the BolaLabs look (night navy, slate and lime, with IBM Plex type), with a cleaner sidebar and composer, colour-coded usage and context meters, and reasoning levels you can read at a glance.
 
 ## What changes
 
 **Look and feel**
-- Warm dark and light palettes with a clay accent.
-- "T3 Code" header with a **Labs** badge.
+- Night navy and slate in dark mode, cool slate in light mode, with the BolaLabs lime as the accent. Text on lime is navy, and the green, amber and red of the meters stay apart from the lime.
+- IBM Plex Sans and Plex Mono, the BolaLabs type, when they are installed; otherwise Segoe UI Variable and Cascadia Code. Section titles are small mono capitals.
+- "T3 Code" header with a **Labs** pill.
+- The new thread screen has a dotted grid and a soft lime glow behind the question, and the project name in the accent.
 - A compact sidebar header: search, Projects and Add project on one row, then **New chat…** with its shortcuts beside the label. A click or **Ctrl N** opens T3's project picker (Enter picks the current one); **⇧ project** (Shift+click or Ctrl+Shift+N) starts a thread in the current project straight away.
 - When the sidebar groups threads by project, each project folder shows a **New** pill on hover: one click starts a thread in that project, no picker.
 - On the new thread screen the project name gets a chevron (it is a switcher), and "or start without a project" shows its shortcut, **Ctrl Alt N**.
@@ -24,10 +26,11 @@ T3 Code Labs keeps the T3 Code name and adds a small **Labs** badge. It restyles
 - An active project filter becomes a chip with the project's name and a **✕ Clear** pill, so you can see that a filter is on and remove it without hunting for "All projects" in the list. Press Clear and release to remove it; if the picker stays open, click Clear once more.
 - The project in the breadcrumb shows a **+** on hover: one click starts a new thread there.
 - Two-line thread rows, a "Recents" heading, and tidier Working / Settled shelves.
-- A single-column model picker with effort levels as a segmented bar, the active provider and the hovered model in the accent, and a key-hint footer (↑↓ move, ↵ choose, Esc close, Ctrl+Shift+M toggle).
+- A single-column model picker with the active provider underlined, filled favourite stars, the hovered model in the accent, and a key-hint footer (↑↓ move, ↵ choose, Esc close, Ctrl+Shift+M toggle).
 - Rounded, softer context menus with an accent hover. Icons are added to the multi-select menu (Settle, Snooze, Regenerate titles, Mark unread, Delete) when T3 Code renders it in HTML.
 
 **Observability**
+- **Reasoning at a glance**: in the model picker the levels fill like a gauge up to the one you chose, amber from Extra High up (slow and costly turns), with a line that says what the level trades ("Balanced · a good default", "Maximum depth · slow, uses the most tokens"). The composer shows the level as signal bars.
 - Usage-limit meters in the thread details card are **green** while you have room, **amber** below 35% left and **red** below 15% left.
 - The context-window meter turns **amber** at 65% used and **red** at 85%, so you know when a thread is getting full.
 - The **Usage → Limits** page (Ctrl+U) gets one card per limit: the number turns green, amber or red, an account bar that runs low gets an amber or red ring (accounts keep their own colours), and the pace hint shows amber when you spend faster than the window and green when you have headroom.
@@ -35,13 +38,13 @@ T3 Code Labs keeps the T3 Code name and adds a small **Labs** badge. It restyles
 
 ## Preview
 
-| Usage & context meters | Composer | Menus (web) |
+| Usage & context meters | Reasoning levels | Composer |
 | --- | --- | --- |
-| ![Meters going green, amber, red](media/meters.gif) | ![Composer glow and chips](media/composer.gif) | ![Multi-select menu with icons](media/menu.gif) |
+| ![Meters going green, amber, red](media/meters.gif) | ![Reasoning gauge from Low to Max](media/reasoning.gif) | ![Composer glow and chips](media/composer.gif) |
 
-| Before → after | Dark ↔ light |
-| --- | --- |
-| ![Wipe from stock T3 Code to T3 Code Labs](media/before-after.gif) | ![Dark and light modes](media/dark-light.gif) |
+| Menus (web) | Before → after | Dark ↔ light |
+| --- | --- | --- |
+| ![Multi-select menu with icons](media/menu.gif) | ![Wipe from stock T3 Code to T3 Code Labs](media/before-after.gif) | ![Dark and light modes](media/dark-light.gif) |
 
 **Before and after** (stock T3 Code on the left, T3 Code Labs on the right)
 
@@ -63,7 +66,7 @@ T3 Code Labs keeps the T3 Code name and adds a small **Labs** badge. It restyles
 
 ![Project filter before and after](media/project-filter.png)
 
-[Watch the launch film](media/t3-code-labs-film.mp4) (60 s, with sound). Every frame of the UI is the real T3 Code web app running on a demo instance, composited from HTML; the music and sound effects are synthesized from scratch in about 200 lines of JavaScript. The [before/after wipe](media/before-after.mp4) is also available as a short clip. All media use demo data, and you can regenerate them with the scripts in [`media/src`](media/src/README.md).
+[Watch the launch film](media/t3-code-labs-film.mp4) (66 s, with sound). Every frame of the UI is the real T3 Code web app running on a demo instance, composited from HTML; the music and sound effects are synthesized from scratch in about 200 lines of JavaScript. The [before/after wipe](media/before-after.mp4) is also available as a short clip. All media use demo data, and you can regenerate them with the scripts in [`media/src`](media/src/README.md).
 
 ## Install
 
