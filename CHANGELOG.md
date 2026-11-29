@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-11-29
+
+### Fixed
+- The New chat key chips fit with IBM Plex Mono installed, which is wider than Cascadia Code.
+
 ## [0.8.0] - 2026-11-29
 
 ### Changed
