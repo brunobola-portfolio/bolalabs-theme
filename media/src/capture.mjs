@@ -80,11 +80,20 @@ const pageInit = (args) => {
 
   window.__labs = {
     sheets: null,
-    off() { // the stock look: drop the theme's stylesheet
+    off() { // the stock look: drop the theme's stylesheet and the colour tokens T3 writes on <html>
       if (!this.sheets) this.sheets = [...document.adoptedStyleSheets];
       document.adoptedStyleSheets = [];
+      const h = document.documentElement;
+      if (h.hasAttribute("style")) this.tokens = { style: h.getAttribute("style"), id: h.getAttribute("data-theme-id") };
+      h.removeAttribute("style"); h.removeAttribute("data-theme-id");
     },
-    on() { if (this.sheets) document.adoptedStyleSheets = this.sheets; },
+    on() {
+      if (this.sheets) document.adoptedStyleSheets = this.sheets;
+      const h = document.documentElement;
+      // T3 writes fresh tokens itself when the colour scheme changes; restore ours only if it has not
+      if (this.tokens && !h.hasAttribute("style")) h.setAttribute("style", this.tokens.style);
+      if (this.tokens?.id && !h.hasAttribute("data-theme-id")) h.setAttribute("data-theme-id", this.tokens.id);
+    },
     leak() {
       const text = document.body.innerText + " " + document.title + " " +
         [...document.querySelectorAll("[title],[aria-label]")].map((e) => (e.title || "") + " " + (e.getAttribute("aria-label") || "")).join(" ");
@@ -317,6 +326,37 @@ async function main() {
   await page.waitForTimeout(600);
   await mouseAway();
   await shot("stills/filter-cleared-dark.png");
+
+  // ---- reasoning levels (dark): the model picker on a new thread, one still per level (the gauge fills, amber
+  // from Extra High up, and the caption changes), with the composer's signal bars under it. Needs a model with
+  // reasoning levels (GPT-5.6-Terra on the demo); restores Medium afterwards.
+  await page.goto(URL + "/");
+  await page.waitForTimeout(2500);
+  const picker = page.locator("[data-chat-provider-model-picker]");
+  await picker.click();
+  await page.waitForTimeout(700);
+  if (!(await page.locator("[data-model-picker-effort] [data-effort-level=High]").count())) {
+    await page.locator("[data-model-picker-provider=codex] button").click();
+    await page.locator("[data-model-picker-content] [data-slot=combobox-item]", { hasText: "GPT-5.6-Terra" }).click();
+    await page.waitForTimeout(600);
+    if (!(await page.locator("[data-model-picker-content]").count())) { await picker.click(); await page.waitForTimeout(700); }
+  }
+  const levels = ["Low", "Medium", "High", "Extra High", "Max"];
+  for (const [i, lv] of levels.entries()) {
+    await page.locator(`[data-model-picker-effort] [data-effort-level="${lv}"]`).click();
+    await page.waitForTimeout(350);
+    await mouseAway();
+    await shot(`stills/effort-${i}-dark.png`);
+  }
+  const box = await page.evaluate(() => {
+    const r = (s) => document.querySelector(s).getBoundingClientRect();
+    const a = r("div:has(>[data-model-picker-content])"), b = r("[data-chat-provider-model-picker]");
+    return { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), r: Math.max(a.right, b.right), b: Math.max(a.bottom, b.bottom) };
+  });
+  console.log("effort crop (1920 px):", JSON.stringify({ x: Math.round((box.x - 16) * DSF), y: Math.round(Math.max(0, box.y - 16) * DSF),
+    w: Math.round((box.r - box.x + 32) * DSF), h: Math.round((box.b - Math.max(0, box.y - 16) + 16) * DSF) }));
+  await page.locator('[data-model-picker-effort] [data-effort-level="Medium"]').click();
+  await page.keyboard.press("Escape");
 
   console.log(`captured ${shotN} frames into ${OUT}`);
   await browser.close();
