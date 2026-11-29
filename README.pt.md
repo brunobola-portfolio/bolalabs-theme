@@ -16,6 +16,7 @@ O T3 Code Labs mantém o nome T3 Code e acrescenta um pequeno selo **Labs**. Dá
 
 **Aspeto**
 - Azul-noite e ardósia no modo escuro, ardósia clara no modo claro, com o verde-lima da BolaLabs como cor de destaque. O texto sobre o verde é azul-escuro, e o verde, o âmbar e o vermelho dos indicadores distinguem-se do verde-lima.
+- Superfícies calmas: preenchimentos suaves em vez de contornos, linhas finas e discretas, e cor só onde tem significado (estado, limites, contexto, a escolha atual).
 - IBM Plex Sans e Plex Mono, a letra da BolaLabs, se estiverem instaladas; senão, Segoe UI Variable e Cascadia Code. Os títulos das secções são maiúsculas pequenas em letra mono.
 - Cabeçalho "T3 Code" com a etiqueta **Labs**.
 - O ecrã de conversa nova tem uma grelha de pontos e um brilho verde suave atrás da pergunta, e o nome do projeto na cor de destaque.
@@ -30,12 +31,12 @@ O T3 Code Labs mantém o nome T3 Code e acrescenta um pequeno selo **Labs**. Dá
 - Menus de contexto mais arredondados e suaves, com a cor de destaque ao passar o rato. O menu de seleção múltipla ganha ícones (Settle, Snooze, Regenerate titles, Mark unread, Delete) quando o T3 Code o desenha em HTML.
 
 **Observabilidade**
-- **Estado das conversas de relance**: cada conversa na barra lateral ganha uma barra na cor do seu estado: lima enquanto o agente trabalha, âmbar quando precisa da tua aprovação ou resposta, vermelho quando falhou, verde quando tem uma resposta à espera. O ponto do distintivo **Labs** serve de farol para toda a barra lateral: pisca enquanto alguma conversa trabalha e fica âmbar quando uma precisa de ti (vermelho quando uma falhou).
+- **Estado das conversas de relance**: uma conversa que pede atenção ganha uma barra curta ao lado: lima enquanto o agente trabalha, âmbar quando precisa da tua aprovação ou resposta, vermelho quando falhou. As conversas terminadas ficam discretas; o Done a verde já diz tudo. O ponto do distintivo **Labs** serve de farol para toda a barra lateral: pisca enquanto alguma conversa trabalha e fica âmbar quando uma precisa de ti (vermelho quando uma falhou).
 - **Raciocínio de relance**: no seletor de modelos, os níveis enchem-se como um medidor até ao escolhido, em âmbar de Extra High para cima (respostas lentas e caras), e uma linha diz o que esse nível troca ("Balanced · a good default", "Maximum depth · slow, uses the most tokens"). A caixa de texto mostra o nível em barras de sinal.
 - As barras de limite de uso no cartão de detalhes ficam **verdes** com folga, **âmbar** abaixo de 35% restante e **vermelhas** abaixo de 15%.
 - A barra da janela de contexto passa a **âmbar** a partir de 65% usado e a **vermelho** a partir de 85%, para saberes quando a conversa está a ficar cheia.
-- A página **Usage → Limits** (Ctrl+U) mostra um cartão por limite: o número fica verde, âmbar ou vermelho, a barra de uma conta que está a acabar ganha um anel âmbar ou vermelho (cada conta mantém a sua cor) e a indicação de ritmo fica âmbar quando gastas mais depressa do que a janela avança e verde quando tens folga.
-- A caixa de texto ganha um brilho suave na cor de destaque e dicas de teclado que acompanham o que estás a fazer. Numa conversa: ↵ envia, Ctrl+Alt+↵ envia e abre uma conversa nova. Numa conversa nova: Ctrl+↵ envia em segundo plano. Com o agente a trabalhar: ↵ redireciona, Ctrl+↵ põe em fila, Alt+↑ edita a mensagem em fila. As indicações por baixo dela aparecem como etiquetas: o branch em letra monoespaçada e as permissões a verde, ou a âmbar quando o agente tem **Full access**.
+- A página **Usage → Limits** (Ctrl+U) mostra um cartão por limite: o número fica verde, âmbar ou vermelho, num cartão com várias contas, a que está a acabar ganha um anel fino âmbar ou vermelho (cada conta mantém a sua cor) e a indicação de ritmo fica âmbar quando gastas mais depressa do que a janela avança e verde quando tens folga.
+- A caixa de texto tem um contorno discreto que fica levemente verde-lima, com um brilho suave, enquanto escreves, e dicas de teclado que acompanham o que estás a fazer. Numa conversa: ↵ envia, Ctrl+Alt+↵ envia e abre uma conversa nova. Numa conversa nova: Ctrl+↵ envia em segundo plano. Com o agente a trabalhar: ↵ redireciona, Ctrl+↵ põe em fila, Alt+↑ edita a mensagem em fila. As indicações por baixo dela aparecem como etiquetas: o branch em letra monoespaçada e as permissões a verde, ou a âmbar quando o agente tem **Full access**.
 
 ## Pré-visualização
 
@@ -99,7 +100,7 @@ Para custos por modelo, tokens e poupança de cache, abre a página de uso do T3
 
 ## Requisitos e notas
 
-- Precisa de uma versão do T3 Code cujos temas aceitem `css`. Foi testado na Nightly `0.1.11-nightly.20261119`; nightlies mais antigas só importam as cores.
+- Precisa de uma versão do T3 Code cujos temas aceitem `css`. Foi testado na Nightly `0.1.14-nightly.20261127`; nightlies mais antigas só importam as cores.
 - Na app de desktop, os menus de clique direito são menus nativos do sistema e um tema não os consegue alterar. Os ícones aparecem quando o T3 Code corre no browser. Tudo o resto (barra lateral, caixa de texto, seletor de modelos, indicadores, página Usage) fica igual no desktop e na web.
 - Um tema é só CSS, por isso o Clear usa o seletor de projetos do próprio T3: abre debaixo do rato e a escolha faz-se ao largar. Com o rato totalmente parado, ou em ecrã tátil, precisa de um segundo clique. A etiqueta só aparece com o T3 Code em inglês; noutras línguas o filtro mantém o ícone.
 - As dicas de teclado mostram os atalhos predefinidos do T3 Code (com nomes de teclas de Windows e Linux). Se os mudaste, as dicas não sabem.

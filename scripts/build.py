@@ -28,11 +28,10 @@ def rep(old, new):
 rep('&::before{content:"T3";font-size:14.5px;font-weight:700;letter-spacing:-.02em}'
     '&::after{content:"Clawd";font-size:14.5px;font-weight:500;letter-spacing:-.01em;color:var(--o)}',
     '&::before{content:"T3 Code";font-size:14.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}'
-    # BolaLabs eyebrow pill: mono caps, a lime dot, a lime hairline
+    # BolaLabs eyebrow pill: mono caps, a lime dot on a soft lime tint
     '&::after{content:"Labs";font:600 9.5px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;'
     'padding:3px 7px 3px 15px;border-radius:999px;color:var(--ot);'
-    'background:radial-gradient(circle at 7.5px 50%,var(--bk,var(--o)) 2.5px,transparent 3px),color-mix(in srgb,var(--o) 9%,transparent);'
-    'border:1px solid color-mix(in srgb,var(--o) 40%,transparent)}')
+    'background:radial-gradient(circle at 7.5px 50%,var(--bk,var(--o)) 2.5px,transparent 3px),color-mix(in srgb,var(--o) 13%,transparent)}')
 
 
 def icon(body):
@@ -54,11 +53,12 @@ IC = {
     "dot": icon("<circle cx='12' cy='12' r='3'/>"),
 }
 
-# Multi-select menu = a top-level context menu where no item has a leading icon.
+# Multi-select menu = a top-level context menu where no item has a leading icon and the last item is the
+# destructive Delete (other icon-less menus, such as the file browser's, are left alone).
 # Item order from T3 source: [Unpin] Settle, [Snooze ▸], [Regenerate titles], Mark unread, Delete.
-M = '[data-context-menu][data-level="0"]:not(:has(button[role=menuitem]>svg:first-child))'
 B = 'button[role=menuitem]'
 DEL = B + ':is([style*="destructive"],[class*="text-destructive"])'
+M = f'[data-context-menu][data-level="0"]:not(:has({B}>svg:first-child)):has({DEL}:last-child)'
 
 extra = (
     # premium context menus
@@ -84,16 +84,17 @@ extra = (
     f"&{DEL[len(B):]}{{--ic:{IC['trash']}}}"
     f"&{DEL[len(B):]}:not([aria-disabled=true]){{color:var(--err)!important;"
     f"&:is(:hover,:focus-visible){{background:color-mix(in srgb,var(--err) 13%,transparent)!important}}}}}}}}"
-    # composer: accent focus glow + context strip as chips
-    "[data-slot=composer-host]:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--o) 13%,transparent),var(--csh)!important}"
+    # composer: a quiet edge, and on focus a faint accent edge with a soft halo; the context strip as soft chips
+    ":root [data-slot=composer-host]{border-color:var(--line)!important;&:focus-within{border-color:color-mix(in srgb,var(--o) 30%,transparent)!important;"
+    "box-shadow:0 10px 32px -16px color-mix(in srgb,var(--o) 24%,transparent),var(--csh)!important}}"
     ":is([data-slot=composer-context-strip] [data-composer-context-control],[data-slot=composer-context-strip] [data-slot=combobox-trigger]){height:26px!important;padding:0 10px!important;"
     "gap:6px!important;border-radius:999px!important;font-size:12.5px!important;"
-    "background:rgba(127,127,127,.08)!important;border:1px solid var(--line)!important;"
-    "transition:border-color .15s,color .15s;& svg{width:13px!important;height:13px!important}"
-    "&:hover{color:var(--hi)!important;border-color:color-mix(in srgb,var(--o) 45%,transparent)!important}}"
+    "background:rgba(127,127,127,.08)!important;border-color:transparent!important;"
+    "transition:background-color .15s,color .15s;& svg{width:13px!important;height:13px!important}"
+    "&:hover{color:var(--hi)!important;background:rgba(127,127,127,.15)!important}}"
     "[data-chat-provider-model-picker]{border-radius:8px!important;&:hover{background:rgba(127,127,127,.12)!important}}"
     # thread details card
-    "[data-thread-details-card]{border:1px solid var(--sbb)!important;box-shadow:var(--csh)!important}"
+    "[data-thread-details-card]{border-color:transparent!important;box-shadow:var(--csh)!important}"
 )
 # Observability: traffic-light usage + context meters (rows expose "Name: N% left|used")
 U = 'section[aria-label="Usage limits"] [aria-label$="% left"]'
@@ -115,7 +116,7 @@ extra += (
     "&:hover{background:rgba(127,127,127,.08)!important}"
     "&>span:nth-child(2){height:5px!important;background:rgba(127,127,127,.16)!important}"
     "&>span:nth-child(2)>span{background:var(--meter)!important;"
-    "box-shadow:0 0 8px color-mix(in srgb,var(--meter) 45%,transparent)}"
+    "box-shadow:0 0 6px color-mix(in srgb,var(--meter) 30%,transparent)}"
     "&>span:last-child{color:var(--mt,var(--meter))!important;font-weight:600!important}}"
     f"{X}{{--meter:var(--om);--mt:var(--ot)}}"
     f"{any_pct(U, u_mid, 'left')},{any_pct(X, x_mid, 'used')}{{--meter:var(--warn);--mt:initial}}"
@@ -135,11 +136,11 @@ extra += (
     "margin:0 0 3px!important;padding:2px 10px 0!important}"
     f"{D} section[aria-label]>div:first-child>h3{{{EYEBROW}}}"
     f"{U}>span:last-child::after{{content:\" left\";font-weight:400;font-size:11px;color:var(--mu2)}}"
-    f"{D} button[aria-label=\"Add project script\"]{{border:1px dashed color-mix(in srgb,var(--mu) 38%,transparent)!important;"
+    f"{D} button[aria-label=\"Add project script\"]{{border-color:transparent!important;background:rgba(127,127,127,.06)!important;"
     "border-radius:8px!important;margin-top:4px!important;color:var(--mu)!important;"
-    "transition:border-color .15s,color .15s,background-color .15s;"
+    "transition:color .15s,background-color .15s;"
     "& svg{color:var(--o)!important}"
-    "&:hover{border-color:color-mix(in srgb,var(--o) 60%,transparent)!important;color:var(--hi)!important;"
+    "&:hover{color:var(--hi)!important;"
     "background:color-mix(in srgb,var(--o) 8%,transparent)!important}}"
     # tooltips: the first line (the meter's own label) stands out
     "[data-slot=tooltip-viewport]>div>span:first-child:not(:only-child){font-weight:600}"
@@ -163,15 +164,14 @@ extra += (
 # Usage → Limits dialog: one card per limit, a bar per account. Each bar is a button whose label reads
 # "<account>: N% left, resets in …"; the fill keeps the account's colour, so the status rides on a ring instead.
 L = '[role=dialog][aria-label=Usage]'
-PB = 'button[aria-label*="% left, "]'
+PB = '[aria-label*="% left, "]'  # a button per account; a single-account bar is a div[role=img] in newer T3
 ROW = f'{L} section>div:has({PB})'
 def pool(nums):
     return any_pct(PB, nums, "left")
 extra += (
     f"{L} section>h2{{font-size:14px!important;font-weight:600!important;letter-spacing:-.01em}}"
-    f"{ROW}{{--lvl:var(--ok);border-radius:12px!important;border-color:var(--line)!important;"
-    "background:rgba(127,127,127,.035);transition:border-color .15s,background-color .15s;"
-    "&:hover{border-color:color-mix(in srgb,var(--o) 30%,var(--line))!important;background:rgba(127,127,127,.06)}"
+    f"{ROW}{{--lvl:var(--ok);border-radius:12px!important;border-color:transparent!important;"
+    "background:rgba(127,127,127,.045);transition:background-color .15s;&:hover{background:rgba(127,127,127,.07)}"
     # title as a quiet eyebrow, the number as the hero
     "&>div:first-child>span:first-child{font-size:12px!important;font-weight:600!important;color:var(--mu)!important;"
     "letter-spacing:.02em}"
@@ -185,7 +185,7 @@ extra += (
     f'{L} [role=img][aria-label^="Under pace"]{{color:var(--ok)!important}}'
     # the bars: richer fill, calmer hatching, crisper pace marker, readable labels
     f"{L} {PB}{{--lvl:transparent;border-radius:8px!important;"
-    "box-shadow:inset 0 0 0 1.5px var(--lvl),0 1px 0 rgba(255,255,255,.03);transition:box-shadow .15s,filter .15s;"
+    "box-shadow:inset 0 0 0 1px var(--lvl);transition:box-shadow .15s,filter .15s;"
     "&:hover{filter:brightness(1.08)}"
     "&>div[aria-hidden]{border-radius:8px!important}"
     "&>div[aria-hidden]>div>div:first-child{opacity:.6!important;border-radius:8px!important;"
@@ -193,9 +193,10 @@ extra += (
     "&>div[aria-hidden]>div>div:nth-child(2){opacity:.11!important}"
     "&>span[aria-hidden]:first-of-type{width:2px!important;box-shadow:0 0 0 1px rgba(0,0,0,.35)}"
     "&>div:last-child{font-size:12px!important;font-weight:600;text-shadow:0 1px 2px var(--sh)}"
-    "&>div:last-child>span:last-child{border-radius:6px!important;border:1px solid var(--line)}}"
-    f"{L} :is({pool(u_mid)}){{--lvl:color-mix(in srgb,var(--warn) 85%,transparent)}}"
-    f"{L} :is({pool(u_low)}){{--lvl:var(--err)}}"
+    "&>div:last-child>span:last-child{border-radius:6px!important;border:0!important}}"
+    f"{ROW}:not(:has({PB}~{PB})) {PB}{{box-shadow:none}}"
+    f"{L} :is({pool(u_mid)}){{--lvl:color-mix(in srgb,var(--warn) 70%,transparent)}}"
+    f"{L} :is({pool(u_low)}){{--lvl:color-mix(in srgb,var(--err) 80%,transparent)}}"
     # Cost / Tokens / Limits switch: the active view in the accent
     f"{L} [data-slot=toggle-group] [data-slot=toggle][aria-pressed=true]{{"
     "background:color-mix(in srgb,var(--o) 16%,transparent)!important;color:var(--hi)!important}"
@@ -209,15 +210,15 @@ rep('&>div.shrink-0>[aria-label="Add project"]::after{content:"Add project"}'
     '&>div.shrink-0>:not([aria-label="New thread"],[aria-label="Add project"]){order:-1;&::after{content:"Projects"}}',
     '&>div.shrink-0>:not([aria-label="New thread"]){flex:0 0 34px;width:34px!important;justify-content:center!important;padding:0!important;'
     'height:36px!important;min-height:36px!important;max-height:36px!important;border-radius:10px!important;'
-    'background:var(--sb)!important;border:1px solid var(--sbb)!important;color:var(--mu)!important;'
-    '&:hover{color:var(--hi)!important;border-color:rgba(127,127,127,.3)!important}}'
+    'background:var(--sb)!important;border-color:transparent!important;color:var(--mu)!important;'
+    '&:hover{color:var(--hi)!important;background:rgba(127,127,127,.14)!important}}'
     '&>div.shrink-0>:not([aria-label="New thread"],[aria-label="Add project"]){order:-1}')
 rep('&>div.shrink-0>[aria-label="New thread"]{order:5;margin-top:8px!important;',
     '&>div.shrink-0>[aria-label="New thread"]{order:5;margin-top:4px!important;white-space:nowrap;')
 rep('justify-content:center!important;gap:8px!important;background:var(--o)!important;',
     'justify-content:flex-start!important;padding:0 7px 0 12px!important;gap:8px!important;background:var(--o)!important;')
 KEY = ("font:500 10px/1 var(--fm);letter-spacing:-.03em;white-space:nowrap;"
-       "color:var(--on);background:rgba(2,6,23,.13);padding:4px 5px;border-radius:5px")
+       "color:var(--mu);background:rgba(127,127,127,.13);padding:4px 5px;border-radius:5px")
 rep('&::after{content:"New chat"}&::before{content:"Ctrl+N";position:absolute;right:12px;top:50%;'
     'transform:translateY(-50%);font-size:11.5px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.8);'
     'background:rgba(0,0,0,.14);padding:2px 6px;border-radius:5px}',
@@ -226,7 +227,7 @@ rep('&::after{content:"New chat"}&::before{content:"Ctrl+N";position:absolute;ri
     f'&::before{{content:"Ctrl N";order:2;margin-left:auto;{KEY}}}'
     '&>span[aria-hidden]{display:inline-flex!important;order:3;position:static!important;width:auto!important;'
     'height:auto!important;translate:none!important;transform:none!important;'
-    f'&::after{{content:"\\21E7\\2009project";{KEY};background:rgba(2,6,23,.08)}}}}')
+    f'&::after{{content:"\\21E7\\2009project";{KEY};background:rgba(127,127,127,.08)}}}}')
 
 # Active project filter: the 34px icon becomes a chip above the list: funnel, project name, Clear pill.
 # The name comes from the trigger's label ("Filter threads by project: <name>", or "Projects: <name>" in T3 builds
@@ -246,8 +247,8 @@ ALL = f"{FP} [data-slot=combobox-item]:not(:has(button)):has([data-slot=combobox
 extra += (
     f"{FC}{{order:6!important;flex:1 0 100%;display:block!important;position:relative;width:100%!important;overflow:hidden;"
     "margin-top:4px!important;padding:0 76px 0 35px!important;text-align:left!important;color:var(--hi)!important;"
-    "border-color:var(--ob)!important;background:color-mix(in srgb,var(--o) 8%,var(--sb))!important;"
-    "&:hover{border-color:color-mix(in srgb,var(--o) 70%,transparent)!important}"
+    "border-color:transparent!important;background:color-mix(in srgb,var(--o) 8%,var(--sb))!important;"
+    "&:hover{background:color-mix(in srgb,var(--o) 13%,var(--sb))!important}"
     "&::first-line{font-size:1px;word-spacing:40px}"
     "&::before{content:attr(aria-label);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;"
     "height:68px;margin-top:-34px;font-size:13px;font-weight:500;line-height:34px;text-indent:calc(100% - 150px);"
@@ -301,7 +302,7 @@ extra += (
     "opacity:.8;transition:opacity .15s}"
     "[data-draft-project-trigger]:hover::after,[data-draft-project-trigger][data-popup-open]::after{opacity:1}"
     f'{DH}>p>button::after{{content:"Ctrl Alt N";margin-left:8px;font-size:10.5px;font-weight:500;'
-    "padding:2px 5px;border-radius:5px;border:1px solid var(--line);color:var(--mu2)}"
+    "padding:2px 5px;border-radius:5px;background:rgba(127,127,127,.12);color:var(--mu2)}"
 )
 
 # Composer: keyboard hints while you type (T3's default bindings), and the permission mode at a glance.
@@ -323,7 +324,6 @@ extra += (
     f"@media (max-width:1000px){{{CF}::after{{display:none}}}}"
     '[data-slot=composer-context-strip] button[aria-label^="Permissions:"]{--pm:var(--ok);'
     "color:color-mix(in srgb,var(--pm) 80%,var(--hi))!important;"
-    "border-color:color-mix(in srgb,var(--pm) 40%,transparent)!important;"
     "background:color-mix(in srgb,var(--pm) 9%,transparent)!important}"
     '[data-slot=composer-context-strip] button[aria-label="Permissions: Full access"]{--pm:var(--warn)}'
     '[data-slot=composer-context-strip] button[aria-label^="Branch:"] [title]{font-family:var(--font-mono,ui-monospace),monospace;font-size:12px}'
@@ -333,13 +333,11 @@ extra += (
 MP = "[data-model-picker-content]"
 extra += (
     f"{MP} [data-model-picker-provider] button[aria-pressed=true]{{"
-    "background:color-mix(in srgb,var(--o) 16%,transparent)!important;color:var(--hi)!important;border-radius:8px!important;"
-    "box-shadow:inset 0 -2px 0 var(--o)}"
+    "background:color-mix(in srgb,var(--o) 16%,transparent)!important;color:var(--hi)!important;border-radius:8px!important}"
     f'{MP} button[aria-label="Remove from favorites"] svg{{color:var(--o)!important;fill:var(--o)!important}}'
     f"{MP} [data-slot=combobox-item]{{border-radius:8px!important;transition:background-color .1s}}"
     f"{MP} [data-slot=combobox-item][data-highlighted]{{background:color-mix(in srgb,var(--o) 12%,transparent)!important}}"
-    f"{MP} [data-slot=combobox-item][aria-selected=true]{{color:var(--hi)!important;font-weight:600;"
-    "box-shadow:inset 2px 0 0 var(--o)}"
+    f"{MP} [data-slot=combobox-item][aria-selected=true]{{color:var(--hi)!important;font-weight:600}}"
     "[data-model-picker-effort] [role=radio][aria-checked=true]{color:var(--ot)!important;font-weight:600}"
     f"div:has(>{MP})::after{{content:\"\\2191\\2193  move   \\B7   \\21B5  choose   \\B7   Esc  close   \\B7   Ctrl \\21E7 M  toggle\";"
     "display:block;white-space:pre;padding:7px 14px 8px;font-size:11px;color:var(--mu2);"
@@ -384,8 +382,7 @@ extra += (
 P = "[data-command-palette]"
 extra += (
     f"{P} [data-slot=command-item]{{border-radius:8px!important;transition:background-color .1s}}"
-    f"{P} [data-slot=command-item][data-highlighted]{{background:linear-gradient(var(--ro),var(--ro))!important;"
-    "box-shadow:inset 2px 0 0 var(--o)}"
+    f"{P} [data-slot=command-item][data-highlighted]{{background:linear-gradient(var(--ro),var(--ro))!important}}"
     f"{P} [data-slot=command-shortcut]{{font-variant-numeric:tabular-nums}}"
     # every other list popup (project switcher, branch picker, menus) gets the same accent row
     ":is([data-slot=combobox-popup] [data-slot=combobox-item],[data-slot=menu-popup] [data-slot=menu-item])[data-highlighted]{"
@@ -399,7 +396,7 @@ extra += (
 # and the project name in the accent.
 extra += (
     "[data-chat-canvas]:has([data-draft-project-trigger])::before{content:\"\";position:absolute;inset:0;z-index:1;pointer-events:none;"
-    "background:radial-gradient(ellipse 34% 26% at 50% 40%,color-mix(in srgb,var(--o) 10%,transparent),transparent 70%),"
+    "background:radial-gradient(ellipse 34% 26% at 50% 40%,color-mix(in srgb,var(--o) 7%,transparent),transparent 70%),"
     "radial-gradient(circle,var(--dot) 1px,transparent 1.5px) 0 0/28px 28px;"
     "-webkit-mask:radial-gradient(ellipse 65% 60% at 50% 42%,#000 25%,transparent 80%)}"
     "h1:has([data-draft-project-trigger]){font-weight:600!important;letter-spacing:-.025em}"
@@ -421,13 +418,12 @@ def st(*words):
 
 
 RUN, ATT, BAD = st("Working", "Setting up", "Goal"), st("Approval", "Input", "Request", "Limited"), st("Failed")
-TINT = "background-image:linear-gradient(var(--sx),var(--sx))"
 extra += (
-    f"{R}{{box-shadow:inset 3px 0 0 var(--st,transparent)}}"
+    f"{R}{{background-image:linear-gradient(var(--st,#0000),var(--st,#0000));background-size:3px 44%;"
+    "background-position:0 50%;background-repeat:no-repeat}"
     f"{R}{RUN}{{--st:var(--o)}}"
-    f"{R}{st('Done', 'Woke')}{{--st:color-mix(in srgb,var(--ok) 75%,transparent)}}"
-    f"{R}{ATT}{{--st:var(--warn);--sx:color-mix(in srgb,var(--warn) 6%,transparent);{TINT}}}"
-    f"{R}{BAD}{{--st:var(--err);--sx:color-mix(in srgb,var(--err) 6%,transparent);{TINT}}}"
+    f"{R}{ATT}{{--st:var(--warn)}}"
+    f"{R}{BAD}{{--st:var(--err)}}"
     f"body:has({R}{RUN}) {HOME}::after{{animation:t3bk 1.2s steps(1) infinite}}"
     f"body:has({R}{BAD}) {HOME}{{--bk:var(--err);&::after{{animation:none}}}}"
     f"body:has({R}{ATT}) {HOME}{{--bk:var(--warn);&::after{{animation:none}}}}"
@@ -446,6 +442,26 @@ c = c.replace("switch-thumb]{background:#fff", "switch-thumb]{background:var(--o
 for old, new in {"#2A2A2A": "#152033", "#3C3C3C": "#22304A", "#505050": "#33445F", "#1F1F1F": "#0D1526"}.items():
     assert old in c, old
     c = c.replace(old, new)
+
+# New chat: a quiet row like the search box, with the lime only on its icon; its key caps go neutral.
+rep("background:var(--o)!important;color:var(--on)!important;font-weight:500!important;border:none!important;"
+    "box-shadow:0 1px 2px rgba(0,0,0,.25)!important;&:hover{background:var(--o2)!important}&:active{background:var(--o3)!important}"
+    "& svg{color:var(--on)!important;stroke:var(--on)!important}&::after{content:\"New chat",
+    "background:var(--sb)!important;color:var(--hi)!important;font-weight:500!important;"
+    "border:none!important;box-shadow:none!important;&:hover{background:rgba(127,127,127,.14)!important}"
+    "&:active{background:rgba(127,127,127,.2)!important}"
+    "& svg{color:var(--o)!important;stroke:var(--o)!important}&::after{content:\"New chat")
+
+HB = 'a[aria-label="T3 Code home"]'
+rep(HB + "{gap:5px;align-items:center;&>span{display:none!important}&::before{content:\"T3 Code\";font-size:14.5px;"
+    "font-weight:600;letter-spacing:-.02em;white-space:nowrap}",
+    HB + "{gap:5px;align-items:center;&:not([data-sidebar-brand]){&>span{display:none!important}&::before{content:\"T3 Code\";"
+    "font-size:14.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}")
+# The Labs pill is for stock T3 Code; a fork with its own wordmark (Blabs) keeps only the beacon dot.
+rep("3px),color-mix(in srgb,var(--o) 13%,transparent)}}",
+    "3px),color-mix(in srgb,var(--o) 13%,transparent)}}"
+    "&[data-sidebar-brand]::after{content:\"\";width:6px;height:6px;border-radius:50%;background:var(--bk,var(--o))}}")
+c = c.replace(HB, ':is(' + HB + ',[data-sidebar-brand])')  # stock T3 Code, and Blabs
 
 # Typography: IBM Plex, as on bolalabs.pt, when installed; otherwise Windows 11's Segoe UI Variable and Cascadia.
 rep('body{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;',
@@ -471,18 +487,18 @@ setvars(":root", {
     "--ro": "color-mix(in srgb,#7FC528 12%,transparent)", "--err": "#F87171", "--warn": "#FBBF24", "--ok": "#34D399",
     "--hi": "#F1F5F9", "--hi2": "#fff", "--mu": "#94A3B8", "--mu2": "#8391A7", "--mu3": "#8492A9",
     "--seg": "#22304A", "--pop": "#152033", "--off": "#22304A", "--offi": "#64748B", "--dot": "rgba(148,163,184,.11)",
-    "--sb": "rgba(148,163,184,.07)", "--sbb": "rgba(148,163,184,.16)", "--sh": "rgba(2,6,23,.55)",
-    "--line": "rgba(148,163,184,.14)",
+    "--sb": "rgba(148,163,184,.07)", "--sbb": "rgba(148,163,184,.1)", "--sh": "rgba(2,6,23,.55)",
+    "--line": "rgba(148,163,184,.1)",
 })
 setvars(":root:not(.dark)", {
     "--o2": "#8FD13A", "--o3": "#6BAA1F", "--o4": "#3F6212", "--pk": "#3F6212",
     "--ot": "#3F6212", "--om": "#65A30D", "--ob": "color-mix(in srgb,#65A30D 75%,transparent)", "--mc": "#475569",
     "--ro": "color-mix(in srgb,#7FC528 18%,transparent)", "--err": "#B91C1C", "--warn": "#A16207", "--ok": "#047857",
-    "--sb": "#fff", "--sbb": "#E2E8F0", "--sh": "rgba(15,23,42,.1)", "--cb": "#E2E8F0",
+    "--sb": "#fff", "--sbb": "#E6EBF1", "--sh": "rgba(15,23,42,.1)", "--cb": "#E2E8F0",
     "--csh": "0 1px 3px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.05)",
     "--hi": "#0F172A", "--hi2": "#0F172A", "--mu": "#475569", "--mu2": "#5B6B82", "--mu3": "#5B6B82",
     "--seg": "#fff", "--pop": "#fff", "--off": "#E2E8F0", "--offi": "#94A3B8", "--dot": "rgba(15,23,42,.09)",
-    "--line": "rgba(15,23,42,.09)",
+    "--line": "rgba(15,23,42,.07)",
 })
 
 DARK = dict(

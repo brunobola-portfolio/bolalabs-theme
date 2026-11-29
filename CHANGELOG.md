@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+### Changed
+- Quieter look: soft fills instead of outlines across the sidebar header, composer chips, the details card, the
+  Usage cards, the project filter chip, the Labs pill and the Ctrl Alt N key cap. Hairlines are fainter in both
+  modes.
+- New chat is a quiet row like the search box, with the lime only on its icon; its key caps are neutral.
+- The composer has a quiet edge; while you type it turns faintly lime with a soft glow (no 3px ring).
+- Thread states: a short centred bar only for Working, needs-you and Failed, with no row tint. Done stays quiet.
+- Model picker and command palette: the chosen or highlighted row is a fill, with no side bar or underline.
+- Usage → Limits: a single-account card colours its number only; the thin ring is kept for cards with several
+  accounts.
+- The header rules also match `[data-sidebar-brand]`: a fork that marks its home link keeps its own wordmark and
+  gets the beacon as a plain dot, without the Labs pill.
+- Usage → Limits also styles single-account bars drawn as `div[role=img]` (newer T3 builds), not only buttons.
+
+### Fixed
+- Menu icons only go on the multi-select menu (its last item is Delete). Other icon-less menus, such as the file
+  browser's, no longer get misleading icons.
+
 ## [0.9.0] - 2026-11-29
 
 ### Added

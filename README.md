@@ -16,6 +16,7 @@ T3 Code Labs keeps the T3 Code name and adds a small **Labs** badge. It restyles
 
 **Look and feel**
 - Night navy and slate in dark mode, cool slate in light mode, with the BolaLabs lime as the accent. Text on lime is navy, and the green, amber and red of the meters stay apart from the lime.
+- Quiet surfaces: soft fills instead of outlines, faint hairlines, and colour only where it means something (state, limits, context, the current choice).
 - IBM Plex Sans and Plex Mono, the BolaLabs type, when they are installed; otherwise Segoe UI Variable and Cascadia Code. Section titles are small mono capitals.
 - "T3 Code" header with a **Labs** pill.
 - The new thread screen has a dotted grid and a soft lime glow behind the question, and the project name in the accent.
@@ -30,12 +31,12 @@ T3 Code Labs keeps the T3 Code name and adds a small **Labs** badge. It restyles
 - Rounded, softer context menus with an accent hover. Icons are added to the multi-select menu (Settle, Snooze, Regenerate titles, Mark unread, Delete) when T3 Code renders it in HTML.
 
 **Observability**
-- **Thread states at a glance**: each sidebar row gets a rail in its state's colour: lime while the agent works, amber when it needs your approval or input, red when it failed, green when a reply is waiting. The dot in the **Labs** pill is a beacon for the whole sidebar: it blinks while any thread works, and turns amber when one needs you (red when one failed).
+- **Thread states at a glance**: a thread that needs a look gets a short bar beside it: lime while the agent works, amber when it needs your approval or input, red when it failed. Finished threads stay quiet; their green Done says enough. The dot in the **Labs** pill is a beacon for the whole sidebar: it blinks while any thread works, and turns amber when one needs you (red when one failed).
 - **Reasoning at a glance**: in the model picker the levels fill like a gauge up to the one you chose, amber from Extra High up (slow and costly turns), with a line that says what the level trades ("Balanced · a good default", "Maximum depth · slow, uses the most tokens"). The composer shows the level as signal bars.
 - Usage-limit meters in the thread details card are **green** while you have room, **amber** below 35% left and **red** below 15% left.
 - The context-window meter turns **amber** at 65% used and **red** at 85%, so you know when a thread is getting full.
-- The **Usage → Limits** page (Ctrl+U) gets one card per limit: the number turns green, amber or red, an account bar that runs low gets an amber or red ring (accounts keep their own colours), and the pace hint shows amber when you spend faster than the window and green when you have headroom.
-- The composer gets a soft accent glow and key hints that follow what you are doing. In a thread: ↵ sends, Ctrl+Alt+↵ sends and opens a new thread. On a new thread: Ctrl+↵ sends in the background. While the agent works: ↵ steers, Ctrl+↵ queues, Alt+↑ edits the queued message. Its context strip shows as chips: the branch in monospace, and the permission mode in green, or amber when the agent has **Full access**.
+- The **Usage → Limits** page (Ctrl+U) gets one card per limit: the number turns green, amber or red, when a card holds several accounts, the one that runs low gets a thin amber or red ring (accounts keep their own colours), and the pace hint shows amber when you spend faster than the window and green when you have headroom.
+- The composer has a quiet edge that turns faintly lime with a soft glow while you type, and key hints that follow what you are doing. In a thread: ↵ sends, Ctrl+Alt+↵ sends and opens a new thread. On a new thread: Ctrl+↵ sends in the background. While the agent works: ↵ steers, Ctrl+↵ queues, Alt+↑ edits the queued message. Its context strip shows as chips: the branch in monospace, and the permission mode in green, or amber when the agent has **Full access**.
 
 ## Preview
 
@@ -99,7 +100,7 @@ For cost per model, tokens and cache savings, open T3 Code's built-in usage page
 
 ## Requirements and notes
 
-- Needs a T3 Code build whose themes accept `css`. It was tested on Nightly `0.1.11-nightly.20261119`; older nightlies import the colours only.
+- Needs a T3 Code build whose themes accept `css`. It was tested on Nightly `0.1.14-nightly.20261127`; older nightlies import the colours only.
 - On the desktop app, right-click menus are native OS menus, which themes cannot style. The menu icons show up when T3 Code runs in the browser. Everything else (sidebar, composer, model picker, meters, Usage page) looks the same on desktop and web.
 - Themes are CSS only, so Clear works through T3's own project picker: it opens right under the pointer and choosing happens on release. With a perfectly still mouse, or on touch, it takes a second click. The chip needs T3 Code in English; in other languages the filter keeps its icon.
 - The key hints show T3 Code's default shortcuts (Windows and Linux labels). If you remapped them, the hints do not know.

@@ -32,8 +32,10 @@ Guidance for agents working on T3 Code Labs, a T3 Code theme (one JSON file with
 
 ## Selectors this theme relies on
 
-- Header: `a[aria-label="T3 Code home"]`.
-- Multi-select menu: `[data-context-menu][data-level="0"]` with no item that starts with an `svg`. Items carry no id,
+- Header: `a[aria-label="T3 Code home"]`, or `[data-sidebar-brand]` in forks that mark their home link (they keep
+  their wordmark and get the beacon as a plain dot, no Labs pill; the back/forward buttons are hidden in both).
+- Multi-select menu: `[data-context-menu][data-level="0"]` with no item that starts with an `svg` and the destructive
+  Delete as its last item. Items carry no id,
   so icons hang off two semantic anchors: Snooze has `aria-haspopup`, Delete uses the destructive colour (inline
   `style` or `text-destructive*` class). The rest is placed next to them, following T3's order: [Unpin], Settle,
   [Snooze ▸], [Regenerate titles], Mark unread, Delete.
@@ -45,7 +47,7 @@ Guidance for agents working on T3 Code Labs, a T3 Code theme (one JSON file with
   `[aria-expanded]`, the icon as first child, the count as `span.tabular-nums` and the working dot as the span holding
   `.sr-only`.
 - Usage → Limits dialog: `[role=dialog][aria-label=Usage]`. Each limit is a `section>div` card; each account bar is a
-  `button` labelled `<account>: N% left, resets in …` whose first hidden child holds the fill (keeps the account's
+  `button` labelled `<account>: N% left, resets in …` (a `div[role=img]` for a single account in newer builds) whose first hidden child holds the fill (keeps the account's
   colour) and the hatched rest of the window. Pace icons are `[role=img]` labelled `Ahead of pace…`, `Under pace…`,
   `On pace…`. The big number is coloured only when the card has a single account bar.
 - Sidebar header: the row holding `[aria-label="New thread"]` (search box, then `div.shrink-0` with the project filter,
