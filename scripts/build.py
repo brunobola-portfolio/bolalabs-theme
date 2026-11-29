@@ -99,8 +99,15 @@ extra = (
 U = 'section[aria-label="Usage limits"] [aria-label$="% left"]'
 X = 'section[aria-label="Context window"] [aria-label$="% used"]'
 def any_pct(base, nums, suffix):
-    # " 5% l" is unique in "Session: 5% left" and "Claude: 5% left, resets…" (" 15% l" has a digit before the 5)
-    return f"{base}:is(" + ",".join(f'[aria-label*=" {n}% {suffix[0]}"]' for n in nums) + ")"
+    # " 5% l" is unique in "Session: 5% left" and "Claude: 5% left, resets…" (" 15% l" has a digit before the 5).
+    # A whole decade from 20 up is one test: ": 2" but not ": 2%" is 20-29 (no value has three digits there).
+    nums, parts = set(nums), []
+    for d in range(2, 10):
+        if set(range(d * 10, d * 10 + 10)) <= nums:
+            nums -= set(range(d * 10, d * 10 + 10))
+            parts.append(f'[aria-label*=": {d}"]:not([aria-label*=": {d}%"])')
+    parts += [f'[aria-label*=" {n}% {suffix[0]}"]' for n in sorted(nums)]
+    return f"{base}:is(" + ",".join(parts) + ")"
 u_low, u_mid = range(0, 15), range(15, 35)
 x_high, x_mid = range(85, 101), range(65, 85)
 extra += (
@@ -120,6 +127,9 @@ extra += (
 D = "[data-thread-details-card]"
 # BolaLabs eyebrow: small mono caps, wide tracking
 EYEBROW = "font:600 10px/1.4 var(--fm)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--mu2)!important"
+# the sidebar's "Recents" title (a Clawd pseudo-element) in the same voice
+rep('content:"Recents";order:0;display:block;padding:12px 14px 4px;font-size:13.5px;font-weight:500;color:var(--mu)',
+    'content:"Recents";order:0;display:block;padding:14px 14px 6px;' + EYEBROW)
 extra += (
     f"{D} section[aria-label]>div:first-child:has(>h3){{display:flex!important;min-height:0!important;"
     "margin:0 0 3px!important;padding:2px 10px 0!important}"
@@ -216,7 +226,7 @@ rep('&::after{content:"New chat"}&::before{content:"Ctrl+N";position:absolute;ri
     f'&::before{{content:"Ctrl N";order:2;margin-left:auto;{KEY}}}'
     '&>span[aria-hidden]{display:inline-flex!important;order:3;position:static!important;width:auto!important;'
     'height:auto!important;translate:none!important;transform:none!important;'
-    f'&::after{{content:"\\21E7 project";{KEY};background:rgba(2,6,23,.08)}}}}')
+    f'&::after{{content:"\\21E7\\2009project";{KEY};background:rgba(2,6,23,.08)}}}}')
 
 # Active project filter: the 34px icon becomes a chip above the list: funnel, project name, Clear pill.
 # The name comes from the trigger's label ("Filter threads by project: <name>", or "Projects: <name>" in T3 builds
