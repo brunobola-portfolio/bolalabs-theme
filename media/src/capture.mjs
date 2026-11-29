@@ -112,6 +112,23 @@ const pageInit = (args) => {
         if (val && kind === "used") val.textContent = `${Math.round(pct * 2)}k / 200k`;
       }
     },
+    // Shows the i-th visible sidebar row in a run state, as T3 would: the status in its label ("<title>, <status>,
+    // <project>") and the coloured pill in its status slot. The demo has no live agents to put rows in these states.
+    state(i, status) {
+      const P = {
+        Working: ["text-info-foreground", '<path d="M21 12a9 9 0 1 1-6.219-8.56"/>'],
+        Approval: ["text-warning-foreground", '<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>'],
+        Input: ["text-indigo-600 dark:text-indigo-300", '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'],
+        Failed: ["text-error-foreground", '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>'],
+        Done: ["text-success-foreground", '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'],
+      };
+      const row = [...document.querySelectorAll("[data-thread-item]>[data-sidebar-row]")].filter((r) => r.offsetParent)[i];
+      if (!row || !P[status]) return;
+      const parts = row.getAttribute("aria-label").split(", ");
+      row.setAttribute("aria-label", `${parts[0]}, ${status}, ${parts.at(-1)}`);
+      const slot = row.querySelector("[class*=sidebar-status-slot]>span:first-child") ?? row.querySelector(":scope>div>span:nth-child(2)>span:first-child");
+      if (slot) slot.innerHTML = `<span class="inline-flex items-center gap-1 font-medium ${P[status][0]}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-4" aria-hidden="true">${P[status][1]}</svg>${status}</span>`;
+    },
     // Sets the i-th limit card of the Usage dialog (single account) to `pct` % left.
     limit(i, pct) {
       const rows = [...document.querySelectorAll('[role=dialog][aria-label=Usage] section>div')]
@@ -326,6 +343,18 @@ async function main() {
   await page.waitForTimeout(600);
   await mouseAway();
   await shot("stills/filter-cleared-dark.png");
+
+  // ---- thread states (dark): rows in each run state, so the rails and the Labs beacon show. Stock T3 has the
+  // same pills, without the rails.
+  await page.goto(URL + "/");
+  await page.waitForTimeout(2500);
+  await mouseAway();
+  await page.evaluate(() => ["Working", "Approval", "Done", "Failed", "Input"].forEach((s, i) => window.__labs.state(i, s)));
+  await page.waitForTimeout(300);
+  await shot("stills/states-after-dark.png");
+  await themed(false); await shot("stills/states-before-dark.png"); await themed(true);
+  const side = await page.locator("[data-thread-item]>[data-sidebar-row]:visible").first().boundingBox();
+  console.log("states crop (1920 px): sidebar right edge", Math.round((side.x + side.width) * DSF));
 
   // ---- reasoning levels (dark): the model picker on a new thread, one still per level (the gauge fills, amber
   // from Extra High up, and the caption changes), with the composer's signal bars under it. Needs a model with

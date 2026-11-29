@@ -30,6 +30,7 @@ O T3 Code Labs mantém o nome T3 Code e acrescenta um pequeno selo **Labs**. Dá
 - Menus de contexto mais arredondados e suaves, com a cor de destaque ao passar o rato. O menu de seleção múltipla ganha ícones (Settle, Snooze, Regenerate titles, Mark unread, Delete) quando o T3 Code o desenha em HTML.
 
 **Observabilidade**
+- **Estado das conversas de relance**: cada conversa na barra lateral ganha uma barra na cor do seu estado: lima enquanto o agente trabalha, âmbar quando precisa da tua aprovação ou resposta, vermelho quando falhou, verde quando tem uma resposta à espera. O ponto do distintivo **Labs** serve de farol para toda a barra lateral: pisca enquanto alguma conversa trabalha e fica âmbar quando uma precisa de ti (vermelho quando uma falhou).
 - **Raciocínio de relance**: no seletor de modelos, os níveis enchem-se como um medidor até ao escolhido, em âmbar de Extra High para cima (respostas lentas e caras), e uma linha diz o que esse nível troca ("Balanced · a good default", "Maximum depth · slow, uses the most tokens"). A caixa de texto mostra o nível em barras de sinal.
 - As barras de limite de uso no cartão de detalhes ficam **verdes** com folga, **âmbar** abaixo de 35% restante e **vermelhas** abaixo de 15%.
 - A barra da janela de contexto passa a **âmbar** a partir de 65% usado e a **vermelho** a partir de 85%, para saberes quando a conversa está a ficar cheia.
@@ -66,6 +67,10 @@ O T3 Code Labs mantém o nome T3 Code e acrescenta um pequeno selo **Labs**. Dá
 
 ![Filtro de projeto antes e depois](media/project-filter.png)
 
+**Estado das conversas**, antes e depois (barras por estado, e o farol Labs fica âmbar quando uma conversa precisa de ti)
+
+![Estado das conversas antes e depois](media/thread-states.png)
+
 [Ver o filme de apresentação](media/t3-code-labs-film.mp4) (66 s, com som). Toda a interface que aparece é a web app real do T3 Code a correr numa instância de demonstração, montada em HTML; a música e os efeitos sonoros são sintetizados de raiz em cerca de 200 linhas de JavaScript. A [transição antes/depois](media/before-after.mp4) também existe como clip curto. Todos os media usam dados fictícios e podem ser gerados de novo com os scripts em [`media/src`](media/src/README.md).
 
 ## Instalar
@@ -80,6 +85,8 @@ t3 theme set ./t3-code-labs.json
 **Ou à mão:** descarrega o [`t3-code-labs.json`](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest/download/t3-code-labs.json) da [última versão](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest). No T3 Code abre **Settings → Appearance → Add theme**, arrasta o ficheiro (ou cola-o em **Theme JSON**) e escolhe **T3 Code Labs**.
 
 Inclui modo escuro e claro.
+
+**Só as cores?** O [`t3-code-labs-palette.json`](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest/download/t3-code-labs-palette.json) é um tema irmão, **T3 Code Labs Palette**: o azul-noite, o ardósia e o lima da BolaLabs e a letra IBM Plex sobre o T3 Code original, sem mudar o layout. Instala-se da mesma forma.
 
 ### Definições recomendadas
 

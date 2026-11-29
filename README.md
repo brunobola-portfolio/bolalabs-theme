@@ -30,6 +30,7 @@ T3 Code Labs keeps the T3 Code name and adds a small **Labs** badge. It restyles
 - Rounded, softer context menus with an accent hover. Icons are added to the multi-select menu (Settle, Snooze, Regenerate titles, Mark unread, Delete) when T3 Code renders it in HTML.
 
 **Observability**
+- **Thread states at a glance**: each sidebar row gets a rail in its state's colour: lime while the agent works, amber when it needs your approval or input, red when it failed, green when a reply is waiting. The dot in the **Labs** pill is a beacon for the whole sidebar: it blinks while any thread works, and turns amber when one needs you (red when one failed).
 - **Reasoning at a glance**: in the model picker the levels fill like a gauge up to the one you chose, amber from Extra High up (slow and costly turns), with a line that says what the level trades ("Balanced · a good default", "Maximum depth · slow, uses the most tokens"). The composer shows the level as signal bars.
 - Usage-limit meters in the thread details card are **green** while you have room, **amber** below 35% left and **red** below 15% left.
 - The context-window meter turns **amber** at 65% used and **red** at 85%, so you know when a thread is getting full.
@@ -66,6 +67,10 @@ T3 Code Labs keeps the T3 Code name and adds a small **Labs** badge. It restyles
 
 ![Project filter before and after](media/project-filter.png)
 
+**Thread states**, before and after (rails by state, and the Labs beacon turns amber when a thread needs you)
+
+![Thread states before and after](media/thread-states.png)
+
 [Watch the launch film](media/t3-code-labs-film.mp4) (66 s, with sound). Every frame of the UI is the real T3 Code web app running on a demo instance, composited from HTML; the music and sound effects are synthesized from scratch in about 200 lines of JavaScript. The [before/after wipe](media/before-after.mp4) is also available as a short clip. All media use demo data, and you can regenerate them with the scripts in [`media/src`](media/src/README.md).
 
 ## Install
@@ -80,6 +85,8 @@ t3 theme set ./t3-code-labs.json
 **Or by hand:** download [`t3-code-labs.json`](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest/download/t3-code-labs.json) from the [latest release](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest). In T3 Code, open **Settings → Appearance → Add theme**, drop the file in (or paste it into **Theme JSON**), then pick **T3 Code Labs**.
 
 Dark and light modes are both included.
+
+**Just the colours?** [`t3-code-labs-palette.json`](https://github.com/brunobola-portfolio/t3-code-labs/releases/latest/download/t3-code-labs-palette.json) is a sibling theme, **T3 Code Labs Palette**: the BolaLabs navy, slate and lime and the IBM Plex type on stock T3 Code, with no layout changes. Install it the same way.
 
 ### Recommended settings
 
