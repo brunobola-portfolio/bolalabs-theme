@@ -2,7 +2,13 @@
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-11-29
+
 ### Changed
+- **Renamed to BolaLabs** (and BolaLabs Palette), with ids `bolalabs` and `bolalabs-palette`. T3 Code's trademark
+  policy does not allow "T3 Code" in a project's name. The files are `bolalabs.json` and `bolalabs-palette.json`,
+  and the repository is `brunobola-portfolio/bolalabs-theme`. If you had T3 Code Labs installed, install the new
+  file and pick BolaLabs once in Settings → Appearance. The header keeps T3 Code's name with the Labs pill.
 - Quieter look: soft fills instead of outlines across the sidebar header, composer chips, the details card, the
   Usage cards, the project filter chip, the Labs pill and the Ctrl Alt N key cap. Hairlines are fainter in both
   modes.
@@ -15,6 +21,10 @@
 - The header rules also match `[data-sidebar-brand]`: a fork that marks its home link keeps its own wordmark and
   gets the beacon as a plain dot, without the Labs pill.
 - Usage → Limits also styles single-account bars drawn as `div[role=img]` (newer T3 builds), not only buttons.
+
+### Added
+- `media/social/`: a 30-second square clip for social posts and a 1280x640 GitHub social preview, cut from
+  the film by `media/src/social.mjs`.
 
 ### Fixed
 - Menu icons only go on the multi-select menu (its last item is Delete). Other icon-less menus, such as the file
