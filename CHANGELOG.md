@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-11-29
+
 ### Added
 - **Thread states**: each sidebar row has a rail in its state's colour: lime while the agent works, amber when it
   needs approval or input (with a faint amber tint), red when it failed, green when a reply is waiting.
