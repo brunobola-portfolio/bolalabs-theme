@@ -7,6 +7,7 @@ This script layers the Labs changes on top and writes the theme file at the repo
     t3 theme set ./bolalabs.json   # publishes it and switches T3 Code to it
 """
 import json
+import re
 import sys
 from pathlib import Path
 from urllib.parse import quote
@@ -329,22 +330,29 @@ extra += (
     '[data-slot=composer-context-strip] button[aria-label^="Branch:"] [title]{font-family:var(--font-mono,ui-monospace),monospace;font-size:12px}'
 )
 
-# Model picker popup: accent for the active provider, the hovered and the chosen model, and key hints.
+# Model picker popup: quiet, in the BolaLabs lime. What is chosen (provider, model, level) sits on a faint lime
+# wash with a hairline lime edge; the row under the cursor is a neutral surface, so hover never reads as a choice.
+# Other providers rest dimmed until hovered. --lw/--le are the wash and the edge.
 MP = "[data-model-picker-content]"
+SOFT = "color-mix(in srgb,var(--hi) 6%,transparent)"
+EASE = "background-color .16s,color .16s,opacity .16s,box-shadow .16s"
+LIME = "background:var(--lw)!important;box-shadow:inset 0 0 0 1px var(--le)"
 extra += (
-    f"{MP} [data-model-picker-provider] button[aria-pressed=true]{{"
-    "background:color-mix(in srgb,var(--o) 16%,transparent)!important;color:var(--hi)!important;border-radius:8px!important}"
+    ":root{--lw:color-mix(in srgb,var(--o) 11%,transparent);--le:color-mix(in srgb,var(--o) 22%,transparent)}"
+    f"{MP} [data-model-picker-provider] button{{border-radius:8px!important;transition:{EASE}}}"
+    f"{MP} [data-model-picker-provider] button[aria-pressed=true]{{{LIME};color:var(--hi)!important}}"
+    f"{MP} [data-model-picker-provider]:not(:hover) [aria-pressed=false]>*{{opacity:.55;transition:opacity .16s}}"
     f'{MP} button[aria-label="Remove from favorites"] svg{{color:var(--o)!important;fill:var(--o)!important}}'
-    f"{MP} [data-slot=combobox-item]{{border-radius:8px!important;transition:background-color .1s}}"
-    f"{MP} [data-slot=combobox-item][data-highlighted]{{background:color-mix(in srgb,var(--o) 12%,transparent)!important}}"
-    f"{MP} [data-slot=combobox-item][aria-selected=true]{{color:var(--hi)!important;font-weight:600}}"
-    "[data-model-picker-effort] [role=radio][aria-checked=true]{color:var(--ot)!important;font-weight:600}"
+    f"{MP} [data-slot=combobox-item]{{border-radius:8px!important;transition:{EASE}}}"
+    f"{MP} [data-slot=combobox-item][data-highlighted]{{background:{SOFT}!important;color:var(--hi)!important}}"
+    f"{MP} [data-slot=combobox-item][aria-selected=true]{{color:var(--hi)!important;{LIME};& svg.lucide-check{{color:var(--ot)}}}}"
     f"div:has(>{MP})::after{{content:\"\\2191\\2193  move   \\B7   \\21B5  choose   \\B7   Esc  close   \\B7   Ctrl \\21E7 M  toggle\";"
     "display:block;white-space:pre;padding:7px 14px 8px;font-size:11px;color:var(--mu2);"
     "border-top:1px solid var(--line)}"
 )
-# Reasoning effort, read at a glance. In the picker: the segments up to the chosen level fill like a gauge
-# (warm from Extra High up, where turns get slow and costly) and a caption under them says what the level trades.
+# Reasoning effort, read at a glance. In the picker: the chosen segment is a soft raised surface that eases in
+# (its text turns warm from Extra High up, where turns get slow and costly) and a caption under them says what the
+# level trades.
 # In the composer: signal bars before the level name. T3 marks each row with data-effort-level, and the trigger's
 # label reads "<model>, <level> · <mode>".
 E = "[data-model-picker-effort]"
@@ -355,11 +363,12 @@ EFFORT = {"Low": "Fastest replies \\B7  fewest tokens", "Medium": "Balanced \\B7
 HOTLV = ':is([data-effort-level="Extra High"],[data-effort-level=Max],[data-effort-level=Ultra])'
 extra += (
     f"{E}>div:first-child span:first-child{{{EYEBROW}}}"
-    f"{EG}{{--eg:var(--o);position:relative;margin-bottom:22px!important}}"
-    f"{EG}:has({HOTLV}[aria-checked=true]){{--eg:var(--warn);&>[aria-checked=true]{{color:var(--eg)!important}}}}"
+    f"{EG}{{position:relative;margin-bottom:22px!important;background:rgba(127,127,127,.07)!important}}"
     f"{EG}:not(:has([data-effort-level=High])){{margin-bottom:4px!important}}"
-    f"{EG}>[role=radio]{{position:static!important}}"
-    f"{EG}>:is([role=radio]:has(~[aria-checked=true]),[aria-checked=true]){{box-shadow:inset 0 -2px 0 var(--eg)!important}}"
+    f"{EG}>[role=radio]{{position:static!important;transition:{EASE}}}"
+    f"{EG}>[data-effort-level][aria-checked=true]{{{LIME};color:var(--ot)!important;font-weight:500}}"
+    f"{EG}>{HOTLV}[aria-checked=true]{{--lw:color-mix(in srgb,var(--warn) 11%,transparent);"
+    "--le:color-mix(in srgb,var(--warn) 30%,transparent);color:color-mix(in srgb,var(--warn) 75%,var(--hi))!important}"
     f"{EG}>[aria-checked=true]::after{{content:var(--ec,\"\");position:absolute;left:2px;top:calc(100% + 6px);"
     "font-size:11.5px;font-weight:400;white-space:pre;color:var(--mu)}"
     + "".join(f'[data-effort-level={k if " " not in k else repr(k)}]{{--ec:"{v}"}}' for k, v in EFFORT.items())
@@ -535,6 +544,8 @@ t["canvas"], t["accent"] = DARK["canvas"], DARK["accent"]
 
 # The name sets the theme id (bolalabs). It matches the built-in id in Blabs, which ships this same file.
 t["name"] = "BolaLabs"
+# Same grey, shorter: rgba(127,127,127,.1) -> #7f7f7f1a. Keeps the CSS under T3's 50,000-character cap.
+c = re.sub(r"rgba\(127,127,127,(0?\.\d+)\)", lambda m: "#7f7f7f%02x" % round(float(m[1]) * 255), c)
 t["css"] = c
 assert len(c) <= 50000, len(c)
 with open(dst, "w", encoding="utf-8") as f:

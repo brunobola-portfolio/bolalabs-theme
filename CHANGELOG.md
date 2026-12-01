@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Changed
+- Model picker: quieter selection in the BolaLabs lime. What is chosen (provider, model, reasoning level) sits on a
+  faint lime wash with a hairline lime edge and eases in; the row under the cursor is a neutral surface with neutral
+  text, so hover never reads as a choice. Other providers rest dimmed until hovered. The chosen model keeps its
+  normal weight. This replaces the strong lime fills, the bold text, the dark segment and the gauge underline.
+- Extra High and above use the same wash in the warm warning tone.
+- Shorter CSS for the same greys, to stay under T3 Code's 50,000-character limit.
+
 ## [0.10.0] - 2026-11-29
 
 ### Changed
