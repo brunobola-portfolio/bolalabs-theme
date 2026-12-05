@@ -8,7 +8,13 @@
   text, so hover never reads as a choice. Other providers rest dimmed until hovered. The chosen model keeps its
   normal weight. This replaces the strong lime fills, the bold text, the dark segment and the gauge underline.
 - Extra High and above use the same wash in the warm warning tone.
-- Shorter CSS for the same greys, to stay under T3 Code's 50,000-character limit.
+- Model picker: the chosen provider, model and level drop the lime outline and keep only the soft wash and the lime
+  mark, and the search field's focus line stays neutral. Unchosen reasoning levels get a neutral hover.
+- Sidebar: the open thread is a raised card (hairline edge, faint top light, soft shadow), rows ease between states,
+  and a working thread's rail breathes. Motion stops with reduced motion.
+- Shorter CSS for the same greys, to stay under T3 Code's 50,000-character limit. Long repeated selectors (project
+  filter, project folders, model picker, composer hints) are written once as nested blocks; about 1,700 characters
+  free for later changes.
 
 ## [0.10.0] - 2026-11-29
 

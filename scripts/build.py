@@ -149,16 +149,16 @@ extra += (
 # Sidebar project folders: bigger icons, count as a pill, stronger open folder, live "working" dot.
 F = "li[data-testid=sidebar-project-folder]>button[data-sidebar-row]"
 extra += (
-    f"{F}{{height:34px!important;border-radius:9px!important;gap:10px!important;transition:background-color .12s}}"
-    f"{F}>:first-child{{width:20px!important;height:20px!important;flex:0 0 20px!important;"
+    f"{F}{{height:34px!important;border-radius:9px!important;gap:10px!important;transition:background-color .12s;"
+    "&>:first-child{width:20px!important;height:20px!important;flex:0 0 20px!important;"
     "border-radius:6px!important;overflow:hidden;& :is(img,svg){width:100%!important;height:100%!important}}"
-    f"{F}[aria-expanded=true]>span.truncate{{font-weight:600!important;color:var(--hi)!important}}"
-    f"{F}>span.tabular-nums{{display:inline-flex;align-items:center;justify-content:center;min-width:20px;"
+    "&[aria-expanded=true]>span.truncate{font-weight:600!important;color:var(--hi)!important}"
+    "&>span.tabular-nums{display:inline-flex;align-items:center;justify-content:center;min-width:20px;"
     "height:18px;padding:0 6px;border-radius:999px;font-size:11px!important;font-weight:500;"
     "background:rgba(127,127,127,.13);color:var(--mc)!important}"
-    f"{F}[aria-expanded=true]>span.tabular-nums{{background:color-mix(in srgb,var(--o) 14%,transparent);"
+    "&[aria-expanded=true]>span.tabular-nums{background:color-mix(in srgb,var(--o) 14%,transparent);"
     "color:var(--ot)!important}"
-    f"{F}>span:has(>.sr-only){{animation:t3lp 1.6s ease-in-out infinite}}"
+    "&>span:has(>.sr-only){animation:t3lp 1.6s ease-in-out infinite}}"
     "@keyframes t3lp{50%{opacity:.6}}"
     f"@media (prefers-reduced-motion:reduce){{{F}>span:has(>.sr-only){{animation:none}}}}"
 )
@@ -243,8 +243,10 @@ PILL = ("display:flex!important;align-items:center;justify-content:center;width:
 CLEAR = r'content:"\2715\A0 Clear"'
 HOT = "background:color-mix(in srgb,var(--o) 24%,transparent)!important"
 FUNNEL = icon("<path d='M3 6h18M7 12h10M10 18h4'/>")
-FP = f"body:has({FT}[aria-expanded=true]) [data-slot=combobox-positioner][data-side=bottom]"
-ALL = f"{FP} [data-slot=combobox-item]:not(:has(button)):has([data-slot=combobox-item-content]>span:first-child)"
+# The picker's rules share one long prefix, written once as a nested block (same specificity).
+FO = f"body:has({FT}[aria-expanded=true])"
+FP = "& [data-slot=combobox-positioner][data-side=bottom]"
+ALL = "& [data-slot=combobox-item]:not(:has(button)):has([data-slot=combobox-item-content]>span:first-child)"
 extra += (
     f"{FC}{{order:6!important;flex:1 0 100%;display:block!important;position:relative;width:100%!important;overflow:hidden;"
     "margin-top:4px!important;padding:0 76px 0 35px!important;text-align:left!important;color:var(--hi)!important;"
@@ -259,16 +261,17 @@ extra += (
     f"&>span:last-child{{position:absolute!important;left:auto!important;right:5px;top:5px!important;translate:none!important;"
     f"pointer-events:auto!important;{PILL}&::after{{{CLEAR}}}&:hover{{{HOT}}}}}}}"
     f'{H}>div.shrink-0>[aria-label^="Projects: "]::before{{text-indent:calc(100% - 30px)}}'
-    f"{FP}>span{{width:var(--anchor-width)!important;max-width:none!important;top:-40px}}"
+    f"{FO}{{"
     # capped before the side is chosen, so short windows do not flip it away from the chip
-    f"body:has({FT}[aria-expanded=true]) [data-slot=combobox-popup]{{max-height:min(23rem,calc(100dvh - 210px))!important}}"
-    f"{FP} [data-slot=combobox-popup]>:has([data-slot=combobox-input]){{padding-top:5px!important}}"
-    f"{FP} [data-slot=combobox-input]{{padding-right:64px!important}}"
-    f"{FP} [data-slot=combobox-popup]>div:has(>[data-slot=scroll-area-viewport]){{position:static!important}}"
-    f"{FP} [data-slot=scroll-area-viewport]{{mask-image:none!important}}"
-    f"{FP} [data-slot=scroll-area-scrollbar]{{top:44px!important}}"
+    "& [data-slot=combobox-popup]{max-height:min(23rem,calc(100dvh - 210px))!important}"
+    f"{FP}{{&>span{{width:var(--anchor-width)!important;max-width:none!important;top:-40px}}"
+    "& [data-slot=combobox-popup]>:has([data-slot=combobox-input]){padding-top:5px!important}"
+    "& [data-slot=combobox-input]{padding-right:64px!important}"
+    "& [data-slot=combobox-popup]>div:has(>[data-slot=scroll-area-viewport]){position:static!important}"
+    "& [data-slot=scroll-area-viewport]{mask-image:none!important}"
+    "& [data-slot=scroll-area-scrollbar]{top:44px!important}"
     f"{ALL}{{position:absolute;top:5px;right:5px;{PILL}&>div{{display:none}}&:is(:hover,[data-highlighted]){{{HOT}}}"
-    f"&::after{{{CLEAR};{CLEAR}/\"All projects, clear filter\"}}}}"
+    f"&::after{{{CLEAR};{CLEAR}/\"All projects, clear filter\"}}}}}}}}"
     # the placement rules stop matching when it closes: do not let it jump back during the exit animation
     '[data-slot=combobox-positioner][data-closed]:has([aria-label="Search projects"]){visibility:hidden}'
 )
@@ -312,12 +315,12 @@ CF = f"[data-chat-composer-footer]>{CA}"
 # Stop while the box is empty; T3 swaps it for Steer/Queue message once there is text to send
 RUN = '[aria-label="Stop generation"],[aria-label=Stopping],[aria-label="Steer message"],[aria-label="Queue message"]'
 extra += (
-    f"{CF}{{display:flex;align-items:center;gap:10px;min-width:0}}"
+    f"{CF}{{display:flex;align-items:center;gap:10px;min-width:0;"
     # The hints follow the composer's state (T3's default bindings and follow-up mode, steer):
     # an open thread, a new thread (draft), a running agent (Stop generation shows), and a queued message.
-    f"{CF}::after{{content:\"\\21B5  send   \\B7   \\21E7\\21B5  new line   \\B7   Ctrl Alt \\21B5  send + new thread   \\B7   Ctrl \\21E7 M  model\";"
+    "&::after{content:\"\\21B5  send   \\B7   \\21E7\\21B5  new line   \\B7   Ctrl Alt \\21B5  send + new thread   \\B7   Ctrl \\21E7 M  model\";"
     "white-space:pre;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:var(--mu2);"
-    "opacity:0;transition:opacity .2s}"
+    "opacity:0;transition:opacity .2s}}"
     f"body:has([data-draft-project-trigger]) {CF}::after{{content:\"\\21B5  send   \\B7   \\21E7\\21B5  new line   \\B7   Ctrl \\21B5  send in background   \\B7   Ctrl \\21E7 M  model\"}}"
     f"[data-chat-composer-footer]:has(button:is({RUN}))>{CA}::after{{content:\"\\21B5  steer   \\B7   Ctrl \\21B5  queue   \\B7   \\21E7\\21B5  new line   \\B7   Ctrl \\21E7 M  model\"}}"
     f"body:has([aria-label^=\"Queued message\"]) [data-chat-composer-footer]:has(button:is({RUN}))>{CA}::after{{content:\"\\21B5  steer   \\B7   Ctrl \\21B5  queue   \\B7   Alt \\2191  edit queued   \\B7   \\21E7\\21B5  new line\"}}"
@@ -330,22 +333,23 @@ extra += (
     '[data-slot=composer-context-strip] button[aria-label^="Branch:"] [title]{font-family:var(--font-mono,ui-monospace),monospace;font-size:12px}'
 )
 
-# Model picker popup: quiet, in the BolaLabs lime. What is chosen (provider, model, level) sits on a faint lime
-# wash with a hairline lime edge; the row under the cursor is a neutral surface, so hover never reads as a choice.
-# Other providers rest dimmed until hovered. --lw/--le are the wash and the edge.
+# Model picker popup: one accent treatment. What is chosen (provider, model, level) sits on a soft lime wash with
+# its mark in lime, never a lime outline; the row under the cursor is a neutral surface, so hover never reads as a
+# choice. Other providers rest dimmed until hovered, and the search field's focus line stays neutral.
 MP = "[data-model-picker-content]"
 SOFT = "color-mix(in srgb,var(--hi) 6%,transparent)"
 EASE = "background-color .16s,color .16s,opacity .16s,box-shadow .16s"
-LIME = "background:var(--lw)!important;box-shadow:inset 0 0 0 1px var(--le)"
+LIME = "background:var(--lw)!important"
 extra += (
-    ":root{--lw:color-mix(in srgb,var(--o) 11%,transparent);--le:color-mix(in srgb,var(--o) 22%,transparent)}"
-    f"{MP} [data-model-picker-provider] button{{border-radius:8px!important;transition:{EASE}}}"
-    f"{MP} [data-model-picker-provider] button[aria-pressed=true]{{{LIME};color:var(--hi)!important}}"
-    f"{MP} [data-model-picker-provider]:not(:hover) [aria-pressed=false]>*{{opacity:.55;transition:opacity .16s}}"
-    f'{MP} button[aria-label="Remove from favorites"] svg{{color:var(--o)!important;fill:var(--o)!important}}'
-    f"{MP} [data-slot=combobox-item]{{border-radius:8px!important;transition:{EASE}}}"
-    f"{MP} [data-slot=combobox-item][data-highlighted]{{background:{SOFT}!important;color:var(--hi)!important}}"
-    f"{MP} [data-slot=combobox-item][aria-selected=true]{{color:var(--hi)!important;{LIME};& svg.lucide-check{{color:var(--ot)}}}}"
+    ":root{--lw:color-mix(in srgb,var(--o) 12%,transparent)}"
+    f"{MP}{{& [data-model-picker-provider] button{{border-radius:8px!important;transition:{EASE}}}"
+    f"& [data-model-picker-provider] button[aria-pressed=true]{{{LIME};color:var(--hi)!important}}"
+    "& [data-model-picker-provider]:not(:hover) [aria-pressed=false]>*{opacity:.55;transition:opacity .16s}"
+    '& button[aria-label="Remove from favorites"] svg{color:var(--o)!important;fill:var(--o)!important}'
+    "& div:has(>*>*>[data-slot=combobox-input]):focus-within{border-color:var(--line)!important}"
+    f"& [data-slot=combobox-item]{{border-radius:8px!important;transition:{EASE}}}"
+    f"& [data-slot=combobox-item][data-highlighted]{{background:{SOFT}!important;color:var(--hi)!important}}"
+    f"& [data-slot=combobox-item][aria-selected=true]{{color:var(--hi)!important;{LIME};& svg.lucide-check{{color:var(--ot)}}}}}}"
     f"div:has(>{MP})::after{{content:\"\\2191\\2193  move   \\B7   \\21B5  choose   \\B7   Esc  close   \\B7   Ctrl \\21E7 M  toggle\";"
     "display:block;white-space:pre;padding:7px 14px 8px;font-size:11px;color:var(--mu2);"
     "border-top:1px solid var(--line)}"
@@ -363,14 +367,14 @@ EFFORT = {"Low": "Fastest replies \\B7  fewest tokens", "Medium": "Balanced \\B7
 HOTLV = ':is([data-effort-level="Extra High"],[data-effort-level=Max],[data-effort-level=Ultra])'
 extra += (
     f"{E}>div:first-child span:first-child{{{EYEBROW}}}"
-    f"{EG}{{position:relative;margin-bottom:22px!important;background:rgba(127,127,127,.07)!important}}"
-    f"{EG}:not(:has([data-effort-level=High])){{margin-bottom:4px!important}}"
-    f"{EG}>[role=radio]{{position:static!important;transition:{EASE}}}"
-    f"{EG}>[data-effort-level][aria-checked=true]{{{LIME};color:var(--ot)!important;font-weight:500}}"
-    f"{EG}>{HOTLV}[aria-checked=true]{{--lw:color-mix(in srgb,var(--warn) 11%,transparent);"
-    "--le:color-mix(in srgb,var(--warn) 30%,transparent);color:color-mix(in srgb,var(--warn) 75%,var(--hi))!important}"
-    f"{EG}>[aria-checked=true]::after{{content:var(--ec,\"\");position:absolute;left:2px;top:calc(100% + 6px);"
-    "font-size:11.5px;font-weight:400;white-space:pre;color:var(--mu)}"
+    f"{EG}{{position:relative;margin-bottom:22px!important;background:rgba(127,127,127,.07)!important;"
+    "&:not(:has([data-effort-level=High])){margin-bottom:4px!important}"
+    f"&>[role=radio]{{position:static!important;transition:{EASE};&:not([aria-checked=true]):hover{{background:{SOFT}!important}}}}"
+    f"&>[data-effort-level][aria-checked=true]{{{LIME};color:var(--ot)!important;font-weight:500}}"
+    f"&>{HOTLV}[aria-checked=true]{{--lw:color-mix(in srgb,var(--warn) 12%,transparent);"
+    "color:color-mix(in srgb,var(--warn) 75%,var(--hi))!important}"
+    "&>[aria-checked=true]::after{content:var(--ec,\"\");position:absolute;left:2px;top:calc(100% + 6px);"
+    "font-size:11.5px;font-weight:400;white-space:pre;color:var(--mu)}}"
     + "".join(f'[data-effort-level={k if " " not in k else repr(k)}]{{--ec:"{v}"}}' for k, v in EFFORT.items())
 )
 CM = "[data-chat-provider-model-picker]"
@@ -429,8 +433,13 @@ def st(*words):
 RUN, ATT, BAD = st("Working", "Setting up", "Goal"), st("Approval", "Input", "Request", "Limited"), st("Failed")
 extra += (
     f"{R}{{background-image:linear-gradient(var(--st,#0000),var(--st,#0000));background-size:3px 44%;"
-    "background-position:0 50%;background-repeat:no-repeat}"
-    f"{R}{RUN}{{--st:var(--o)}}"
+    "background-position:0 50%;background-repeat:no-repeat;transition:background-color .18s,box-shadow .18s,opacity .18s;"
+    # the open thread is a raised card: a hairline edge, a faint top light and a soft drop
+    "&[aria-current=page]{box-shadow:inset 0 1px 0 #ffffff0a,0 0 0 1px var(--line),0 2px 8px -2px var(--sh)!important}}"
+    # a working thread's rail breathes
+    f"{R}{RUN}{{--st:var(--o);animation:t3rl 2.4s ease-in-out infinite}}"
+    "@keyframes t3rl{50%{background-size:3px 68%}}"
+    f"@media (prefers-reduced-motion:reduce){{{R}{{animation:none!important;transition:none}}}}"
     f"{R}{ATT}{{--st:var(--warn)}}"
     f"{R}{BAD}{{--st:var(--err)}}"
     f"body:has({R}{RUN}) {HOME}::after{{animation:t3bk 1.2s steps(1) infinite}}"
