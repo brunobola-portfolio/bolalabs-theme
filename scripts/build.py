@@ -436,8 +436,8 @@ extra += (
     "background-position:0 50%;background-repeat:no-repeat;transition:background-color .18s,box-shadow .18s,opacity .18s;"
     # the open thread is a raised card: a hairline edge, a faint top light and a soft drop
     "&[aria-current=page]{box-shadow:inset 0 1px 0 #ffffff0a,0 0 0 1px var(--line),0 2px 8px -2px var(--sh)!important}}"
-    # a working thread's rail breathes
-    f"{R}{RUN}{{--st:var(--o);animation:t3rl 2.4s ease-in-out infinite}}"
+    # a working thread's rail breathes in steps: about 5 repaints a second, not one per frame
+    f"{R}{RUN}{{--st:var(--o);animation:t3rl 2.4s steps(6) infinite}}"
     "@keyframes t3rl{50%{background-size:3px 68%}}"
     f"@media (prefers-reduced-motion:reduce){{{R}{{animation:none!important;transition:none}}}}"
     f"{R}{ATT}{{--st:var(--warn)}}"
