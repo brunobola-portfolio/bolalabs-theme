@@ -2,16 +2,17 @@
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-06
+
 ### Changed
-- Model picker: quieter selection in the BolaLabs lime. What is chosen (provider, model, reasoning level) sits on a
-  faint lime wash with a hairline lime edge and eases in; the row under the cursor is a neutral surface with neutral
-  text, so hover never reads as a choice. Other providers rest dimmed until hovered. The chosen model keeps its
-  normal weight. This replaces the strong lime fills, the bold text, the dark segment and the gauge underline.
+- Model picker: one quiet accent for what is chosen. The chosen provider, model and reasoning level sit on a faint
+  lime wash with the lime mark and ease in. The row under the cursor is a neutral surface with neutral text, so hover
+  never reads as a choice. Other providers rest dimmed until hovered, and the search field's focus line stays
+  neutral. This replaces the strong lime fills, the bold text, the dark segment and the gauge underline.
 - Extra High and above use the same wash in the warm warning tone.
-- Model picker: the chosen provider, model and level drop the lime outline and keep only the soft wash and the lime
-  mark, and the search field's focus line stays neutral. Unchosen reasoning levels get a neutral hover.
-- Sidebar: the open thread is a raised card (hairline edge, faint top light, soft shadow), rows ease between states,
-  and a working thread's rail breathes. Motion stops with reduced motion.
+- Sidebar: the open thread is a raised card (hairline edge, faint top light, soft shadow) and rows ease between
+  states. A working thread's rail breathes in small steps, about five repaints a second, so it costs almost nothing
+  to draw. Motion stops with reduced motion.
 - Shorter CSS for the same greys, to stay under T3 Code's 50,000-character limit. Long repeated selectors (project
   filter, project folders, model picker, composer hints) are written once as nested blocks; about 1,700 characters
   free for later changes.
