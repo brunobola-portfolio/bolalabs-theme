@@ -301,10 +301,12 @@ extra += (
 # its shortcut (T3's tooltip: Ctrl+Alt+N).
 DH = "div:has(>div>h1 [data-draft-project-trigger])"
 extra += (
-    '[data-draft-project-trigger]::after{content:"";width:.28em;height:.28em;margin-left:.28em;flex:none;'
-    "align-self:center;border:solid currentColor;border-width:0 .07em .07em 0;rotate:45deg;translate:0 -.1em;"
-    "opacity:.8;transition:opacity .15s}"
-    "[data-draft-project-trigger]:hover::after,[data-draft-project-trigger][data-popup-open]::after{opacity:1}"
+    # a soft chevron on the x-height, then a little air before T3's "?"
+    '[data-draft-project-trigger]::after{content:"";width:.3em;height:.3em;margin:0 .12em 0 .2em;flex:none;'
+    "align-self:center;border:solid currentColor;border-width:0 .085em .085em 0;border-radius:0 0 .05em;"
+    "rotate:45deg;translate:0 -.12em;opacity:.55;transition:opacity .15s,translate .15s}"
+    "[data-draft-project-trigger]:hover::after,[data-draft-project-trigger][data-popup-open]::after{opacity:1;translate:0 -.04em}"
+    "span:has(>span>[data-draft-project-trigger])>span:last-child{margin-left:.06em;opacity:.9}"
     f'{DH}>p>button::after{{content:"Ctrl Alt N";margin-left:8px;font-size:10.5px;font-weight:500;'
     "padding:2px 5px;border-radius:5px;background:rgba(127,127,127,.12);color:var(--mu2)}"
 )
