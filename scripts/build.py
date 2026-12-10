@@ -297,16 +297,26 @@ extra += (
     "&:hover{background:color-mix(in srgb,var(--o) 24%,transparent)!important}}"
 )
 
-# New thread screen: the project name is a switcher (show the chevron), and "or start without a project" gets
+# New thread screen: the project name is a switcher (a pill on its own line), and "or start without a project" gets
 # its shortcut (T3's tooltip: Ctrl+Alt+N).
 DH = "div:has(>div>h1 [data-draft-project-trigger])"
+H1 = "h1:has([data-draft-project-trigger])"
 extra += (
-    # a soft chevron on the x-height, then a little air before T3's "?"
-    '[data-draft-project-trigger]::after{content:"";width:.3em;height:.3em;margin:0 .12em 0 .2em;flex:none;'
-    "align-self:center;border:solid currentColor;border-width:0 .085em .085em 0;border-radius:0 0 .05em;"
-    "rotate:45deg;translate:0 -.12em;opacity:.55;transition:opacity .15s,translate .15s}"
-    "[data-draft-project-trigger]:hover::after,[data-draft-project-trigger][data-popup-open]::after{opacity:1;translate:0 -.04em}"
-    "span:has(>span>[data-draft-project-trigger])>span:last-child{margin-left:.06em;opacity:.9}"
+    # the question on one line, the project under it as a pill switcher (dot, name, chevron); T3's "?" goes
+    f"{H1}{{flex-direction:column!important;gap:14px!important;"
+    "&>span:first-child>span:first-child{display:inline!important}&>span:first-child>span:last-child,"
+    "&>span:last-child>span:last-child{display:none!important}"
+    "&>span:last-child{font-size:15px!important;letter-spacing:0!important;max-width:min(520px,100%)}}"
+    "h1 [data-draft-project-trigger]{gap:8px;padding:6px 13px 6px 11px;border-radius:999px;text-decoration:none!important;"
+    "background:color-mix(in srgb,var(--o) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--o) 20%,transparent);"
+    "transition:background .15s,box-shadow .15s;"
+    "&::before{content:\"\";width:6px;height:6px;flex:none;border-radius:50%;background:currentColor;"
+    "box-shadow:0 0 0 3px color-mix(in srgb,currentColor 18%,transparent)}"
+    "&::after{content:\"\";width:5px;height:5px;flex:none;margin-left:2px;border:solid currentColor;border-width:0 1.5px 1.5px 0;"
+    "rotate:45deg;translate:0 -2px;opacity:.6;transition:opacity .15s,translate .15s}"
+    "&:hover,&[data-popup-open]{background:color-mix(in srgb,var(--o) 15%,transparent);"
+    "box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--o) 34%,transparent);&::after{opacity:1;translate:0 0}}"
+    "&>span{text-decoration:none!important}}"
     f'{DH}>p>button::after{{content:"Ctrl Alt N";margin-left:8px;font-size:10.5px;font-weight:500;'
     "padding:2px 5px;border-radius:5px;background:rgba(127,127,127,.12);color:var(--mu2)}"
 )
