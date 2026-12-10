@@ -54,5 +54,7 @@ node social.mjs      # square clip and GitHub social preview
 `capture.mjs` replaces the machine name on screen with `labs-demo` and throws instead of saving a frame if the
 hostname, the OS user name, or any comma-separated value in `T3_DEMO_FORBIDDEN` appears in the page text, title or
 labels. It also refuses to capture the Usage dialog if any account bar carries a name beyond the provider
-(for example an organisation). That is a safety net, not a review: look at the assets before committing them. Never run it against your
+(for example an organisation). It stops if a meter or Usage card no longer takes the demo values, so live usage never
+reaches a frame. Newer T3 asks before it reads agent usage; never allow that on the demo. The capture then stops, unless
+`T3_KEEP_USAGE_STILLS=1` tells it to reuse the Usage stills of an earlier run (look at them first). That is a safety net, not a review: look at the assets before committing them. Never run it against your
 everyday T3 Code.

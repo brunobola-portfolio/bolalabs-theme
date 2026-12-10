@@ -83,7 +83,7 @@ called T3 Code Labs up to v0.9.0; T3's TRADEMARK.md forbids "T3 Code" in a proje
 
 After a T3 Code update, run `npm run check` in `media/src` against the demo: it lists any selector above that no longer matches.
 The Usage → Limits bars show as `skip` until T3 is allowed to read agent usage. Do not allow it on the demo: it reads
-the real accounts on this machine.
+the real accounts on this machine. `capture.mjs` then needs `T3_KEEP_USAGE_STILLS=1` to reuse earlier Usage stills.
 If an update breaks one of these, find the new attribute in the web app's DOM before reaching for class names.
 
 ## Media (README images, GIFs and the launch film)

@@ -101,15 +101,18 @@ const pageInit = (args) => {
     },
     // Sets a meter row: label like "Session", value 0-100, kind "left" | "used".
     meter(sectionLabel, name, pct, kind) {
-      const rows = document.querySelectorAll(`section[aria-label="${sectionLabel}"] [aria-label]`);
+      const rows = [...document.querySelectorAll(`section[aria-label="${sectionLabel}"] [aria-label]`)]
+        .filter((r) => r.getAttribute("aria-label").startsWith(name + ":"));
+      // fail closed: a meter the demo values cannot reach would show the machine's live usage
+      if (!rows.length) throw new Error(`meter "${name}" not found in ${sectionLabel}`);
       for (const r of rows) {
-        if (!r.getAttribute("aria-label").startsWith(name + ":")) continue;
         r.setAttribute("aria-label", `${name}: ${pct}% ${kind}`);
         const bar = r.querySelector(":scope > span:nth-child(2) > span");
         if (bar) bar.style.width = `max(${pct}%, 6px)`;
-        const val = r.querySelector(":scope > span.tabular-nums") ?? r.querySelector(":scope > span:last-child");
-        if (val && kind === "left") val.textContent = `${pct}%`;
-        if (val && kind === "used") val.textContent = `${Math.round(pct * 2)}k / 200k`;
+        const val = r.querySelector(":scope > span.tabular-nums");
+        if (!val) throw new Error(`meter "${name}": value not found, the row layout changed`);
+        if (kind === "left") val.textContent = `${pct}%`;
+        if (kind === "used") val.textContent = `${Math.round(pct * 2)}k / 200k`;
       }
     },
     // Shows the i-th visible sidebar row in a run state, as T3 would: the status in its label ("<title>, <status>,
@@ -132,12 +135,12 @@ const pageInit = (args) => {
     // Sets the i-th limit card of the Usage dialog (single account) to `pct` % left.
     limit(i, pct) {
       const rows = [...document.querySelectorAll('[role=dialog][aria-label=Usage] section>div')]
-        .filter((r) => r.querySelector('button[aria-label*="% left, "]'));
+        .filter((r) => r.querySelector(':is(button,[role=img])[aria-label*="% left, "]'));
       const row = rows[i];
-      if (!row) return;
+      if (!row) throw new Error(`Usage limit card ${i} not found: the demo values would not apply`);
       const big = row.querySelector(":scope>div:first-child>span:nth-child(2)>span:first-child");
       if (big) big.textContent = `${pct}%`;
-      const bar = row.querySelector('button[aria-label*="% left, "]');
+      const bar = row.querySelector(':is(button,[role=img])[aria-label*="% left, "]');
       bar.setAttribute("aria-label", bar.getAttribute("aria-label").replace(/: \d+% left/, `: ${pct}% left`));
       const [fill, rest] = bar.querySelectorAll("div[aria-hidden]>div>div");
       if (fill) fill.style.width = `${pct}%`;
@@ -283,8 +286,10 @@ async function main() {
   // Newer T3 asks once before it reads agent usage. Never allow it from here (it reads the real accounts on this
   // machine): keep the Usage stills from an earlier run instead.
   if (await page.getByText("Show agent usage?").count()) {
-    if (!existsSync(join(OUT, "stills/usage-after-dark.png"))) throw new Error("Usage needs agent usage allowed, and there are no earlier Usage stills");
-    console.log("Usage: agent usage not allowed on the demo, kept the earlier Usage stills");
+    const kept = ["stills/usage-after-dark.png", "stills/usage-before-dark.png"].map((f) => join(OUT, f));
+    if (process.env.T3_KEEP_USAGE_STILLS !== "1" || !kept.every((f) => existsSync(f)))
+      throw new Error("The demo has not allowed agent usage. To reuse the earlier Usage stills (look at them first), set T3_KEEP_USAGE_STILLS=1");
+    console.log("Usage: agent usage not allowed on the demo, reusing the earlier Usage stills (T3_KEEP_USAGE_STILLS=1)");
   } else {
     // Account labels can carry an organisation name ("Claude · <org>"). Fail closed unless every bar
     // belongs to a bare provider name, so a demo instance signed in to a work account never gets captured.
