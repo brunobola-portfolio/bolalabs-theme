@@ -80,7 +80,7 @@ const CHECKS = {
   ],
   usage: [
     ["Usage dialog", "[role=dialog][aria-label=Usage]"],
-    ["limit bars", '[role=dialog][aria-label=Usage] button[aria-label*="% left, "]'],
+    ["limit bars", '[role=dialog][aria-label=Usage] :is(button,[role=img])[aria-label*="% left, "]'],
   ],
 };
 
@@ -151,11 +151,17 @@ await page.locator('[aria-label="Usage"]').first().click();
 await page.waitForTimeout(1500);
 await page.locator('[role=dialog][aria-label=Usage] [data-slot=toggle][title^="Limits"]').first().click().catch(() => {});
 await page.waitForTimeout(2000);
-await run("usage");
+// Newer T3 asks once before it reads agent usage. Never accept it from here (it reads real accounts): skip the bars.
+if (await page.getByText("Show agent usage?").count()) {
+  await run("usage");
+  const bars = results.at(-1);
+  if (bars.n < 1) { bars.n = null; bars.note = "skipped: the demo has not allowed agent usage (Usage dialog)"; }
+} else await run("usage");
 await browser.close();
 
-const missing = results.filter((r) => r.n < 1);
-for (const r of results) console.log(`${r.n > 0 ? "ok  " : "MISS"} ${r.group.padEnd(13)} ${r.label.padEnd(32)} ${r.n}`);
+const missing = results.filter((r) => r.n !== null && r.n < 1);
+for (const r of results) console.log(r.n === null ? `skip ${r.group.padEnd(13)} ${r.label.padEnd(32)} ${r.note}`
+  : `${r.n > 0 ? "ok  " : "MISS"} ${r.group.padEnd(13)} ${r.label.padEnd(32)} ${r.n}`);
 console.log(theme ? `theme stylesheet: ${theme} top-level rules` : "theme stylesheet: NOT LOADED (run t3 theme set on the demo)");
 console.log(missing.length ? `\n${missing.length} selector(s) no longer match. Find the new attribute in the DOM (see AGENTS.md).` : "\nAll selectors match.");
 process.exit(missing.length || !theme ? 1 : 0);

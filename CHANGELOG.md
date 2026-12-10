@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Fixed
+- Install: the README command failed in Windows PowerShell, where `curl` is an alias of `Invoke-WebRequest`
+  (`A parameter cannot be found that matches parameter name 'LO'`). Windows now has a PowerShell command that works
+  in Windows PowerShell 5.1 and PowerShell 7, and macOS and Linux keep `curl`. Both save to the temp folder and
+  only set the theme if the download worked.
+- New thread screen: the chevron after the project name sat tight against T3 Code's "?". It is now a softer chevron
+  on the middle of the letters, with a little space before the "?", and it brightens on hover.
+- `npm run check` reports the Usage → Limits bars as skipped, not missing, when the demo has not allowed T3 Code to
+  read agent usage yet.
+
 ## [0.11.0] - 2026-12-06
 
 ### Changed
