@@ -80,29 +80,39 @@ BolaLabs restyles T3 Code in the BolaLabs look: night navy and slate, IBM Plex t
 
 **With the T3 CLI** (publishes the theme and switches T3 Code to it):
 
-```sh
-curl -LO https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json
-t3 theme set ./bolalabs.json
+Windows, in PowerShell (5.1 or 7):
+
+```powershell
+iwr https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json -OutFile "$env:TEMP\bolalabs.json" -UseBasicParsing
+if ($?) { t3 theme set "$env:TEMP\bolalabs.json" }
 ```
+
+macOS or Linux:
+
+```sh
+curl -fsSL -o /tmp/bolalabs.json https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json && t3 theme set /tmp/bolalabs.json
+```
+
+Run it again to update. T3 Code names the theme after the file, so keep the name `bolalabs.json`. If the download fails, the theme you have stays as it is. If `t3` is not found, use the steps below.
 
 **Or by hand:** download [`bolalabs.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json) from the [latest release](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest). In T3 Code, open **Settings → Appearance → Add theme**, drop the file in (or paste it into **Theme JSON**), then pick **BolaLabs**.
 
 Dark and light modes are both included.
 
-**Just the colours?** [`bolalabs-palette.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs-palette.json) is a sibling theme, **BolaLabs Palette**: the BolaLabs navy, slate and lime and the IBM Plex type on stock T3 Code, with no layout changes. Install it the same way.
+**Just the colours?** [`bolalabs-palette.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs-palette.json) is a sibling theme, **BolaLabs Palette**: the BolaLabs navy, slate and lime and the IBM Plex type on stock T3 Code, with no layout changes. Install it the same way, with `bolalabs-palette` in place of `bolalabs` in the commands.
 
 ### Recommended settings
 
 The theme styles information T3 Code already has, but some of it is off by default. Turn it on to get the full dashboard:
 
-1. **Settings → Appearance → Thread details**: enable **Usage limits** and **Context window**.
+1. **Settings → Appearance → Thread details**: open the list and turn on **Usage limits** and **Context window**.
 2. **Settings → Appearance → Advanced → Composer context**: on. This keeps the branch and worktree visible below the composer after a thread starts.
 
 For cost per model, tokens and cache savings, open T3 Code's built-in usage page with **Ctrl+U**.
 
 ## Requirements and notes
 
-- Needs a T3 Code build whose themes accept `css`. It was tested on Nightly `0.1.14-nightly.20261127`; older nightlies import the colours only.
+- Needs a T3 Code build whose themes accept `css`. It was tested on Nightly `0.1.15-nightly.20261207`; older nightlies import the colours only.
 - On the desktop app, right-click menus are native OS menus, which themes cannot style. The menu icons show up when T3 Code runs in the browser. Everything else (sidebar, composer, model picker, meters, Usage page) looks the same on desktop and web.
 - Themes are CSS only, so Clear works through T3's own project picker: it opens right under the pointer and choosing happens on release. With a perfectly still mouse, or on touch, it takes a second click. The chip needs T3 Code in English; in other languages the filter keeps its icon.
 - The key hints show T3 Code's default shortcuts (Windows and Linux labels). If you remapped them, the hints do not know.

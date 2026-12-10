@@ -80,29 +80,39 @@ O BolaLabs dá ao T3 Code o visual BolaLabs: azul-noite e ardósia, a letra IBM 
 
 **Com a linha de comandos do T3** (publica o tema e muda o T3 Code para ele):
 
-```sh
-curl -LO https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json
-t3 theme set ./bolalabs.json
+Windows, no PowerShell (5.1 ou 7):
+
+```powershell
+iwr https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json -OutFile "$env:TEMP\bolalabs.json" -UseBasicParsing
+if ($?) { t3 theme set "$env:TEMP\bolalabs.json" }
 ```
+
+macOS ou Linux:
+
+```sh
+curl -fsSL -o /tmp/bolalabs.json https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json && t3 theme set /tmp/bolalabs.json
+```
+
+Para atualizar, corre-o de novo. O T3 Code dá ao tema o nome do ficheiro, por isso mantém o nome `bolalabs.json`. Se o download falhar, o tema que tens fica como está. Se o `t3` não for encontrado, segue os passos abaixo.
 
 **Ou à mão:** descarrega o [`bolalabs.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json) da [última versão](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest). No T3 Code abre **Settings → Appearance → Add theme**, arrasta o ficheiro (ou cola-o em **Theme JSON**) e escolhe **BolaLabs**.
 
 Inclui modo escuro e claro.
 
-**Só as cores?** O [`bolalabs-palette.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs-palette.json) é um tema irmão, **BolaLabs Palette**: o azul-noite, o ardósia e o lima da BolaLabs e a letra IBM Plex sobre o T3 Code original, sem mudar o layout. Instala-se da mesma forma.
+**Só as cores?** O [`bolalabs-palette.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs-palette.json) é um tema irmão, **BolaLabs Palette**: o azul-noite, o ardósia e o lima da BolaLabs e a letra IBM Plex sobre o T3 Code original, sem mudar o layout. Instala-se da mesma forma, com `bolalabs-palette` em vez de `bolalabs` nos comandos.
 
 ### Definições recomendadas
 
 O tema dá estilo a informação que o T3 Code já tem, mas parte dela vem desligada. Liga-a para teres o painel completo:
 
-1. **Settings → Appearance → Thread details**: ativa **Usage limits** e **Context window**.
+1. **Settings → Appearance → Thread details**: abre a lista e ativa **Usage limits** e **Context window**.
 2. **Settings → Appearance → Advanced → Composer context**: ligado. Mantém o branch e a pasta de trabalho visíveis por baixo da caixa de texto depois de a conversa começar.
 
 Para custos por modelo, tokens e poupança de cache, abre a página de uso do T3 Code com **Ctrl+U**.
 
 ## Requisitos e notas
 
-- Precisa de uma versão do T3 Code cujos temas aceitem `css`. Foi testado na Nightly `0.1.14-nightly.20261127`; nightlies mais antigas só importam as cores.
+- Precisa de uma versão do T3 Code cujos temas aceitem `css`. Foi testado na Nightly `0.1.15-nightly.20261207`; nightlies mais antigas só importam as cores.
 - Na app de desktop, os menus de clique direito são menus nativos do sistema e um tema não os consegue alterar. Os ícones aparecem quando o T3 Code corre no browser. Tudo o resto (barra lateral, caixa de texto, seletor de modelos, indicadores, página Usage) fica igual no desktop e na web.
 - Um tema é só CSS, por isso o Clear usa o seletor de projetos do próprio T3: abre debaixo do rato e a escolha faz-se ao largar. Com o rato totalmente parado, ou em ecrã tátil, precisa de um segundo clique. A etiqueta só aparece com o T3 Code em inglês; noutras línguas o filtro mantém o ícone.
 - As dicas de teclado mostram os atalhos predefinidos do T3 Code (com nomes de teclas de Windows e Linux). Se os mudaste, as dicas não sabem.
