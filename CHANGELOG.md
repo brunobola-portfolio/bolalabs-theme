@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-10
+
 ### Fixed
 - Install: the README command failed in Windows PowerShell, where `curl` is an alias of `Invoke-WebRequest`
   (`A parameter cannot be found that matches parameter name 'LO'`). The README now has one tested command each for
@@ -12,6 +14,11 @@
   brightens on hover and while the picker is open, and long names end in an ellipsis.
 - `npm run check` reports the Usage → Limits bars as skipped, not missing, when the demo has not allowed T3 Code to
   read agent usage yet.
+
+### Changed
+- README images, GIFs, launch film and social clip captured again on T3 Code `0.1.15-nightly.20261207`. The capture
+  script keeps the demo meter values on T3's new meter rows and keeps the earlier Usage stills when the demo has not
+  allowed agent usage.
 
 ## [0.11.0] - 2026-12-06
 
