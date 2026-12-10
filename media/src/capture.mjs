@@ -107,7 +107,7 @@ const pageInit = (args) => {
         r.setAttribute("aria-label", `${name}: ${pct}% ${kind}`);
         const bar = r.querySelector(":scope > span:nth-child(2) > span");
         if (bar) bar.style.width = `max(${pct}%, 6px)`;
-        const val = r.querySelector(":scope > span:last-child");
+        const val = r.querySelector(":scope > span.tabular-nums") ?? r.querySelector(":scope > span:last-child");
         if (val && kind === "left") val.textContent = `${pct}%`;
         if (val && kind === "used") val.textContent = `${Math.round(pct * 2)}k / 200k`;
       }
@@ -147,7 +147,8 @@ const pageInit = (args) => {
 };
 
 async function main() {
-  rmSync(OUT, { recursive: true, force: true });
+  // stills are overwritten one by one; a previous run's Usage stills survive when that step is skipped
+  rmSync(join(OUT, "seq"), { recursive: true, force: true });
   for (const d of ["stills", "seq/meters", "seq/composer", "seq/menu"]) mkdirSync(join(OUT, d), { recursive: true });
 
   const browser = await chromium.launch({ executablePath: chromePath() });
@@ -279,16 +280,23 @@ async function main() {
   await page.waitForTimeout(1500);
   await page.locator('[role=dialog][aria-label=Usage] [data-slot=toggle][title^="Limits"]').first().click();
   await page.waitForTimeout(2500);
-  // Account labels can carry an organisation name ("Claude · <org>"). Fail closed unless every bar
-  // belongs to a bare provider name, so a demo instance signed in to a work account never gets captured.
-  const accounts = await page.evaluate(() => [...document.querySelectorAll('[role=dialog][aria-label=Usage] button[aria-label*="% left, "]')]
-    .map((b) => b.getAttribute("aria-label").split(":")[0].trim()));
-  const named = accounts.filter((a) => !/^(Claude|Codex|OpenAI|Gemini|Cursor)$/i.test(a));
-  if (!accounts.length || named.length) throw new Error(`Usage dialog shows account names (${named.join(", ") || "none found"}); use a demo instance with a single unnamed account`);
-  await page.evaluate(() => [28, 11, 82].forEach((pct, i) => window.__labs.limit(i, pct)));
-  await mouseAway(); await page.waitForTimeout(300);
-  await shot("stills/usage-after-dark.png");
-  await themed(false); await shot("stills/usage-before-dark.png"); await themed(true);
+  // Newer T3 asks once before it reads agent usage. Never allow it from here (it reads the real accounts on this
+  // machine): keep the Usage stills from an earlier run instead.
+  if (await page.getByText("Show agent usage?").count()) {
+    if (!existsSync(join(OUT, "stills/usage-after-dark.png"))) throw new Error("Usage needs agent usage allowed, and there are no earlier Usage stills");
+    console.log("Usage: agent usage not allowed on the demo, kept the earlier Usage stills");
+  } else {
+    // Account labels can carry an organisation name ("Claude · <org>"). Fail closed unless every bar
+    // belongs to a bare provider name, so a demo instance signed in to a work account never gets captured.
+    const accounts = await page.evaluate(() => [...document.querySelectorAll('[role=dialog][aria-label=Usage] :is(button,[role=img])[aria-label*="% left, "]')]
+      .map((b) => b.getAttribute("aria-label").split(":")[0].trim()));
+    const named = accounts.filter((a) => !/^(Claude|Codex|OpenAI|Gemini|Cursor)$/i.test(a));
+    if (!accounts.length || named.length) throw new Error(`Usage dialog shows account names (${named.join(", ") || "none found"}); use a demo instance with a single unnamed account`);
+    await page.evaluate(() => [28, 11, 82].forEach((pct, i) => window.__labs.limit(i, pct)));
+    await mouseAway(); await page.waitForTimeout(300);
+    await shot("stills/usage-after-dark.png");
+    await themed(false); await shot("stills/usage-before-dark.png"); await themed(true);
+  }
   await page.keyboard.press("Escape");
 
   // ---- model picker over the focused composer (dark): key hints in the footer and in the popup
@@ -296,6 +304,12 @@ async function main() {
   await page.waitForTimeout(2000);
   await page.getByText("Add rate limiting to the public API").first().click();
   await page.waitForTimeout(2500);
+  await page.evaluate(() => { // the same calm demo values as the thread view, not the machine's live usage
+    window.__labs.meter("Usage limits", "Session", 72, "left");
+    window.__labs.meter("Usage limits", "Weekly", 41, "left");
+    window.__labs.meter("Usage limits", "Weekly · Fable", 88, "left");
+    window.__labs.meter("Context window", "Context", 34, "used");
+  });
   await page.locator("[data-testid=composer-editor]").click();
   await page.locator("[data-chat-provider-model-picker]").click();
   await page.waitForTimeout(800);
