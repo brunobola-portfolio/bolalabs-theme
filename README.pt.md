@@ -78,28 +78,44 @@ O BolaLabs dá ao T3 Code o visual BolaLabs: azul-noite e ardósia, a letra IBM 
 
 ## Instalar
 
-**Com a linha de comandos do T3** (publica o tema e muda o T3 Code para ele):
+### Num passo, com a linha de comandos do T3
 
-Windows, no PowerShell (5.1 ou 7):
+Descarrega a última versão e muda o T3 Code para ela. Para atualizar, corre o mesmo comando outra vez.
+
+**Windows PowerShell** (5.1 ou 7, o predefinido no Terminal do Windows)
 
 ```powershell
 iwr https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json -OutFile "$env:TEMP\bolalabs.json" -UseBasicParsing
 if ($?) { t3 theme set "$env:TEMP\bolalabs.json" }
 ```
 
-macOS ou Linux:
+**Linha de Comandos do Windows** (cmd)
 
-```sh
-curl -fsSL -o /tmp/bolalabs.json https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json && t3 theme set /tmp/bolalabs.json
+```bat
+curl -fsSLo "%TEMP%\bolalabs.json" https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json && t3 theme set "%TEMP%\bolalabs.json"
 ```
 
-Para atualizar, corre-o de novo. O T3 Code dá ao tema o nome do ficheiro, por isso mantém o nome `bolalabs.json`. Se o download falhar, o tema que tens fica como está. Se o `t3` não for encontrado, segue os passos abaixo.
+**macOS ou Linux**
 
-**Ou à mão:** descarrega o [`bolalabs.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json) da [última versão](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest). No T3 Code abre **Settings → Appearance → Add theme**, arrasta o ficheiro (ou cola-o em **Theme JSON**) e escolhe **BolaLabs**.
+```sh
+curl -fsSLo /tmp/bolalabs.json https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json && t3 theme set /tmp/bolalabs.json
+```
+
+- Se o download falhar, nada muda: o tema só é aplicado depois de um download bem-sucedido.
+- O T3 Code dá ao tema o nome do ficheiro, por isso os comandos guardam-no como `bolalabs.json`.
+- O `t3` não é encontrado? Instala a linha de comandos do T3 Code ou segue os passos abaixo.
+
+### À mão, no T3 Code
+
+1. Descarrega o [`bolalabs.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json) da [última versão](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest).
+2. Abre **Settings → Appearance → Add theme**.
+3. Arrasta o ficheiro (ou cola-o em **Theme JSON**) e escolhe **BolaLabs**.
 
 Inclui modo escuro e claro.
 
-**Só as cores?** O [`bolalabs-palette.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs-palette.json) é um tema irmão, **BolaLabs Palette**: o azul-noite, o ardósia e o lima da BolaLabs e a letra IBM Plex sobre o T3 Code original, sem mudar o layout. Instala-se da mesma forma, com `bolalabs-palette` em vez de `bolalabs` nos comandos.
+### Só as cores
+
+O [`bolalabs-palette.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs-palette.json) é um tema irmão, **BolaLabs Palette**: o azul-noite, o ardósia e o lima da BolaLabs e a letra IBM Plex sobre o T3 Code original, sem mudar o layout. Instala-se da mesma forma, com `bolalabs-palette` em vez de `bolalabs` nos comandos.
 
 ### Definições recomendadas
 

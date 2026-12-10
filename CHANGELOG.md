@@ -4,11 +4,12 @@
 
 ### Fixed
 - Install: the README command failed in Windows PowerShell, where `curl` is an alias of `Invoke-WebRequest`
-  (`A parameter cannot be found that matches parameter name 'LO'`). Windows now has a PowerShell command that works
-  in Windows PowerShell 5.1 and PowerShell 7, and macOS and Linux keep `curl`. Both save to the temp folder and
-  only set the theme if the download worked.
-- New thread screen: the chevron after the project name sat tight against T3 Code's "?". It is now a softer chevron
-  on the middle of the letters, with a little space before the "?", and it brightens on hover.
+  (`A parameter cannot be found that matches parameter name 'LO'`). The README now has one tested command each for
+  PowerShell (5.1 and 7), Command Prompt, and macOS or Linux. Each saves to the temp folder and sets the theme
+  only if the download worked. The install section is split into one step, by hand, and just the colours.
+- New thread screen: the project name no longer runs into T3 Code's "?". The question sits on its own line
+  ("What should we build?") and the project is a pill under it, with a lime dot, the name and a chevron. It
+  brightens on hover and while the picker is open, and long names end in an ellipsis.
 - `npm run check` reports the Usage → Limits bars as skipped, not missing, when the demo has not allowed T3 Code to
   read agent usage yet.
 
