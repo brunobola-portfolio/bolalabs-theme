@@ -88,7 +88,7 @@ extra = (
     # composer: a quiet edge, and on focus a faint accent edge with a soft halo; the context strip as soft chips
     ":root [data-slot=composer-host]{border-color:var(--line)!important;&:focus-within{border-color:color-mix(in srgb,var(--o) 30%,transparent)!important;"
     "box-shadow:0 10px 32px -16px color-mix(in srgb,var(--o) 24%,transparent),var(--csh)!important}}"
-    ":is([data-slot=composer-context-strip] [data-composer-context-control],[data-slot=composer-context-strip] [data-slot=combobox-trigger]){height:26px!important;padding:0 10px!important;"
+    ":is([data-slot=composer-context-strip] [data-composer-context-control]:not([role=separator]),[data-slot=composer-context-strip] [data-slot=combobox-trigger]){height:26px!important;padding:0 10px!important;"
     "gap:6px!important;border-radius:999px!important;font-size:12.5px!important;"
     "background:rgba(127,127,127,.08)!important;border-color:transparent!important;"
     "transition:background-color .15s,color .15s;& svg{width:13px!important;height:13px!important}"

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+- Composer context strip: the divider T3 Code now draws between the machine and the workspace controls no longer
+  shows as an empty pill. It stays a thin line.
+
 ## [0.11.1] - 2026-12-10
 
 ### Fixed
