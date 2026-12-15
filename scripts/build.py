@@ -270,13 +270,19 @@ extra += (
     f"{FP}{{&>span{{width:var(--anchor-width)!important;max-width:none!important;top:-40px}}"
     "& [data-slot=combobox-popup]>:has([data-slot=combobox-input]){padding-top:5px!important}"
     "& [data-slot=combobox-input]{padding-right:64px!important}"
-    "& [data-slot=combobox-popup]{contain:layout}& [data-slot=combobox-list] div:has(>[data-slot=combobox-item]){contain:none!important}"
+    "& [data-slot=combobox-popup]{contain:layout}& [data-slot=combobox-list] div{contain:none!important}"
     "& [data-slot=scroll-area-viewport]{mask-image:none!important}"
-    "& [data-slot=scroll-area-scrollbar]{top:44px!important}"
     f"{ALL}{{position:fixed!important;top:4px;right:4px;z-index:2;{PILL}&>div{{display:none}}&:is(:hover,[data-highlighted]){{{HOT}}}"
     f"&::after{{{CLEAR};{CLEAR}/\"All projects, clear filter\"}}}}}}}}"
     # the placement rules stop matching when it closes: do not let it jump back during the exit animation
     '[data-slot=combobox-positioner][data-closed]:has([aria-label="Search projects"]){visibility:hidden}'
+    # Blabs renders a real clear button ([data-project-scope-clear]) after the filter: it takes the pill's place on
+    # the chip (the chip is the header's last row) and clears in one click; the stand-in pill steps aside.
+    # :is(#_,…) lends it an id's weight, over the header's generic icon-button rule, without the long prefix.
+    f"div:has(>div.shrink-0>[data-project-scope-clear]){{position:relative;&>div.shrink-0>{FT}>span:last-child{{display:none!important}}}}"
+    f":is(#_,[data-project-scope-clear]){{position:absolute;right:5px;bottom:7px;z-index:2;{PILL}"
+    # the header forces 14px/400 on its buttons with !important; the label's own font is not theirs to force
+    f"&>svg{{display:none}}&::after{{{CLEAR};font-size:11.5px;font-weight:600}}&:hover{{{HOT}}}}}"
 )
 
 rep('[aria-label="Settle thread"]{color:var(--o)!important','[aria-label="Settle thread"]{color:var(--ot)!important')
