@@ -4,7 +4,7 @@ A calm theme for [T3 Code](https://github.com/pingdotgg/t3code), with quiet surf
 
 **Unofficial theme.** Not affiliated with, endorsed by or maintained by T3 Tools, Inc. "T3 Code" is their trademark.
 
-[![Release](https://img.shields.io/github/v/release/brunobola-portfolio/bolalabs-theme?color=7FC528&label=release)](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-34D399)](LICENSE) [![T3 Code theme](https://img.shields.io/badge/T3%20Code-theme-0B1220)](https://github.com/pingdotgg/t3code)
+[![Release](https://img.shields.io/github/v/release/brunobola-portfolio/bolalabs-theme?color=7FC528&label=release)](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-94A3B8)](LICENSE) [![T3 Code theme](https://img.shields.io/badge/T3%20Code-theme-0B1220)](https://github.com/pingdotgg/t3code)
 
 [Português](README.pt.md)
 
@@ -12,7 +12,7 @@ A calm theme for [T3 Code](https://github.com/pingdotgg/t3code), with quiet surf
 
 [![BolaLabs: watch the launch film](media/poster.png)](media/bolalabs-film.mp4)
 
-BolaLabs restyles T3 Code in the BolaLabs look: night navy and slate, IBM Plex type, and a lime accent used sparingly. Colour is kept for what needs your attention: thread states, usage and context meters, and reasoning levels.
+BolaLabs gives T3 Code a navy and slate look, IBM Plex type, and a lime accent used sparingly. Colour is kept for what needs your attention: thread states, usage and context meters, and reasoning levels.
 
 ## What changes
 
@@ -33,11 +33,14 @@ BolaLabs restyles T3 Code in the BolaLabs look: night navy and slate, IBM Plex t
 - Rounded, softer context menus with an accent hover. Icons are added to the multi-select menu (Settle, Snooze, Regenerate titles, Mark unread, Delete) when T3 Code renders it in HTML.
 
 **Observability**
-- **Thread states at a glance**: a thread that needs a look gets a short bar beside it: lime while the agent works, amber when it needs your approval or input, red when it failed. Finished threads stay quiet; their green Done says enough. The dot in the **Labs** pill is a beacon for the whole sidebar: it blinks while any thread works, and turns amber when one needs you (red when one failed).
+- **Thread states at a glance**: one colour per state, on a short bar beside the thread and on T3 Code's own label. Lime: the agent is working. Amber: it needs you. Red: it failed. Green: it finished and you have not looked yet. Grey: offline.
+- **A live count at the foot of the sidebar**: "2 waiting for you  1 failed  3 working  1 done", most urgent first. It also says when a closed project folder hides a thread that needs you. A filter or a closed shelf hides threads from the count too.
+- **The beacon**: the dot in the **Labs** pill takes the most urgent state's colour, and goes grey when nothing is going on. Close the sidebar and it moves to the button that opens it.
+- A pending approval in the conversation gets an amber frame, and an error a red edge.
 - **Reasoning at a glance**: in the model picker the levels fill like a gauge up to the one you chose, amber from Extra High up (slow and costly turns), with a line that says what the level trades ("Balanced · a good default", "Maximum depth · slow, uses the most tokens"). The composer shows the level as signal bars.
 - Usage-limit meters in the thread details card are **green** while you have room, **amber** below 35% left and **red** below 15% left.
-- The context-window meter turns **amber** at 65% used and **red** at 85%, so you know when a thread is getting full.
-- The **Usage → Limits** page (Ctrl+U) gets one card per limit: the number turns green, amber or red, when a card holds several accounts, the one that runs low gets a thin amber or red ring (accounts keep their own colours), and the pace hint shows amber when you spend faster than the window and green when you have headroom.
+- The context-window meter is **green** with room to spare, turns **amber** at 65% used and **red** at 85%, so you know when a thread is getting full.
+- The **Usage → Limits** page (Ctrl+U) gets one card per limit: the number turns green, amber or red. With several accounts, the one running low gets a thin amber or red ring (accounts keep their own colours). The pace hint shows amber when you spend faster than the window and green when you have headroom.
 - The composer has a quiet edge that turns faintly lime with a soft glow while you type, and key hints that follow what you are doing. In a thread: ↵ sends, Ctrl+Alt+↵ sends and opens a new thread. On a new thread: Ctrl+↵ sends in the background. While the agent works: ↵ steers, Ctrl+↵ queues, Alt+↑ edits the queued message. Its context strip shows as chips: the branch in monospace, and the permission mode in green, or amber when the agent has **Full access**.
 
 ## Preview

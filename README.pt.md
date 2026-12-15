@@ -4,7 +4,7 @@ Um tema calmo para o [T3 Code](https://github.com/pingdotgg/t3code), com superf�
 
 **Tema não oficial.** Sem ligação à T3 Tools, Inc., nem aprovado ou mantido por ela. "T3 Code" é uma marca da T3 Tools, Inc.
 
-[![Release](https://img.shields.io/github/v/release/brunobola-portfolio/bolalabs-theme?color=7FC528&label=release)](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-34D399)](LICENSE) [![T3 Code theme](https://img.shields.io/badge/T3%20Code-theme-0B1220)](https://github.com/pingdotgg/t3code)
+[![Release](https://img.shields.io/github/v/release/brunobola-portfolio/bolalabs-theme?color=7FC528&label=release)](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-94A3B8)](LICENSE) [![T3 Code theme](https://img.shields.io/badge/T3%20Code-theme-0B1220)](https://github.com/pingdotgg/t3code)
 
 [English](README.md)
 
@@ -12,7 +12,7 @@ Um tema calmo para o [T3 Code](https://github.com/pingdotgg/t3code), com superf�
 
 [![BolaLabs: ver o filme de apresentação](media/poster.png)](media/bolalabs-film.mp4)
 
-O BolaLabs dá ao T3 Code o visual BolaLabs: azul-noite e ardósia, a letra IBM Plex e um verde-lima usado com moderação. A cor fica para o que precisa da tua atenção: o estado das conversas, os indicadores de uso e de contexto e os níveis de raciocínio.
+O BolaLabs dá ao T3 Code um visual azul-noite e ardósia, a letra IBM Plex e um verde-lima usado com moderação. A cor fica para o que precisa da tua atenção: o estado das conversas, os indicadores de uso e de contexto e os níveis de raciocínio.
 
 ## O que muda
 
@@ -33,11 +33,14 @@ O BolaLabs dá ao T3 Code o visual BolaLabs: azul-noite e ardósia, a letra IBM 
 - Menus de contexto mais arredondados e suaves, com a cor de destaque ao passar o rato. O menu de seleção múltipla ganha ícones (Settle, Snooze, Regenerate titles, Mark unread, Delete) quando o T3 Code o desenha em HTML.
 
 **Observabilidade**
-- **Estado das conversas de relance**: uma conversa que pede atenção ganha uma barra curta ao lado: lima enquanto o agente trabalha, âmbar quando precisa da tua aprovação ou resposta, vermelho quando falhou. As conversas terminadas ficam discretas; o Done a verde já diz tudo. O ponto do distintivo **Labs** serve de farol para toda a barra lateral: pisca enquanto alguma conversa trabalha e fica âmbar quando uma precisa de ti (vermelho quando uma falhou).
+- **Estado das conversas de relance**: uma cor por estado, numa barra curta ao lado da conversa e na etiqueta do próprio T3 Code. Lima: o agente está a trabalhar. Âmbar: precisa de ti. Vermelho: falhou. Verde: acabou e ainda não viste. Cinzento: sem ligação.
+- **Contagem ao vivo no fundo da barra lateral**: "2 waiting for you  1 failed  3 working  1 done", do mais urgente para o menos. Também avisa quando uma pasta de projeto fechada esconde uma conversa que precisa de ti. As conversas escondidas por um filtro ou numa secção fechada não entram na conta.
+- **O farol**: o ponto do selo **Labs** fica com a cor do estado mais urgente, e cinzento quando não se passa nada. Com a barra lateral fechada, passa para o botão que a abre.
+- Na conversa, um pedido de aprovação pendente ganha uma moldura âmbar e um erro uma margem vermelha.
 - **Raciocínio de relance**: no seletor de modelos, os níveis enchem-se como um medidor até ao escolhido, em âmbar de Extra High para cima (respostas lentas e caras), e uma linha diz o que esse nível troca ("Balanced · a good default", "Maximum depth · slow, uses the most tokens"). A caixa de texto mostra o nível em barras de sinal.
 - As barras de limite de uso no cartão de detalhes ficam **verdes** com folga, **âmbar** abaixo de 35% restante e **vermelhas** abaixo de 15%.
-- A barra da janela de contexto passa a **âmbar** a partir de 65% usado e a **vermelho** a partir de 85%, para saberes quando a conversa está a ficar cheia.
-- A página **Usage → Limits** (Ctrl+U) mostra um cartão por limite: o número fica verde, âmbar ou vermelho, num cartão com várias contas, a que está a acabar ganha um anel fino âmbar ou vermelho (cada conta mantém a sua cor) e a indicação de ritmo fica âmbar quando gastas mais depressa do que a janela avança e verde quando tens folga.
+- A barra da janela de contexto está **verde** com folga, passa a **âmbar** a partir de 65% usado e a **vermelho** a partir de 85%, para saberes quando a conversa está a ficar cheia.
+- A página **Usage → Limits** (Ctrl+U) mostra um cartão por limite: o número fica verde, âmbar ou vermelho. Num cartão com várias contas, a que está a acabar ganha um anel fino âmbar ou vermelho (cada conta mantém a sua cor). A indicação de ritmo fica âmbar quando gastas mais depressa do que a janela avança e verde quando tens folga.
 - A caixa de texto tem um contorno discreto que fica levemente verde-lima, com um brilho suave, enquanto escreves, e dicas de teclado que acompanham o que estás a fazer. Numa conversa: ↵ envia, Ctrl+Alt+↵ envia e abre uma conversa nova. Numa conversa nova: Ctrl+↵ envia em segundo plano. Com o agente a trabalhar: ↵ redireciona, Ctrl+↵ põe em fila, Alt+↑ edita a mensagem em fila. As indicações por baixo dela aparecem como etiquetas: o branch em letra monoespaçada e as permissões a verde, ou a âmbar quando o agente tem **Full access**.
 
 ## Pré-visualização

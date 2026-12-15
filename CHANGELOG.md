@@ -2,6 +2,41 @@
 
 ## [Unreleased]
 
+### Added
+- A live count at the foot of the sidebar: "2 waiting for you  1 failed  3 working  1 done", most urgent first, with a
+  dot in the most urgent state's colour. It adds "more in folders" when a closed project folder hides a thread that
+  needs you or failed. It counts the threads in the list, so a filter or a closed shelf leaves some out.
+- With the sidebar closed, the beacon shows on the button that opens it.
+- Finished threads you have not opened get a green rail, offline ones a grey rail, and `Needs you` the amber one.
+- In the conversation, a pending approval gets an amber frame and an error a red edge.
+- A visible keyboard focus ring on buttons, links, menu items and options.
+- The closed usage summary says "27% left", not just "27%". With T3 Code's "show used" setting on, the meters keep
+  their green, amber and red.
+
+### Changed
+- One colour per state: T3 Code's label in the row matches the rail (Working was blue beside a lime rail, Input indigo
+  beside an amber one).
+- The beacon is grey when nothing is going on, so lime always means an agent is working. It no longer blinks.
+- A usage-limited thread keeps its amber rail but no longer counts as waiting for you.
+- The Settle button is grey until hovered, so it does not read as a state. A healthy context meter is green, like a
+  healthy usage limit. Only a working project folder's dot pulses.
+- Contrast: the light focus colour, placeholders, muted labels and small lime icons are darker in light mode (lighter
+  in dark mode where needed) to reach 4.5:1 for text and 3:1 for the focus ring.
+
+### Performance
+- The browser spends about half as long restyling the page as with 0.11.3. One run on the demo (typing, hovering rows,
+  opening the model picker, scrolling): 742 ms with 0.11.3, 361 ms now, 202 ms without a theme. Opening the model
+  picker improved most: two `:has()` rules made the browser re-test the whole page each time.
+- The CSS is about 4,000 characters shorter without the `!important` flags it did not need. `npm run audit` finds the
+  needed ones by comparing computed styles in every screen it captures.
+
+### Fixed
+- Multi-select menu (web): icons match their items again on T3 Code `0.1.17`, which groups the items with separators.
+  On older builds without separators the menu shows no icons.
+- Usage limits in the thread details card: newer T3 Code draws each limit as a link, and the theme squashed its name
+  to 5 px high. The name, fill and value are styled for both layouts.
+- The context meter's auto-compaction tick is visible again; the theme painted it in the fill's colour.
+
 ## [0.11.3] - 2026-12-15
 
 ### Added
