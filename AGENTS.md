@@ -25,7 +25,7 @@ called T3 Code Labs up to v0.9.0; T3's TRADEMARK.md forbids "T3 Code" in a proje
 
 ## What a theme can and cannot do
 
-- `css` is capped at 50,000 characters (`build.py` prints the count; the theme is close to it, so trim before adding). No `@import`; `url()` only with `data:` or `#id`. Icons are inline SVG masks.
+- `css` is capped at 50,000 characters (`build.py` prints the count). No `@import`; `url()` only with `data:` or `#id`. Icons are inline SVG masks.
 - CSS restyles the DOM that exists. It cannot add data (repo, cost, session) that T3 does not render; prefer turning
   on T3 settings (Thread details → Usage limits / Context window; Advanced → Composer context) and styling those.
 - On the desktop app, context menus are native Electron menus (`desktopBridge.showContextMenu`) and cannot be styled.
@@ -37,12 +37,14 @@ called T3 Code Labs up to v0.9.0; T3's TRADEMARK.md forbids "T3 Code" in a proje
 
 - Header: `a[aria-label="T3 Code home"]`, or `[data-sidebar-brand]` in forks that mark their home link (they keep
   their wordmark and get the beacon as a plain dot, no Labs pill; the back/forward buttons are hidden in both).
-- Multi-select menu: `[data-context-menu][data-level="0"]` with no item that starts with an `svg` and the destructive
-  Delete as its last item. Items carry no id,
-  so icons hang off two semantic anchors: Snooze has `aria-haspopup`, Delete uses the destructive colour (inline
-  `style` or `text-destructive*` class). The rest is placed next to them, following T3's order: [Unpin], Settle,
-  [Snooze ▸], [Regenerate titles], Mark unread, Delete.
-- Usage meters: `section[aria-label="Usage limits"] [aria-label$="% left"]` (label like `Session: 97% left`).
+- Multi-select menu: `[data-context-menu][data-level="0"]` with no item that starts with an `svg` and two
+  `[role=separator]`, the second right before the last item (Delete). One separator is not enough: Blabs' status bar menu
+  ends in separator + item. Items carry no id, so icons hang off Snooze (`aria-haspopup`), the separators and the last
+  item, following T3's order: [Unpin] [Snooze ▸] Settle [Mark unread] | [Regenerate titles] [group items] | Delete.
+- Never put `[style*=…]` or `[class*=…]` inside `:has()`: Base UI rewrites inline styles while popups open and each
+  rewrite re-tests the page (110 ms per model picker opening). Give `:has()` a subject (`div:has(…)`, not `:has(…)`).
+- Usage meters: `section[aria-label="Usage limits"] [aria-label$="% left"]` (label like `Session: 97% left`). An `a` in newer
+  T3 (fill behind the row, label, value, hidden details), a `div` with a bar before. "Show used" makes it `% used`.
 - Context meter: `section[aria-label="Context window"] [aria-label$="% used"]`.
 - Details card sections: `[data-thread-details-card] section[aria-label]`, whose first child holds a hidden `h3`
   title the theme shows; Add project script is `button[aria-label="Add project script"]`.
@@ -66,8 +68,7 @@ called T3 Code Labs up to v0.9.0; T3's TRADEMARK.md forbids "T3 Code" in a proje
   `position:fixed` inside the popup (`contain:layout`): newer T3 virtualises the list into absolute boxes with
   `contain:content`, which moved and clipped it. `npm run check` measures that the two pills overlap.
 - Blabs adds a real clear button after the filter trigger, `[data-project-scope-clear]` (label "All projects"), only
-  while a filter is on. The theme lays it on the chip as the Clear pill and hides the stand-in. The CSS is within
-  ~35 characters of the 50,000 cap: trim before adding anything.
+  while a filter is on. The theme lays it on the chip as the Clear pill and hides the stand-in.
 - T3's touch-target `span[aria-hidden]` inside buttons has `z-index:-10`; lift it when the theme shows it (Clear pill,
   New chat hints), or light mode's opaque backgrounds hide it.
 - New thread screen: the project switcher is `[data-draft-project-trigger]`; "or start without a project" is
@@ -77,8 +78,17 @@ called T3 Code Labs up to v0.9.0; T3's TRADEMARK.md forbids "T3 Code" in a proje
 - Composer footer: `[data-chat-composer-footer]>div:first-child` (attach button) carries the key hints, shown while
   `[data-chat-composer-surface]` has focus. The text changes with the state: a new thread (`body:has([data-draft-project-trigger])`), a running agent (the footer holds a button labelled `Stop generation` or `Stopping`, or `Steer message` / `Queue message` once there is text), and a queued message (`[aria-label^="Queued message"]`).
 - Sidebar thread rows: `[data-thread-item]>[data-sidebar-row]` (`sidebar-row-card` flat, `sidebar-row-folder` inside project folders), labelled `<title>, <status>, <project>` (no project: the label
-  ends with the status). Statuses: Working, Setting up, Goal, Waiting, Approval, Input, Request, Limited, Failed, Woke, Done.
-  The rails and the Labs beacon read them from the label.
+  ends with the status). Statuses: Working, Setting up, Goal, Waiting, Approval, Input, Needs you, Request, Limited, Failed, Woke, Done,
+  Connecting, Reconnecting, Offline, Pending. The rails, the beacon and the count read them from the label. T3's own
+  label is recoloured by overriding `--info-foreground`, `--warning-foreground`, `--error-foreground`,
+  `--guest-foreground` and `--color-indigo-300/600` on the row.
+- State colours have one meaning each: lime working, amber needs you, red failed, green finished and unread, grey idle or
+  offline. Do not use lime for a dot or rail that is not a working agent.
+- The count is CSS counters set on `[data-thread-item]` (its `content-visibility` isolates counters set deeper) and
+  printed by `[data-sidebar=footer]::before`. Closed folders render no rows; T3 marks them with a dot (`.bg-warning`,
+  `.bg-error`, `.bg-info`, `.bg-success`) inside the folder button.
+- Closed sidebar: `[data-sidebar=trigger][aria-pressed=false]`. Timeline: `[data-v2-item-type=approval_request]` and
+  `[data-v2-item-type=error]`.
 - Model picker: `[data-model-picker-content]` (providers `[data-model-picker-provider]`, models
   `[data-slot=combobox-item]`), effort `[data-model-picker-effort] [role=radio]` with `data-effort-level` (Low, Medium,
   High, Extra High, Max, Ultra); the hint footer is `::after` on its parent. The composer trigger
@@ -87,6 +97,10 @@ called T3 Code Labs up to v0.9.0; T3's TRADEMARK.md forbids "T3 Code" in a proje
   `[data-slot=command-footer]`. The project picker that New thread opens (`chat.new`) is the palette with a
   `[aria-label=Back]` button; Ctrl K's palette has none. A theme cannot change what the click does.
 - Key hints quote T3's default bindings (`~/.t3/userdata/keybindings.json`): check them there before changing a hint.
+
+`build.py` drops the `!important` flags that `scripts/important-keep.json` does not list. After adding or renaming rules,
+run `npm run audit` in `media/src` against the demo (about 10 minutes): a rule it has not seen keeps all its flags.
+`npm run perf` times the browser's style work against stock T3; run it after adding `:has()`.
 
 After a T3 Code update, run `npm run check` in `media/src` against the demo: it lists any selector above that no longer matches.
 The Usage → Limits bars show as `skip` until T3 is allowed to read agent usage. Do not allow it on the demo: it reads

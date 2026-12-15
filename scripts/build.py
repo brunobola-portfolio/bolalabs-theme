@@ -25,6 +25,11 @@ def rep(old, new):
     c = c.replace(old, new, 1)
 
 
+# T3 Clawd's effort-column rules test :has() on every element in the page; a div subject lets the browser skip
+# all but divs (about 25 ms less each time the model picker opens).
+rep(":has(>[data-model-picker-effort]){", "div:has(>[data-model-picker-effort]){")
+rep(":has(>[data-model-picker-effort])+*{", "div:has(>[data-model-picker-effort])+*{")
+
 # 1. Header: "T3 Code" + "Labs" badge
 rep('&::before{content:"T3";font-size:14.5px;font-weight:700;letter-spacing:-.02em}'
     '&::after{content:"Clawd";font-size:14.5px;font-weight:500;letter-spacing:-.01em;color:var(--o)}',
@@ -32,7 +37,7 @@ rep('&::before{content:"T3";font-size:14.5px;font-weight:700;letter-spacing:-.02
     # BolaLabs eyebrow pill: mono caps, a lime dot on a soft lime tint
     '&::after{content:"Labs";font:600 9.5px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;'
     'padding:3px 7px 3px 15px;border-radius:999px;color:var(--ot);'
-    'background:radial-gradient(circle at 7.5px 50%,var(--bk,var(--o)) 2.5px,transparent 3px),color-mix(in srgb,var(--o) 13%,transparent)}')
+    'background:radial-gradient(circle at 7.5px 50%,var(--bk,var(--mu3)) 2.5px,transparent 3px),color-mix(in srgb,var(--o) 13%,transparent)}')
 
 
 def icon(body):
@@ -54,12 +59,14 @@ IC = {
     "dot": icon("<circle cx='12' cy='12' r='3'/>"),
 }
 
-# Multi-select menu = a top-level context menu where no item has a leading icon and the last item is the
-# destructive Delete (other icon-less menus, such as the file browser's, are left alone).
-# Item order from T3 source: [Unpin] Settle, [Snooze ▸], [Regenerate titles], Mark unread, Delete.
+# Multi-select menu = a top-level context menu where no item has a leading icon and with two
+# separators, the second right before the last item, Delete (other icon-less menus, such as the file browser's or
+# Blabs' status bar's, have one at most). T3 groups its items:
+# [Unpin] [Snooze >] Settle [Mark unread] | [Regenerate titles] [group items] | Delete.
+# No [style*=]/[class*=] inside :has(): Base UI rewrites inline styles while popups open, and each rewrite made the
+# browser re-test the whole page (about 110 ms per model picker opening). Every test below is on the item itself.
 B = 'button[role=menuitem]'
-DEL = B + ':is([style*="destructive"],[class*="text-destructive"])'
-M = f'[data-context-menu][data-level="0"]:not(:has({B}>svg:first-child)):has({DEL}:last-child)'
+M = f'[data-context-menu][data-level="0"]:not(:has({B}>svg:first-child)):has([role=separator]~[role=separator]+{B}:last-child)'
 
 extra = (
     # premium context menus
@@ -75,16 +82,15 @@ extra = (
     # icons for the multi-select menu (one nested block: the menu selector is long)
     f"{M}{{& {B}{{&::before{{content:\"\";flex:0 0 15px;width:15px;height:15px;opacity:.8;background:currentColor;"
     f"-webkit-mask:var(--ic,{IC['dot']}) center/contain no-repeat}}"
-    # Anchored on what T3 marks semantically, not on position: the submenu (Snooze) has aria-haspopup and
-    # Delete is painted with the destructive colour. The others are placed relative to those two anchors.
-    f"&:has(+{B}[aria-haspopup]),&:first-of-type:not(:has(+{B}+{B}[aria-haspopup])){{--ic:{IC['check']}}}"
-    f"&:has(+{B}+{B}[aria-haspopup]){{--ic:{IC['pin']}}}"
-    f"&[aria-haspopup]{{--ic:{IC['clock']}}}"
-    f"&[aria-haspopup]+{B}:not(:has(+{DEL})){{--ic:{IC['refresh']}}}"
-    f"&:has(+{DEL}){{--ic:{IC['mail']}}}"
-    f"&{DEL[len(B):]}{{--ic:{IC['trash']}}}"
-    f"&{DEL[len(B):]}:not([aria-disabled=true]){{color:var(--err)!important;"
-    f"&:is(:hover,:focus-visible){{background:color-mix(in srgb,var(--err) 13%,transparent)!important}}}}}}}}"
+    # Anchored on Snooze (the first group's submenu, aria-haspopup), the separators and Delete (last): Unpin comes
+    # first, Settle and Mark unread follow Snooze, Regenerate titles opens the second group.
+    f"&:first-child:has(+[aria-haspopup]){{--ic:{IC['pin']}}}"
+    f"&[aria-haspopup]:not([role=separator]~*){{--ic:{IC['clock']}}}"
+    f"&[aria-haspopup]+{B}{{--ic:{IC['check']}}}"
+    f"&[aria-haspopup]+{B}+{B}{{--ic:{IC['mail']}}}"
+    f"[role=separator]+&:not(:last-child,[aria-haspopup]){{--ic:{IC['refresh']}}}"
+    f"&:last-child{{--ic:{IC['trash']};&:not([aria-disabled=true]){{color:var(--err)!important;"
+    f"&:is(:hover,:focus-visible){{background:color-mix(in srgb,var(--err) 13%,transparent)!important}}}}}}}}}}"
     # composer: a quiet edge, and on focus a faint accent edge with a soft halo; the context strip as soft chips
     ":root [data-slot=composer-host]{border-color:var(--line)!important;&:focus-within{border-color:color-mix(in srgb,var(--o) 30%,transparent)!important;"
     "box-shadow:0 10px 32px -16px color-mix(in srgb,var(--o) 24%,transparent),var(--csh)!important}}"
@@ -99,7 +105,7 @@ extra = (
 )
 # Observability: traffic-light usage + context meters (rows expose "Name: N% left|used")
 U = 'section[aria-label="Usage limits"] [aria-label$="% left"]'
-X = 'section[aria-label="Context window"] [aria-label$="% used"]'
+X = ':is(section[aria-label="Usage limits"],section[aria-label="Context window"]) [aria-label$="% used"]'  # usage too, with T3's "show used"
 def any_pct(base, nums, suffix):
     # " 5% l" is unique in "Session: 5% left" and "Claude: 5% left, resets…" (" 15% l" has a digit before the 5).
     # A whole decade from 20 up is one test: ": 2" but not ": 2%" is 20-29 (no value has three digits there).
@@ -115,13 +121,16 @@ x_high, x_mid = range(85, 101), range(65, 85)
 extra += (
     f":is({U},{X}){{--meter:var(--ok);border-radius:7px!important;transition:background-color .12s;"
     "&:hover{background:rgba(127,127,127,.08)!important}"
-    "&>span:nth-child(2){height:5px!important;background:rgba(127,127,127,.16)!important}"
-    "&>span:nth-child(2)>span{background:var(--meter)!important;"
-    "box-shadow:0 0 6px color-mix(in srgb,var(--meter) 30%,transparent)}"
-    "&>span:last-child{color:var(--mt,var(--meter))!important;font-weight:600!important}}"
-    f"{X}{{--meter:var(--om);--mt:var(--ot)}}"
-    f"{any_pct(U, u_mid, 'left')},{any_pct(X, x_mid, 'used')}{{--meter:var(--warn);--mt:initial}}"
-    f"{any_pct(U, u_low, 'left')},{any_pct(X, x_high, 'used')}{{--meter:var(--err);--mt:initial}}"
+    # label, bar (fill, and a tick where auto-compaction starts), value
+    "&:not(a){&>span:nth-child(2){height:5px!important;background:rgba(127,127,127,.16)!important;"
+    "&>span:not([aria-hidden]){background:var(--meter)!important;"
+    "box-shadow:0 0 6px color-mix(in srgb,var(--meter) 30%,transparent)}}"
+    "&>span:last-child{color:var(--meter)!important;font-weight:600!important}}"
+    # newer T3 draws each usage limit as a link: the fill sits behind the row, then label, value, hidden details
+    "&:is(a){&>span:first-child>span:first-child{background:color-mix(in srgb,var(--meter) 20%,transparent)!important}"
+    "&>span:nth-child(3){color:var(--meter)!important;font-weight:600!important}}}"
+    f"{any_pct(U, u_mid, 'left')},{any_pct(X, x_mid, 'used')}{{--meter:var(--warn)}}"
+    f"{any_pct(U, u_low, 'left')},{any_pct(X, x_high, 'used')}{{--meter:var(--err)}}"
     ':is(section[aria-label="Usage limits"],section[aria-label="Context window"])'
     "{border-top:1px solid var(--line)!important}"
 )
@@ -136,11 +145,14 @@ extra += (
     f"{D} section[aria-label]>div:first-child:has(>h3){{display:flex!important;min-height:0!important;"
     "margin:0 0 3px!important;padding:2px 10px 0!important}"
     f"{D} section[aria-label]>div:first-child>h3{{{EYEBROW}}}"
-    f"{U}>span:last-child::after{{content:\" left\";font-weight:400;font-size:11px;color:var(--mu2)}}"
+    f"{U}:not(a)>span:last-child::after,{U}:is(a)>span:nth-child(3)::after{{content:\"left\";margin-left:3px;font-weight:400;font-size:11px;color:var(--mu2)}}"
+    # the closed summary reads "27% left": T3 keeps the word for screen readers only
+    "section[aria-label=\"Usage limits\"] [aria-expanded=false]>span>.sr-only{position:static;width:auto;height:auto;margin:0 0 0 -4px;"
+    "clip:auto;clip-path:none;font-size:11px;color:var(--mu2);text-transform:lowercase}"
     f"{D} button[aria-label=\"Add project script\"]{{border-color:transparent!important;background:rgba(127,127,127,.06)!important;"
     "border-radius:8px!important;margin-top:4px!important;color:var(--mu)!important;"
     "transition:color .15s,background-color .15s;"
-    "& svg{color:var(--o)!important}"
+    "& svg{color:var(--o4)!important}"
     "&:hover{color:var(--hi)!important;"
     "background:color-mix(in srgb,var(--o) 8%,transparent)!important}}"
     # tooltips: the first line (the meter's own label) stands out
@@ -158,7 +170,7 @@ extra += (
     "background:rgba(127,127,127,.13);color:var(--mc)!important}"
     "&[aria-expanded=true]>span.tabular-nums{background:color-mix(in srgb,var(--o) 14%,transparent);"
     "color:var(--ot)!important}"
-    "&>span:has(>.sr-only){animation:t3lp 1.6s ease-in-out infinite}}"
+    "&>span.bg-info:has(>.sr-only){animation:t3lp 1.6s ease-in-out infinite}}"
     "@keyframes t3lp{50%{opacity:.6}}"
     f"@media (prefers-reduced-motion:reduce){{{F}>span:has(>.sr-only){{animation:none}}}}"
 )
@@ -285,7 +297,9 @@ extra += (
     f"&>svg{{display:none}}&::after{{{CLEAR};font-size:11.5px;font-weight:600}}&:hover{{{HOT}}}}}"
 )
 
-rep('[aria-label="Settle thread"]{color:var(--o)!important','[aria-label="Settle thread"]{color:var(--ot)!important')
+# Settle sits where the status shows: grey at rest, so it does not read as a lime state
+rep('[aria-label="Settle thread"]{color:var(--o)!important;font-weight:500!important;border-radius:6px!important;& svg{color:var(--o)!important;stroke:var(--o)!important}',
+    '[aria-label="Settle thread"]{color:var(--mu)!important;font-weight:500!important;border-radius:6px!important;& svg{color:inherit!important;stroke:currentColor!important}')
 
 # Breadcrumb: the project crumb starts a new thread in that project; say so with a "+" on hover.
 extra += (
@@ -366,7 +380,7 @@ extra += (
     f"{MP}{{& [data-model-picker-provider] button{{border-radius:8px!important;transition:{EASE}}}"
     f"& [data-model-picker-provider] button[aria-pressed=true]{{{LIME};color:var(--hi)!important}}"
     "& [data-model-picker-provider]:not(:hover) [aria-pressed=false]>*{opacity:.55;transition:opacity .16s}"
-    '& button[aria-label="Remove from favorites"] svg{color:var(--o)!important;fill:var(--o)!important}'
+    '& button[aria-label="Remove from favorites"] svg{color:var(--o4)!important;fill:var(--o4)!important}'
     "& div:has(>*>*>[data-slot=combobox-input]):focus-within{border-color:var(--line)!important}"
     f"& [data-slot=combobox-item]{{border-radius:8px!important;transition:{EASE}}}"
     f"& [data-slot=combobox-item][data-highlighted]{{background:{SOFT}!important;color:var(--hi)!important}}"
@@ -441,8 +455,9 @@ extra += (
 )
 # Thread states at a glance. T3 labels each sidebar row "<title>, <status>, <project>" (no project: ends with
 # the status). A rail on the left of the row takes the state's colour: lime while the agent works, amber when it
-# needs you, red when it failed, green when a reply is ready. The Labs pill's dot is the beacon for the whole
-# sidebar: it blinks while any thread works, turns red if one failed and amber if one needs you.
+# needs you, red when it failed, green when it finished and you have not looked, grey when it is offline. The Labs
+# pill's dot is the beacon for the whole sidebar: the most urgent state's colour, grey when nothing is going on. With
+# the sidebar closed it sits on the button that opens it.
 R = "[data-thread-item]>[data-sidebar-row]"  # flat rows (sidebar-row-card) and rows in project folders
 HOME = 'a[aria-label="T3 Code home"]'
 
@@ -451,23 +466,54 @@ def st(*words):
     return ":is(" + ",".join(f'[aria-label*=", {w}, "],[aria-label$=", {w}"]' for w in words) + ")"
 
 
-RUN, ATT, BAD = st("Working", "Setting up", "Goal"), st("Approval", "Input", "Request", "Limited"), st("Failed")
+RUN, ATT, BAD = st("Working", "Setting up", "Goal"), st("Approval", "Input", "Needs you", "Request"), st("Failed")
+DONE, OFF = st("Done", "Woke"), st("Connecting", "Reconnecting", "Offline", "Pending")
+TRIG = "[data-sidebar=trigger][aria-pressed=false]"
+
+
+def on(state, counter, decls):
+    # the counter sits on the li: its content-visibility keeps counters set below it inside it
+    return (f"[data-thread-item]:has(>[data-sidebar-row]{state}){{counter-increment:{counter};"
+            f"&>[data-sidebar-row]{{{decls}}}}}")
+
+
 extra += (
     f"{R}{{background-image:linear-gradient(var(--st,#0000),var(--st,#0000));background-size:3px 44%;"
     "background-position:0 50%;background-repeat:no-repeat;transition:background-color .18s,box-shadow .18s,opacity .18s;"
     # the open thread is a raised card: a hairline edge, a faint top light and a soft drop
     "&[aria-current=page]{box-shadow:inset 0 1px 0 #ffffff0a,0 0 0 1px var(--line),0 2px 8px -2px var(--sh)!important}}"
-    # a working thread's rail breathes in steps: about 5 repaints a second, not one per frame
-    f"{R}{RUN}{{--st:var(--o);animation:t3rl 2.4s steps(6) infinite}}"
+    # One rule per state: the rail's colour, the same colour for T3's own label, and a counter for the sidebar's foot.
+    # A working thread's rail breathes in steps: about 5 repaints a second, not one per frame.
+    + on(RUN, "r", "--st:var(--ot);--info-foreground:var(--ot);animation:t3rl 2.4s steps(6) infinite")
+    + on(ATT, "a", "--st:var(--warn);--warning-foreground:var(--warn);--color-indigo-300:var(--warn);--color-indigo-600:var(--warn);--guest-foreground:var(--warn)")
+    + on(BAD, "f", "--st:var(--err);--error-foreground:var(--err)")
+    + on(DONE, "d", "--st:var(--ok);--info-foreground:var(--ok)") +
+    f"{R}{OFF}{{--st:var(--mu3)}}"
+    f"{R}{st('Limited')}{{--st:var(--warn)}}"  # out of usage: nothing to answer, so not counted below
     "@keyframes t3rl{50%{background-size:3px 68%}}"
     f"@media (prefers-reduced-motion:reduce){{{R}{{animation:none!important;transition:none}}}}"
-    f"{R}{ATT}{{--st:var(--warn)}}"
-    f"{R}{BAD}{{--st:var(--err)}}"
-    f"body:has({R}{RUN}) {HOME}::after{{animation:t3bk 1.2s steps(1) infinite}}"
-    f"body:has({R}{BAD}) {HOME}{{--bk:var(--err);&::after{{animation:none}}}}"
-    f"body:has({R}{ATT}) {HOME}{{--bk:var(--warn);&::after{{animation:none}}}}"
-    "@keyframes t3bk{50%{--bk:transparent}}"
-    f"@media (prefers-reduced-motion:reduce){{{HOME}::after{{animation:none!important}}}}"
+    # the beacon: the body carries the most urgent state's colour (last rule wins) and the counts' text
+    "body{counter-reset:a f r d}"
+    f"body:has({R}{DONE}){{--bk:var(--ok);--cd:counter(d) \"\\A0 done   \"}}"
+    f"body:has({R}{RUN}){{--bk:var(--ot);--cr:counter(r) \"\\A0 working   \"}}"
+    f"body:has({R}{BAD}){{--bk:var(--err);--ct:var(--hi);--cf:counter(f) \"\\A0 failed   \"}}"
+    # a closed project folder renders no rows; T3 puts its threads' most urgent state on the folder as a dot
+    f"body:has({F}>.bg-error){{--bk:var(--err);--ct:var(--hi);--cg:\"more in folders\"}}"
+    f"body:has({R}{ATT}){{--bk:var(--warn);--ct:var(--hi);--ca:counter(a) \"\\A0 waiting for you   \"}}"
+    f"body:has({F}>.bg-warning){{--bk:var(--warn);--ct:var(--hi);--cg:\"more in folders\"}}"
+    # with the sidebar closed the beacon shows on the button that opens it, only when there is something to see
+    f"{TRIG}{{position:relative}}{TRIG}::after{{content:\"\";position:absolute;top:5px;right:5px;width:6px;"
+    "height:6px;border-radius:50%;background:var(--bk,#0000)}"
+    # the sidebar's foot counts the threads in each state ("1 waiting for you   2 working"), most urgent first
+    "[data-sidebar=footer]::before{content:var(--ca,\"\") var(--cf,\"\") var(--cr,\"\") var(--cd,\"\") var(--cg,\"\");"
+    "white-space:pre-wrap;font-size:11px;font-weight:500;color:var(--ct,var(--mu));padding:4px 6px 4px 22px;"
+    "background:radial-gradient(circle at 11px 12px,var(--bk,#0000) 3px,#0000 3.5px)}"
+    # the timeline: a pending approval stands out from the work log; an error row gets a red edge
+    "[data-v2-item-type=approval_request]{border-color:color-mix(in srgb,var(--warn) 60%,transparent)!important;"
+    "box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 12%,transparent)}"
+    "[data-v2-item-type=error]{box-shadow:inset 2px 0 var(--err);border-radius:4px}"
+    # keyboard focus stays visible on everything the theme restyles
+    ":is(button,a,[role=menuitem],[role=option],[role=radio]):focus-visible{outline:2px solid var(--ot);outline-offset:-2px}"
 )
 c = c + extra
 assert c.count("{") == c.count("}"), "unbalanced braces"
@@ -489,7 +535,7 @@ rep("background:var(--o)!important;color:var(--on)!important;font-weight:500!imp
     "background:var(--sb)!important;color:var(--hi)!important;font-weight:500!important;"
     "border:none!important;box-shadow:none!important;&:hover{background:rgba(127,127,127,.14)!important}"
     "&:active{background:rgba(127,127,127,.2)!important}"
-    "& svg{color:var(--o)!important;stroke:var(--o)!important}&::after{content:\"New chat")
+    "& svg{color:var(--o4)!important;stroke:var(--o4)!important}&::after{content:\"New chat")
 
 HB = 'a[aria-label="T3 Code home"]'
 rep(HB + "{gap:5px;align-items:center;&>span{display:none!important}&::before{content:\"T3 Code\";font-size:14.5px;"
@@ -499,7 +545,7 @@ rep(HB + "{gap:5px;align-items:center;&>span{display:none!important}&::before{co
 # The Labs pill is for stock T3 Code; a fork with its own wordmark (Blabs) keeps only the beacon dot.
 rep("3px),color-mix(in srgb,var(--o) 13%,transparent)}}",
     "3px),color-mix(in srgb,var(--o) 13%,transparent)}}"
-    "&[data-sidebar-brand]::after{content:\"\";width:6px;height:6px;border-radius:50%;background:var(--bk,var(--o))}}")
+    "&[data-sidebar-brand]::after{content:\"\";width:6px;height:6px;border-radius:50%;background:var(--bk,var(--mu3))}}")
 c = c.replace(HB, ':is(' + HB + ',[data-sidebar-brand])')  # stock T3 Code, and Blabs
 
 # Typography: IBM Plex, as on bolalabs.pt, when installed; otherwise Windows 11's Segoe UI Variable and Cascadia.
@@ -524,7 +570,7 @@ setvars(":root", {
     "--o": "#7FC528", "--o2": "#A3E635", "--o3": "#6BAA1F", "--o4": "#A3E635", "--on": "#0B1222",
     "--ot": "#A3E635", "--om": "#7FC528", "--ob": "color-mix(in srgb,#7FC528 40%,transparent)", "--mc": "#94A3B8",
     "--ro": "color-mix(in srgb,#7FC528 12%,transparent)", "--err": "#F87171", "--warn": "#FBBF24", "--ok": "#34D399",
-    "--hi": "#F1F5F9", "--hi2": "#fff", "--mu": "#94A3B8", "--mu2": "#8391A7", "--mu3": "#8492A9",
+    "--hi": "#F1F5F9", "--hi2": "#fff", "--mu": "#94A3B8", "--mu2": "#8A97AC", "--mu3": "#8492A9",
     "--seg": "#22304A", "--pop": "#152033", "--off": "#22304A", "--offi": "#64748B", "--dot": "rgba(148,163,184,.11)",
     "--sb": "rgba(148,163,184,.07)", "--sbb": "rgba(148,163,184,.1)", "--sh": "rgba(2,6,23,.55)",
     "--line": "rgba(148,163,184,.1)",
@@ -532,10 +578,10 @@ setvars(":root", {
 setvars(":root:not(.dark)", {
     "--o2": "#8FD13A", "--o3": "#6BAA1F", "--o4": "#3F6212", "--pk": "#3F6212",
     "--ot": "#3F6212", "--om": "#65A30D", "--ob": "color-mix(in srgb,#65A30D 75%,transparent)", "--mc": "#475569",
-    "--ro": "color-mix(in srgb,#7FC528 18%,transparent)", "--err": "#B91C1C", "--warn": "#A16207", "--ok": "#047857",
+    "--ro": "color-mix(in srgb,#7FC528 18%,transparent)", "--err": "#B91C1C", "--warn": "#935A07", "--ok": "#047857",
     "--sb": "#fff", "--sbb": "#E6EBF1", "--sh": "rgba(15,23,42,.1)", "--cb": "#E2E8F0",
     "--csh": "0 1px 3px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.05)",
-    "--hi": "#0F172A", "--hi2": "#0F172A", "--mu": "#475569", "--mu2": "#5B6B82", "--mu3": "#5B6B82",
+    "--hi": "#0F172A", "--hi2": "#0F172A", "--mu": "#475569", "--mu2": "#56657B", "--mu3": "#56657B",
     "--seg": "#fff", "--pop": "#fff", "--off": "#E2E8F0", "--offi": "#94A3B8", "--dot": "rgba(15,23,42,.09)",
     "--line": "rgba(15,23,42,.07)",
 })
@@ -545,7 +591,7 @@ DARK = dict(
     toolbarControl="#131C30", toolbarControlForeground="#CBD5E1", toolbarControlHover="#1A2540", surface="#111A2C",
     surfaceRaised="#152033", surfaceOverlay="#152033", text="#E2E8F0", textMuted="#94A3B8", border="#1E2A40",
     input="#172238", focus="#7FC528", accent="#7FC528", accentForeground="#0B1222", secondary="#1A2540",
-    secondaryForeground="#E2E8F0", muted="#101929", mutedForeground="#94A3B8", placeholder="#64748B",
+    secondaryForeground="#E2E8F0", muted="#101929", mutedForeground="#94A3B8", placeholder="#7D8AA0",
     secondaryLabel="#8492A9", iconMuted="#8492A9", accentSurface="#172338", accentSurfaceForeground="#A3E635",
     messageSurface="#142034", messageForeground="#E2E8F0", messageAction="#7FC528", messageActionForeground="#0B1222",
     messageActionHover="#A3E635", codeBackground="#0D1526", codeForeground="#CBD5E1", sidebar="#0D1526",
@@ -558,15 +604,15 @@ LIGHT = dict(
     canvas="#F8FAFC", chrome="#F1F5F9", toolbar="#F8FAFC", toolbarForeground="#334155", toolbarBorder="#E2E8F0",
     toolbarControl="#FFFFFF", toolbarControlForeground="#334155", toolbarControlHover="#EDF1F6", surface="#FFFFFF",
     surfaceRaised="#FFFFFF", surfaceOverlay="#FFFFFF", text="#0F172A", textMuted="#475569", border="#E2E8F0",
-    input="#FFFFFF", focus="#65A30D", accent="#7FC528", accentForeground="#0B1222", secondary="#EEF2F6",
-    secondaryForeground="#1E293B", muted="#F1F5F9", mutedForeground="#475569", placeholder="#8A97AA",
-    secondaryLabel="#5B6B82", iconMuted="#64748B", accentSurface="#EEF5E3", accentSurfaceForeground="#3F6212",
+    input="#FFFFFF", focus="#4D7C0F", accent="#7FC528", accentForeground="#0B1222", secondary="#EEF2F6",
+    secondaryForeground="#1E293B", muted="#F1F5F9", mutedForeground="#475569", placeholder="#64748B",
+    secondaryLabel="#56657B", iconMuted="#64748B", accentSurface="#EEF5E3", accentSurfaceForeground="#3F6212",
     messageSurface="#F1F5F9", messageForeground="#0F172A", messageAction="#7FC528", messageActionForeground="#0B1222",
     messageActionHover="#6DB31F", codeBackground="#F1F5F9", codeForeground="#1E293B", sidebar="#F1F5F9",
-    sidebarForeground="#1E293B", sidebarMutedForeground="#5B6B82", sidebarControlSurface="#E8EDF3",
+    sidebarForeground="#1E293B", sidebarMutedForeground="#56657B", sidebarControlSurface="#E8EDF3",
     sidebarRowHover="#E8EDF3", sidebarRowActive="#E2E8F0", sidebarRowSelected="#E2E8F0", sidebarBorder="#E2E8F0",
     terminalBackground="#F1F5F9", terminalForeground="#1E293B", terminalCursor="#4D7C0F", terminalSelection="#D9F0B8",
-    error="#B91C1C", warning="#A16207", searchMatchBackground="#D9F0B8", searchMatchForeground="#0F172A",
+    error="#B91C1C", warning="#935A07", searchMatchBackground="#D9F0B8", searchMatchForeground="#0F172A",
     searchMatchActiveBackground="#7FC528", searchMatchActiveForeground="#0B1222")
 assert set(DARK) == set(t["colors"]) == set(LIGHT) == set(t["variants"]["light"]), "palette keys drifted"
 t["colors"], t["variants"]["light"] = DARK, LIGHT
@@ -576,8 +622,21 @@ t["canvas"], t["accent"] = DARK["canvas"], DARK["accent"]
 t["name"] = "BolaLabs"
 # Same grey, shorter: rgba(127,127,127,.1) -> #7f7f7f1a. Keeps the CSS under T3's 50,000-character cap.
 c = re.sub(r"rgba\(127,127,127,(0?\.\d+)\)", lambda m: "#7f7f7f%02x" % round(float(m[1]) * 255), c)
+# Drop the !important flags the audit found unneeded (scripts/important.py). LABS_IMPORTANT=probe|verify keeps the full
+# CSS in the theme and writes the CSS to test against it to media/src/out for `npm run audit`.
+import os
+import important
+mode = os.environ.get("LABS_IMPORTANT")
+full, c = c, important.strip(c, important.load(), probe=mode == "probe")
+print("css chars before !important trim", len(full))
+if mode:
+    out = ROOT / "media" / "src" / "out"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "important-full.css").write_text(full, encoding="utf-8")
+    (out / "important-candidate.css").write_text(c, encoding="utf-8")
+    c = full
 t["css"] = c
-assert len(c) <= 50000, len(c)
+assert len(c) <= 50000 or mode, len(c)
 with open(dst, "w", encoding="utf-8") as f:
     json.dump(t, f, ensure_ascii=False, indent=2)
 print("css chars", len(c))

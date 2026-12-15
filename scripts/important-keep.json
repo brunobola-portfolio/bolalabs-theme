@@ -1,0 +1,722 @@
+{
+ ".chat-markdown": {
+  "seen": true,
+  "keep": []
+ },
+ ".chat-markdown > & :is(ul,ol)": {
+  "seen": true,
+  "keep": []
+ },
+ ".chat-markdown > & code:not(pre code)": {
+  "seen": true,
+  "keep": []
+ },
+ ".chat-markdown > & li": {
+  "seen": true,
+  "keep": [
+   "margin"
+  ]
+ },
+ ".chat-markdown > & p": {
+  "seen": true,
+  "keep": []
+ },
+ ".chat-markdown-codeblock": {
+  "seen": true,
+  "keep": [
+   "border"
+  ]
+ },
+ ".composer-tiptap": {
+  "seen": true,
+  "keep": []
+ },
+ ".dark .chat-markdown-codeblock": {
+  "seen": true,
+  "keep": [
+   "background"
+  ]
+ },
+ ".dark [data-slot=composer-host]": {
+  "seen": true,
+  "keep": []
+ },
+ ":has(>[data-model-picker-effort])": {
+  "seen": true,
+  "keep": []
+ },
+ ":has(>[data-model-picker-effort])+*": {
+  "seen": true,
+  "keep": []
+ },
+ ":has(>[data-model-picker-effort])+* > & *": {
+  "seen": true,
+  "keep": []
+ },
+ ":has(>[data-model-picker-effort])+* > & :has([data-composer-permissions-trigger]),& [data-composer-permissions-trigger]": {
+  "seen": true,
+  "keep": []
+ },
+ ":has(>[data-model-picker-effort])+* > & :is(button,[data-slot=button])": {
+  "seen": true,
+  "keep": []
+ },
+ ":has(>[data-model-picker-effort])+* > &>*": {
+  "seen": true,
+  "keep": []
+ },
+ ":has(>li[data-thread-item])": {
+  "seen": true,
+  "keep": []
+ },
+ ":has(>li[data-thread-item]) > &::before": {
+  "seen": true,
+  "keep": []
+ },
+ ":is([data-slot=combobox-popup] [data-slot=combobox-item],[data-slot=menu-popup] [data-slot=menu-item])[data-highlighted]": {
+  "seen": true,
+  "keep": []
+ },
+ ":is([data-slot=composer-context-strip] [data-composer-context-control]:not([role=separator]),[data-slot=composer-context-strip] [data-slot=combobox-trigger])": {
+  "seen": true,
+  "keep": []
+ },
+ ":is([data-slot=composer-context-strip] [data-composer-context-control]:not([role=separator]),[data-slot=composer-context-strip] [data-slot=combobox-trigger]) > & svg": {
+  "seen": true,
+  "keep": []
+ },
+ ":is([data-slot=popover-popup],[data-slot=menu-popup])": {
+  "seen": true,
+  "keep": []
+ },
+ ":is([data-testid*=snoozed-h],[data-testid*=settled-h])": {
+  "seen": true,
+  "keep": [
+   "margin-top"
+  ]
+ },
+ ":is(a[aria-label=\"T3 Code home\"],[data-sidebar-brand]) > &:not([data-sidebar-brand]) > &>span": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(a[aria-label=\"T3 Code home\"],[data-sidebar-brand])::after": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(a[aria-label=\"T3 Code home\"],[data-sidebar-brand])::after,[data-sidebar=trigger][aria-pressed=false]::after": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(section[aria-label=\"Usage limits\"] [aria-label$=\"% left\"],:is(section[aria-label=\"Usage limits\"],section[aria-label=\"Context window\"]) [aria-label$=\"% used\"])": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(section[aria-label=\"Usage limits\"] [aria-label$=\"% left\"],:is(section[aria-label=\"Usage limits\"],section[aria-label=\"Context window\"]) [aria-label$=\"% used\"]) > &:not(a) > &>span:last-child": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(section[aria-label=\"Usage limits\"] [aria-label$=\"% left\"],:is(section[aria-label=\"Usage limits\"],section[aria-label=\"Context window\"]) [aria-label$=\"% used\"]) > &:not(a) > &>span:nth-child(2)": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(section[aria-label=\"Usage limits\"] [aria-label$=\"% left\"],:is(section[aria-label=\"Usage limits\"],section[aria-label=\"Context window\"]) [aria-label$=\"% used\"]) > &:not(a) > &>span:nth-child(2) > &>span:not([aria-hidden])": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(section[aria-label=\"Usage limits\"] [aria-label$=\"% left\"],section[aria-label=\"Context window\"] [aria-label$=\"% used\"])": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(section[aria-label=\"Usage limits\"] [aria-label$=\"% left\"],section[aria-label=\"Context window\"] [aria-label$=\"% used\"]) > &>span:last-child": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(section[aria-label=\"Usage limits\"] [aria-label$=\"% left\"],section[aria-label=\"Context window\"] [aria-label$=\"% used\"]) > &>span:nth-child(2)": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(section[aria-label=\"Usage limits\"] [aria-label$=\"% left\"],section[aria-label=\"Context window\"] [aria-label$=\"% used\"]) > &>span:nth-child(2)>span": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(section[aria-label=\"Usage limits\"],section[aria-label=\"Context window\"])": {
+  "seen": true,
+  "keep": []
+ },
+ ":root [data-slot=composer-host]": {
+  "seen": true,
+  "keep": []
+ },
+ "[aria-label=\"Settle thread\"]": {
+  "seen": true,
+  "keep": []
+ },
+ "[aria-label=\"Settle thread\"] > & svg": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-chat-composer-form] :is(button[type=submit],button.isolate.rounded-full)": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-chat-composer-form] :is(button[type=submit],button.isolate.rounded-full) > & svg": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-chat-composer-form] :is(button[type=submit],button.isolate.rounded-full) > &:disabled": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-chat-composer-form] :is(button[type=submit],button.isolate.rounded-full) > &:disabled > & svg": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-chat-header]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-chat-provider-model-picker]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-command-palette] [data-slot=command-item]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-command-palette] [data-slot=command-item][data-highlighted]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-context-menu]": {
+  "seen": true,
+  "keep": [
+   "border-radius"
+  ]
+ },
+ "[data-context-menu] [role=separator]": {
+  "seen": true,
+  "keep": [
+   "margin"
+  ]
+ },
+ "[data-context-menu] button[role=menuitem]": {
+  "seen": true,
+  "keep": [
+   "min-height",
+   "border-radius",
+   "padding",
+   "gap",
+   "font-size"
+  ]
+ },
+ "[data-context-menu]>div": {
+  "seen": true,
+  "keep": [
+   "padding"
+  ]
+ },
+ "[data-context-menu][data-level=\"0\"]:not(:has(button[role=menuitem]>svg:first-child)):has([role=separator]+button[role=menuitem]:last-child) > & button[role=menuitem] > &:last-child > &:not([aria-disabled=true])": {
+  "seen": true,
+  "keep": [
+   "color"
+  ]
+ },
+ "[data-context-menu][data-level=\"0\"]:not(:has(button[role=menuitem]>svg:first-child)):has([role=separator]~[role=separator]+button[role=menuitem]:last-child) > & button[role=menuitem] > &:last-child > &:not([aria-disabled=true])": {
+  "seen": true,
+  "keep": [
+   "color"
+  ]
+ },
+ "[data-context-menu][data-level=\"0\"]:not(:has(button[role=menuitem]>svg:first-child)):has(button[role=menuitem]:is([style*=\"destructive\"],[class*=\"text-destructive\"]):last-child) > & button[role=menuitem] > &:is([style*=\"destructive\"],[class*=\"text-destructive\"]):not([aria-disabled=true])": {
+  "seen": true,
+  "keep": [
+   "color"
+  ]
+ },
+ "[data-model-picker-content]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-content] > & [data-model-picker-provider] button": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-content] > & [data-model-picker-provider] button[aria-pressed=true]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-content] > & [data-model-picker-selected-indicator]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-content] > & [data-slot=combobox-item]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-content] > & [data-slot=combobox-item][aria-selected=true]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-content] > & [data-slot=combobox-item][data-highlighted]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-content] > &>:last-child": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-content] > &>[data-model-picker-sidebar]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-content] > &>[data-model-picker-sidebar] > & .min-h-full": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-content] > &>[data-model-picker-sidebar] > & [data-model-picker-provider=favorites] svg": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-content] > &>[data-model-picker-sidebar] > & [data-model-picker-provider=favorites] svg > & *": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-content] > &>[data-model-picker-sidebar] > & [data-model-picker-provider]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-content] > &>[data-model-picker-sidebar] > & [data-model-picker-provider] > & svg": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-effort]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-effort] > & *:not([data-effort-row])": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-effort] > & [data-effort-level]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-effort] > & [data-effort-level] > &>:not(:first-child)": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-effort] > & [data-effort-level] > &>span:first-child": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-effort] > & [data-effort-level] > &[aria-checked=true]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-effort] > & [data-effort-row]:not([data-effort-level])": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-effort] > & [role=radiogroup]:has(>[data-effort-level])": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-effort] [role=radiogroup]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-effort] [role=radiogroup] > &:not(:has([data-effort-level=High]))": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-effort] [role=radiogroup] > &>:is([data-effort-level=\"Extra High\"],[data-effort-level=Max],[data-effort-level=Ultra])[aria-checked=true]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-effort] [role=radiogroup] > &>[data-effort-level][aria-checked=true]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-effort] [role=radiogroup] > &>[role=radio]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-model-picker-effort]>div:first-child span:first-child": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-slot=command-dialog-popup]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-slot=command-dialog-popup] > & [data-slot=command-footer]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-slot=command-dialog-popup] > & [data-slot=command-footer] > & [data-slot=kbd]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-slot=command-dialog-popup] > & [data-slot=command-group-label]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-slot=command-dialog-popup] > & [data-slot=command-item]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-slot=command-dialog-popup] > & [data-slot=command-shortcut]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-slot=composer-context-strip] button[aria-label^=\"Permissions:\"]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-slot=composer-host]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-slot=dialog-popup]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-slot=scroll-area-thumb]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-slot=sidebar-inner]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-slot=switch][data-checked]>[data-slot=switch-thumb]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-slot=tooltip-popup]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-testid$=-shelf-toggle]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-testid$=-shelf-toggle] > &>span[aria-hidden]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-testid$=-shelf-toggle] > &>svg": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-testid=sidebar-row-card]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-testid=sidebar-row-card] > & .text-sm": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-testid=sidebar-row-card] > &>div:last-child": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-testid=sidebar-row-card] > &>div:last-child > &>div:first-child": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-testid=sidebar-row-card] > &>div:last-child > &>div:first-child > &>.group\\/sidebar-status-slot": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-testid=sidebar-row-card] > &>div:last-child > &>div:first-child > &>:not(.size-4,.group\\/sidebar-status-slot,span.text-secondary-label)": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-testid=sidebar-row-card] > &>div:last-child > &>div:is(:nth-child(2),:nth-child(3)) svg": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-testid=sidebar-row-card] > &>div:last-child > &>div:nth-child(2)": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-testid=sidebar-row-card] > &>div:last-child > &>div:nth-child(3)": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-testid=sidebar-row-card] > &>div:last-child > &>div:nth-child(3) > &,& *": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-thread-details-card]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-thread-details-card] button[aria-label=\"Add project script\"]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-thread-details-card] button[aria-label=\"Add project script\"] > & svg": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-thread-details-card] section[aria-label]>div:first-child:has(>h3)": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-thread-details-card] section[aria-label]>div:first-child>h3": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-thread-item]": {
+  "seen": true,
+  "keep": [
+   "padding-top",
+   "padding-bottom",
+   "contain-intrinsic-size"
+  ]
+ },
+ "[data-thread-item]>[data-sidebar-row]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-thread-item]>[data-sidebar-row] > &[aria-current=page]": {
+  "seen": true,
+  "keep": []
+ },
+ "[data-user-message-bubble]": {
+  "seen": true,
+  "keep": []
+ },
+ "[role=dialog][aria-label=Usage] [aria-label*=\"% left, \"]": {
+  "seen": true,
+  "keep": []
+ },
+ "[role=dialog][aria-label=Usage] [aria-label*=\"% left, \"] > &>div:last-child": {
+  "seen": true,
+  "keep": []
+ },
+ "[role=dialog][aria-label=Usage] [aria-label*=\"% left, \"] > &>div:last-child>span:last-child": {
+  "seen": true,
+  "keep": []
+ },
+ "[role=dialog][aria-label=Usage] [aria-label*=\"% left, \"] > &>div[aria-hidden]": {
+  "seen": true,
+  "keep": []
+ },
+ "[role=dialog][aria-label=Usage] [aria-label*=\"% left, \"] > &>div[aria-hidden]>div>div:first-child": {
+  "seen": true,
+  "keep": []
+ },
+ "[role=dialog][aria-label=Usage] [aria-label*=\"% left, \"] > &>div[aria-hidden]>div>div:nth-child(2)": {
+  "seen": true,
+  "keep": []
+ },
+ "[role=dialog][aria-label=Usage] [aria-label*=\"% left, \"] > &>span[aria-hidden]:first-of-type": {
+  "seen": true,
+  "keep": []
+ },
+ "[role=dialog][aria-label=Usage] [data-slot=toggle-group] [data-slot=toggle][aria-pressed=true]": {
+  "seen": true,
+  "keep": []
+ },
+ "[role=dialog][aria-label=Usage] [role=img][aria-label^=\"Ahead of pace\"]": {
+  "seen": true,
+  "keep": []
+ },
+ "[role=dialog][aria-label=Usage] [role=img][aria-label^=\"Under pace\"]": {
+  "seen": true,
+  "keep": []
+ },
+ "[role=dialog][aria-label=Usage] section>div:has([aria-label*=\"% left, \"])": {
+  "seen": true,
+  "keep": []
+ },
+ "[role=dialog][aria-label=Usage] section>div:has([aria-label*=\"% left, \"]) > &>div:first-child>span:first-child": {
+  "seen": true,
+  "keep": []
+ },
+ "[role=dialog][aria-label=Usage] section>div:has([aria-label*=\"% left, \"]):not(:has([aria-label*=\"% left, \"]~[aria-label*=\"% left, \"]))>div:first-child>span:nth-child(2)>span:first-child": {
+  "seen": true,
+  "keep": []
+ },
+ "body:has(:is([aria-label^=\"Filter threads by project:\"],[aria-label^=\"Projects: \"])[aria-expanded=true]) > & [data-slot=combobox-popup]": {
+  "seen": true,
+  "keep": []
+ },
+ "body:has(:is([aria-label^=\"Filter threads by project:\"],[aria-label^=\"Projects: \"])[aria-expanded=true]) > & [data-slot=combobox-positioner][data-side=bottom] > & [data-slot=combobox-input]": {
+  "seen": true,
+  "keep": []
+ },
+ "body:has(:is([aria-label^=\"Filter threads by project:\"],[aria-label^=\"Projects: \"])[aria-expanded=true]) > & [data-slot=combobox-positioner][data-side=bottom] > & [data-slot=combobox-item]:not(:has(button)):has([data-slot=combobox-item-content]>span:first-child)": {
+  "seen": true,
+  "keep": []
+ },
+ "body:has(:is([aria-label^=\"Filter threads by project:\"],[aria-label^=\"Projects: \"])[aria-expanded=true]) > & [data-slot=combobox-positioner][data-side=bottom] > & [data-slot=combobox-list] div": {
+  "seen": true,
+  "keep": [
+   "contain"
+  ]
+ },
+ "body:has(:is([aria-label^=\"Filter threads by project:\"],[aria-label^=\"Projects: \"])[aria-expanded=true]) > & [data-slot=combobox-positioner][data-side=bottom] > & [data-slot=combobox-popup]>:has([data-slot=combobox-input])": {
+  "seen": true,
+  "keep": []
+ },
+ "body:has(:is([aria-label^=\"Filter threads by project:\"],[aria-label^=\"Projects: \"])[aria-expanded=true]) > & [data-slot=combobox-positioner][data-side=bottom] > &>span": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(:is(a[aria-label=\"T3 Code home\"],[data-sidebar-brand]))>div:has(>[data-environment-identification=pill]),:is(a[aria-label=\"T3 Code home\"],[data-sidebar-brand])~div:has([aria-label=\"Go back\"]),[data-slot=sidebar] :is([aria-label=\"Go back\"],[aria-label=\"Go forward\"])": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>[data-model-picker-effort])": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>[data-model-picker-effort])+*": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>[data-model-picker-effort])+* > & *": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>[data-model-picker-effort])+* > & :has([data-composer-permissions-trigger]),& [data-composer-permissions-trigger]": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>[data-model-picker-effort])+* > & :is(button,[data-slot=button])": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>[data-model-picker-effort])+* > &>*": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>div.shrink-0>[aria-label=\"New thread\"])": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>div.shrink-0>[aria-label=\"New thread\"]) > &>div.shrink-0": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>div.shrink-0>[aria-label=\"New thread\"]) > &>div.shrink-0>*": {
+  "seen": true,
+  "keep": [
+   "width"
+  ]
+ },
+ "div:has(>div.shrink-0>[aria-label=\"New thread\"]) > &>div.shrink-0>* > & svg": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>div.shrink-0>[aria-label=\"New thread\"]) > &>div.shrink-0>:not([aria-label=\"New thread\"])": {
+  "seen": true,
+  "keep": [
+   "width",
+   "border-color",
+   "color"
+  ]
+ },
+ "div:has(>div.shrink-0>[aria-label=\"New thread\"]) > &>div.shrink-0>[aria-label=\"New thread\"]": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>div.shrink-0>[aria-label=\"New thread\"]) > &>div.shrink-0>[aria-label=\"New thread\"] > & svg": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>div.shrink-0>[aria-label=\"New thread\"]) > &>div.shrink-0>[aria-label=\"New thread\"] > &>span[aria-hidden]": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>div.shrink-0>[aria-label=\"New thread\"]) > &>div:not(.shrink-0)": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>div.shrink-0>[aria-label=\"New thread\"]) > &>div:not(.shrink-0) > & input": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>div.shrink-0>[aria-label=\"New thread\"])>div.shrink-0>:is([aria-label^=\"Filter threads by project:\"],[aria-label^=\"Projects: \"])": {
+  "seen": true,
+  "keep": [
+   "color"
+  ]
+ },
+ "div:has(>div.shrink-0>[aria-label=\"New thread\"])>div.shrink-0>:is([aria-label^=\"Filter threads by project:\"],[aria-label^=\"Projects: \"]) > &>span:first-child > &>*": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>div.shrink-0>[aria-label=\"New thread\"])>div.shrink-0>:is([aria-label^=\"Filter threads by project:\"],[aria-label^=\"Projects: \"]) > &>span:last-child": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>div>[data-model-picker-effort])": {
+  "seen": true,
+  "keep": []
+ },
+ "h1 [data-draft-project-trigger]": {
+  "seen": true,
+  "keep": []
+ },
+ "h1 [data-draft-project-trigger] > &>span": {
+  "seen": true,
+  "keep": []
+ },
+ "h1:has([data-draft-project-trigger])": {
+  "seen": true,
+  "keep": []
+ },
+ "h1:has([data-draft-project-trigger]) > &>span:first-child>span:first-child": {
+  "seen": true,
+  "keep": []
+ },
+ "h1:has([data-draft-project-trigger]) > &>span:first-child>span:last-child,&>span:last-child>span:last-child": {
+  "seen": true,
+  "keep": []
+ },
+ "h1:has([data-draft-project-trigger]) > &>span:last-child": {
+  "seen": true,
+  "keep": []
+ },
+ "li[data-testid=sidebar-project-folder] button[aria-label^=\"New thread in \"]": {
+  "seen": true,
+  "keep": []
+ },
+ "li[data-testid=sidebar-project-folder] button[aria-label^=\"New thread in \"] > & svg": {
+  "seen": true,
+  "keep": []
+ },
+ "li[data-testid=sidebar-project-folder] button[aria-label^=\"New thread in \"] > &::after": {
+  "seen": true,
+  "keep": []
+ },
+ "li[data-testid=sidebar-project-folder]>button[data-sidebar-row]": {
+  "seen": true,
+  "keep": []
+ },
+ "li[data-testid=sidebar-project-folder]>button[data-sidebar-row] > &>:first-child": {
+  "seen": true,
+  "keep": []
+ },
+ "li[data-testid=sidebar-project-folder]>button[data-sidebar-row] > &>:first-child > & :is(img,svg)": {
+  "seen": true,
+  "keep": []
+ },
+ "li[data-testid=sidebar-project-folder]>button[data-sidebar-row] > &[aria-expanded=true]>span.truncate": {
+  "seen": true,
+  "keep": []
+ },
+ "span.relative.flex.shrink-0>span.absolute.rounded-full.place-items-center": {
+  "seen": true,
+  "keep": []
+ },
+ "span.relative.flex.shrink-0>span.absolute.rounded-full.place-items-center > & svg": {
+  "seen": true,
+  "keep": []
+ }
+}

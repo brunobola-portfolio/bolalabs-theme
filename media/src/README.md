@@ -11,6 +11,9 @@ launch film. The UI in every frame is the real T3 Code web app, running on a **d
 | `film.html` | The compositor: draws the captured frames, titles and transitions for any time `t`, plus the poster and before/after layouts. |
 | `film.mjs` | Renders `film.html` frame by frame and encodes `../bolalabs-film.mp4` (1080p30, H.264 + AAC). `--stills 2,9,17` previews single moments. |
 | `check.mjs` | `npm run check`: opens the demo and confirms every selector the theme relies on still matches (exit code 1 if not). Run it after each T3 Code update. |
+| `audit.py` | `npm run audit`: finds which `!important` flags the theme needs, updates `scripts/important-keep.json` and rebuilds. |
+| `perf.mjs` | `npm run perf`: times style recalculation over a fixed workload, stock T3 against the theme. `PERF_PARTS=1`, `PERF_PICKER=1` and `PERF_ABLATE=1` narrow it down. |
+| `css-coverage.py` | After `T3_CSS_COVERAGE=1 node capture.mjs`, lists the theme's rules that never matched an element. |
 | `gifs.mjs` | Writes `../poster.png`, `../before-after.png`, `../usage-limits.png`, `../composer-picker.png`, `../new-thread.png`, `../project-filter.png`, `../thread-states.png`, `../before-after.mp4` and the GIFs (cut from the film, `reasoning.gif` included). |
 | `social.mjs` | Writes `../social/bolalabs-square.mp4` (1080x1080, ~30 s, for social posts) and `../social/social-preview.png` (1280x640, for GitHub's social preview). |
 

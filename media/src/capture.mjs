@@ -6,7 +6,7 @@
 //   T3_DEMO_HOME=D:\t3-demo\.home T3_DEMO_URL=http://127.0.0.1:3791 node capture.mjs
 import { chromium } from "playwright-core";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, rmSync, existsSync, readdirSync } from "node:fs";
+import { mkdirSync, rmSync, existsSync, readdirSync, writeFileSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import os from "node:os";
@@ -104,6 +104,7 @@ const pageInit = (args) => {
       const rows = [...document.querySelectorAll(`section[aria-label="${sectionLabel}"] [aria-label]`)]
         .filter((r) => r.getAttribute("aria-label").startsWith(name + ":"));
       // fail closed: a meter the demo values cannot reach would show the machine's live usage
+      if (!rows.length && args.lenient) return; // coverage runs keep going; their frames are not for publishing
       if (!rows.length) throw new Error(`meter "${name}" not found in ${sectionLabel}`);
       for (const r of rows) {
         r.setAttribute("aria-label", `${name}: ${pct}% ${kind}`);
@@ -156,8 +157,10 @@ async function main() {
 
   const browser = await chromium.launch({ executablePath: chromePath() });
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DSF, colorScheme: "dark" });
-  await ctx.addInitScript(pageInit, { forbidden: FORBIDDEN, demoMachine: DEMO_MACHINE });
+  await ctx.addInitScript(pageInit, { forbidden: FORBIDDEN, demoMachine: DEMO_MACHINE, lenient: !!(process.env.T3_CSS_COVERAGE || process.env.T3_IMPORTANT_AUDIT) });
   const page = await ctx.newPage();
+  const coverage = process.env.T3_CSS_COVERAGE ? await trackThemeCss(page) : null;
+  const audit = process.env.T3_IMPORTANT_AUDIT ? await auditImportant(page) : null;
 
   await page.goto(pairUrl());
   await page.waitForTimeout(3000);
@@ -407,7 +410,180 @@ async function main() {
   await page.keyboard.press("Escape");
 
   console.log(`captured ${shotN} frames into ${OUT}`);
+  if (coverage) await coverage.report(join(OUT, "css-coverage.json"));
+  if (audit) await audit.report(join(OUT, "important-audit.json"));
   await browser.close();
 }
 
+// T3_CSS_COVERAGE=1: records which of the theme's style rules ever matched an element during the run and writes
+// out/css-coverage.json; `python css-coverage.py` lists the ones that never did. Nested rules are resolved to full
+// selectors; pseudo-elements and interaction states (:hover, :focus…) are dropped, so a rule counts as matched when
+// its element exists. A rule that never matched is for a state the capture does not visit, or dead: check first.
+async function trackThemeCss(page) {
+  const all = new Map(); // full selector -> characters of its rule text
+  const hit = new Set();
+  const sample = () => page.evaluate(() => {
+    const sheet = [...document.adoptedStyleSheets].find((s) =>
+      [...s.cssRules].some((r) => r.cssText.includes("data-project-scope-clear")));
+    if (!sheet) return null;
+    const strip = (sel) => sel
+      .replace(/::?(before|after|first-line|placeholder|selection|-webkit-[\w-]+)(\([^)]*\))?/g, "")
+      .replace(/:(hover|focus-visible|focus-within|focus|active|checked|disabled|enabled)\b/g, "") || "*";
+    const out = [];
+    const walk = (rules, parent) => {
+      for (const r of rules) {
+        if (r instanceof CSSStyleRule) {
+          const full = parent ? (r.selectorText.includes("&")
+            ? r.selectorText.replaceAll("&", `:is(${parent})`) : `:is(${parent}) ${r.selectorText}`) : r.selectorText;
+          let m = false;
+          try { m = !!document.querySelector(strip(full)); } catch { m = false; }
+          out.push([full, r.cssText.length, m]);
+          if (r.cssRules?.length) walk(r.cssRules, full);
+        } else if (r.cssRules && !(r instanceof CSSKeyframesRule)) walk(r.cssRules, parent);
+      }
+    };
+    walk(sheet.cssRules, "");
+    return out;
+  }).catch(() => null);
+  const take = async () => {
+    const rows = await sample();
+    for (const [sel, n, m] of rows ?? []) { all.set(sel, n); if (m) hit.add(sel); }
+  };
+  for (const name of ["goto", "reload"]) {
+    const f = page[name].bind(page);
+    page[name] = async (...a) => { await take(); return f(...a); };
+  }
+  const timer = setInterval(take, 400);
+  return {
+    async report(file) {
+      clearInterval(timer); await take();
+      const never = [...all].filter(([s]) => !hit.has(s)).map(([s, n]) => ({ s, n }));
+      writeFileSync(file, JSON.stringify({ rules: all.size, matched: hit.size, never }, null, 1));
+      console.log(`css coverage: ${hit.size} of ${all.size} rules matched an element -> ${file}`);
+    },
+  };
+}
+
 main().catch((e) => { console.error(e); process.exit(1); });
+
+// T3_IMPORTANT_AUDIT=1 (after `LABS_IMPORTANT=probe|verify python scripts/build.py` and setting that theme on the demo):
+// in every state the run visits, compares each element's computed style under the applied (full) theme CSS and under
+// out/important-candidate.css, in one task so nothing paints in between. Writes the !important flags that changed a
+// value to out/important-audit.json; `python scripts/important.py` folds them into scripts/important-keep.json.
+async function auditImportant(page) {
+  const candidate = readFileSync(join(OUT, "important-candidate.css"), "utf8");
+  const seen = new Set(), keep = new Map();
+  let total = 0, diffs = 0;
+  const examples = [];
+  const sample = () => page.evaluate(async (cand) => {
+    // Compare in a scriptless clone of the page, so the app never sees the swapped sheets (its virtual lists and
+    // transitions react to them). Hover and focus do not carry over: rules that need them stay unseen and keep flags.
+    const live = document.adoptedStyleSheets;
+    const theme = live.find((s) => [...s.cssRules].some((r) => r.cssText.includes("data-project-scope-clear")));
+    if (!theme || !document.documentElement.hasAttribute("data-theme-id")) return null;
+    const text = (s) => [...s.cssRules].map((r) => r.cssText).join("\n");
+    const f = document.createElement("iframe");
+    f.setAttribute("sandbox", "allow-same-origin");
+    f.style.cssText = `position:fixed;left:-30000px;top:0;width:${innerWidth}px;height:${innerHeight}px;border:0`;
+    f.srcdoc = "<!doctype html>" + document.documentElement.outerHTML.replace(/<script\b[\s\S]*?<\/script>/gi, "")
+      .replace(/<head([^>]*)>/i, `<head$1><base href="${location.href}">`);
+    const loaded = new Promise((res) => f.addEventListener("load", res, { once: true }));
+    document.documentElement.appendChild(f);
+    await loaded;
+    try {
+      const d = f.contentDocument, W = f.contentWindow;
+      const sheet = (t) => { const s = new W.CSSStyleSheet(); s.replaceSync(t); return s; };
+      const others = live.filter((s) => s !== theme).map((s) => sheet(text(s)));
+      const A = sheet(text(theme)), B = sheet(cand);
+      const T = sheet("*,*::before,*::after,*::placeholder{transition:none!important}");
+      const PE = /::?(before|after|placeholder)\b/g, OTHER = /::[\w-]+|:(first-line|first-letter|selection)\b/;
+      const rules = [];
+      const walk = (rs, parent) => {
+        for (const r of rs) {
+          if (r instanceof W.CSSStyleRule) {
+            const own = r.selectorText;
+            const full = parent ? (own.includes("&") ? own.replaceAll("&", `:is(${parent})`) : `:is(${parent}) ${own}`) : own;
+            const props = new Set();
+            const take = (st) => { for (let i = 0; i < st.length; i++) if (st.getPropertyPriority(st.item(i)) === "important") props.add(st.item(i)); };
+            take(r.style);
+            for (const k of r.cssRules) if (!(k instanceof W.CSSStyleRule) && k.style) take(k.style);
+            const pseudos = [...new Set([...full.matchAll(PE)].map((m) => "::" + m[1]))];
+            const el = full.replace(PE, "");
+            rules.push({ el: OTHER.test(el) ? null : el, pseudos, props: [...props] });
+            walk(r.cssRules, el);
+          } else if (r.cssRules && !(r instanceof W.CSSKeyframesRule)) walk(r.cssRules, parent);
+        }
+      };
+      walk(A.cssRules, "");
+      d.adoptedStyleSheets = [...others, A, T];
+      const targets = new Map(); // element -> pseudo -> prop -> [rule index]
+      const seenNow = [];
+      rules.forEach((r, i) => {
+        if (!r.el || !r.props.length) return;
+        let els = [];
+        try { els = d.querySelectorAll(r.el); } catch { return; }
+        if (!els.length) return;
+        seenNow.push(i);
+        for (const e of els) {
+          let m = targets.get(e); if (!m) targets.set(e, (m = new Map()));
+          for (const ps of r.pseudos.length ? r.pseudos : [""]) {
+            let pm = m.get(ps); if (!pm) m.set(ps, (pm = new Map()));
+            for (const p of r.props) { const a = pm.get(p) || []; a.push(i); pm.set(p, a); }
+          }
+        }
+      });
+      const read = () => {
+        const v = [];
+        for (const [e, m] of targets) for (const [ps, pm] of m) {
+          const cs = W.getComputedStyle(e, ps || null);
+          for (const p of pm.keys()) v.push(cs.getPropertyValue(p));
+        }
+        return v;
+      };
+      const va = read();
+      d.adoptedStyleSheets = [...others, B, T];
+      const vb = read();
+      const keepNow = {}, ex = [];
+      let k = 0;
+      for (const [e, m] of targets) for (const [ps, pm] of m) for (const [p, idx] of pm) {
+        if (va[k] !== vb[k]) {
+          for (const i of idx) (keepNow[i] ||= []).includes(p) || keepNow[i].push(p);
+          if (ex.length < 3) ex.push(`${e.tagName.toLowerCase()}${ps} ${p}: ${va[k]} -> ${vb[k]}`);
+        }
+        k++;
+      }
+      return { total: rules.length, seen: seenNow, keep: keepNow, ex };
+    } finally { f.remove(); }
+  }, candidate).catch((e) => { console.log("audit sample failed:", e.message.split("\n")[0]); return null; });
+  let current = null, nav = false;
+  const run = async () => {
+    const r = await sample();
+    if (!r) return;
+    total = r.total;
+    r.seen.forEach((i) => seen.add(i));
+    for (const [i, ps] of Object.entries(r.keep)) {
+      const s = keep.get(i) || new Set(); ps.forEach((p) => { if (!s.has(p)) diffs++; s.add(p); }); keep.set(i, s);
+    }
+    for (const e of r.ex) if (examples.length < 40 && !examples.includes(e)) examples.push(e);
+  };
+  const take = () => (current ??= run().finally(() => { current = null; }));
+  for (const name of ["goto", "reload"]) {
+    const f = page[name].bind(page);
+    page[name] = async (...a) => {
+      await current; await take(); nav = true;
+      try { return await f(...a); } catch (e) { // a clone's teardown can abort the next navigation: retry it once
+        if (!/ERR_ABORTED/.test(e.message)) throw e;
+        await page.waitForTimeout(500); return await f(...a);
+      } finally { nav = false; }
+    };
+  }
+  const timer = setInterval(() => nav || take(), 1200);
+  return {
+    async report(file) {
+      clearInterval(timer); await take();
+      const out = { total, seen: [...seen].sort((a, b) => a - b), keep: Object.fromEntries([...keep].map(([i, s]) => [i, [...s]])), examples };
+      writeFileSync(file, JSON.stringify(out, null, 1));
+      console.log(`important audit: ${seen.size} of ${total} rules seen, ${diffs} flags changed a value -> ${file}`);
+    },
+  };
+}

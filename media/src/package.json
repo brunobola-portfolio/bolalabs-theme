@@ -8,6 +8,8 @@
     "film": "node film.mjs",
     "audio": "node audio.mjs",
     "check": "node check.mjs",
+    "perf": "node perf.mjs",
+    "audit": "python audit.py",
     "social": "node social.mjs",
     "all": "node capture.mjs && node audio.mjs && node film.mjs && node gifs.mjs && node social.mjs"
   },

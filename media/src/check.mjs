@@ -44,6 +44,8 @@ const CHECKS = {
     ["usage meters", 'section[aria-label="Usage limits"] [aria-label$="% left"]'],
     ["context meter", 'section[aria-label="Context window"] [aria-label$="% used"]'],
     ["details card sections", "[data-thread-details-card] section[aria-label]"],
+    ["sidebar foot (state counts)", "[data-sidebar=footer]"],
+    ["sidebar toggle (beacon)", "[data-sidebar=trigger][aria-pressed]"],
     ["composer surface", "[data-chat-composer-surface]"],
     ["composer footer", "[data-chat-composer-footer]>div:first-child"],
     ["composer strip", "[data-slot=composer-context-strip]"],
@@ -93,6 +95,55 @@ const run = async (group) => {
   }
 };
 
+// States the demo cannot reach (it runs no agents and may not read usage): the same markup T3 renders, put into the page
+// for a moment, with what the theme must do to it. Copied from T3's source; update it when T3's markup changes.
+async function fixtures() {
+  const out = await page.evaluate(async () => {
+    const res = [], ok = (label, pass, got) => res.push([label, pass, got]);
+    const probe = document.createElement("span"); document.body.append(probe);
+    const color = (v) => { probe.style.color = v; return getComputedStyle(probe).color; };
+    const box = document.createElement("div"); box.style.cssText = "position:fixed;left:0;top:0;width:280px"; document.body.append(box);
+    const css = (sel, pseudo, root = box) => getComputedStyle(root.querySelector(sel), pseudo);
+    const link = (pct, word) => `<a href="#" aria-label="Session: ${pct}% ${word}" class="relative flex"><span aria-hidden class="absolute inset-0"><span class="absolute inset-y-0" style="width:${pct}%"></span></span><span class="flex">Session</span><span class="inline-flex">${pct}%</span><span hidden>Resets in 2h</span></a>`;
+    const usage = (rows) => { box.innerHTML = `<section aria-label="Usage limits">${rows}</section>`; };
+    usage(link(80, "left"));
+    ok("usage link: label keeps its height", box.querySelector("a>span:nth-child(2)").getBoundingClientRect().height > 10);
+    ok("usage link: says left", css("a>span:nth-child(3)", "::after").content === '"left"');
+    ok("usage link: 80% left is ok", css("a>span:nth-child(3)").color === color("var(--ok)"));
+    usage(link(9, "left")); ok("usage link: 9% left is red", css("a>span:nth-child(3)").color === color("var(--err)"));
+    usage(link(92, "used")); ok("usage link: 92% used is red", css("a>span:nth-child(3)").color === color("var(--err)"));
+    // menus: only the multi-select one gets icons and a red last item
+    const B = (t, x = "") => `<button role="menuitem" ${x}>${t}</button>`, SEP = '<div role="separator"></div>';
+    const menu = (items) => { box.innerHTML = `<div data-context-menu="true" data-level="0"><div>${items}</div></div>`; };
+    menu(B("Project") + B("Branch") + SEP + B("Hide status bar"));
+    ok("other menus stay as they are", css("button:last-child", "::before").content === "none" && css("button:last-child").color !== color("var(--err)"));
+    menu(B("Snooze (2)", 'aria-haspopup="menu"') + B("Settle (2)") + B("Mark unread (2)") + SEP + B("Regenerate titles (2)") + SEP + B("Delete (2)"));
+    const icons = [...box.querySelectorAll("button")].map((b) => getComputedStyle(b, "::before").webkitMaskImage);
+    ok("multi-select menu: five different icons", new Set(icons).size === 5 && !icons.includes("none"), icons.length);
+    ok("multi-select menu: Delete is red", css("button:last-child").color === color("var(--err)"));
+    box.remove();
+    // rows in each state: the rail, T3's label and the sidebar's foot agree
+    const rows = [...document.querySelectorAll("[data-thread-item]>[data-sidebar-row]")].slice(0, 5);
+    const before = rows.map((r) => r.getAttribute("aria-label"));
+    const states = ["Needs you", "Failed", "Working", "Done", "Offline"], vars = ["--warn", "--err", "--ot", "--ok", "--mu3"];
+    rows.forEach((r, i) => r.setAttribute("aria-label", `x, ${states[i]}, y`));
+    await new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f)));
+    rows.forEach((r, i) => ok(`rail: ${states[i]}`, color(getComputedStyle(r).getPropertyValue("--st")) === color(`var(${vars[i]})`)));
+    const foot = document.querySelector("[data-sidebar=footer]");
+    ok("foot names every state", ["waiting for you", "failed", "working", "done"].every((w) => getComputedStyle(foot, "::before").content.includes(w)), getComputedStyle(foot, "::before").content);
+    rows.forEach((r, i) => r.setAttribute("aria-label", before[i]));
+    // a closed folder with a thread that needs you: no row, only T3's dot
+    const li = document.createElement("li"); li.dataset.testid = "sidebar-project-folder";
+    li.innerHTML = '<button data-sidebar-row="x"><span class="bg-warning"><span class="sr-only">, needs you</span></span></button>';
+    document.body.append(li);
+    ok("foot counts closed folders in", getComputedStyle(foot, "::before").content.includes("more in folders"));
+    li.remove();
+    probe.remove();
+    return res;
+  });
+  for (const [label, pass, got] of out) results.push({ group: "fixtures", label, sel: "", n: pass ? 1 : 0, got });
+}
+
 await page.goto(pairUrl());
 await page.waitForTimeout(3000);
 await page.evaluate(() => {
@@ -111,6 +162,7 @@ if (await shelf.count()) { await shelf.first().click(); await page.waitForTimeou
 await page.locator("[data-thread-item], [data-testid=sidebar-row-card]").last().click();
 await page.waitForTimeout(2500);
 await run("thread");
+await fixtures();
 // model picker
 await page.locator("[data-chat-provider-model-picker]").click().catch(() => {});
 await page.waitForTimeout(800);

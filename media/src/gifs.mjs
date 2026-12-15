@@ -41,8 +41,8 @@ await page.screenshot({ path: join(MEDIA, "new-thread.png"), clip: { x: 0, y: 10
 const FILTER = { x: 0, y: 0, w: 760, h: 520 };
 await page.evaluate((c) => window.beforeAfter("dark", "filter", c), FILTER);
 await page.screenshot({ path: join(MEDIA, "project-filter.png"), clip: { x: 0, y: 100, width: 1920, height: Math.ceil(100 + 880 * FILTER.h / FILTER.w + 60) } });
-// thread states: the coloured rails on each row and the Labs pill's beacon dot
-const STATES = { x: 0, y: 0, w: 720, h: 790 };
+// thread states: the coloured rails on each row, the count at the sidebar's foot and the Labs pill's beacon dot
+const STATES = { x: 0, y: 0, w: 1080, h: 1080 };
 await page.evaluate((c) => window.beforeAfter("dark", "states", c), STATES);
 await page.screenshot({ path: join(MEDIA, "thread-states.png"), clip: { x: 0, y: 100, width: 1920, height: Math.ceil(100 + 880 * STATES.h / STATES.w + 60) } });
 await close();
