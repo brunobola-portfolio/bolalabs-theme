@@ -2,9 +2,27 @@
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-15
+
 ### Fixed
+- Project filter: Clear clears the filter again. On T3 Code `0.1.17` the picker's list is virtual, and its
+  "All projects" row slid 80 px below the chip's Clear pill and was clipped out of sight, so pressing Clear only
+  opened the picker and nothing in it cleared the filter. The row sits on the pill again. A press that moves even
+  slightly before release clears the filter in one go. A click with no movement at all (common on a trackpad)
+  opens the picker with Clear under the pointer, and a second click clears. One click every time needs a real
+  Clear button in the app; a theme cannot add one.
+- Light mode: the chip's Clear pill and New chat's `⇧ project` hint show again. T3 now draws these at z-index -10,
+  under the opaque light-mode backgrounds.
+- `npm run check` now fails if the picker's Clear row does not sit on the chip's Clear pill, not only if it exists,
+  and reports a failed Clear instead of stopping. The thread's usage meters show as skipped, like the Usage → Limits
+  bars, when the demo has not allowed T3 Code to read agent usage.
 - Composer context strip: the divider T3 Code now draws between the machine and the workspace controls no longer
   shows as an empty pill. It stays a thin line.
+
+### Changed
+- BolaLabs Palette: an active project filter is easy to miss on stock T3 Code, where the funnel turns into a small
+  project badge. The button now has a lime ring and wash, and the picker's "All projects" row (the way to clear it)
+  is tinted and bold. Colour only; the layout stays stock.
 
 ## [0.11.1] - 2026-12-10
 
