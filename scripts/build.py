@@ -226,7 +226,7 @@ rep('&::after{content:"New chat"}&::before{content:"Ctrl+N";position:absolute;ri
     # T3's New thread opens the project picker (chat.new); the ellipsis says so. Shift+click skips the picker.
     '&::after{content:"New chat\\2026";order:1}'
     f'&::before{{content:"Ctrl N";order:2;margin-left:auto;{KEY}}}'
-    '&>span[aria-hidden]{display:inline-flex!important;order:3;position:static!important;width:auto!important;'
+    '&>span[aria-hidden]{display:inline-flex!important;order:3;position:static!important;z-index:auto!important;width:auto!important;'
     'height:auto!important;translate:none!important;transform:none!important;'
     f'&::after{{content:"\\21E7\\2009project";{KEY};background:rgba(127,127,127,.08)}}}}')
 
@@ -235,6 +235,9 @@ rep('&::after{content:"New chat"}&::before{content:"Ctrl+N";position:absolute;ri
 # since #33057): its first line, squeezed to 1px text with wide word gaps, holds exactly the prefix and is out of sight.
 # A theme cannot add a click. The picker opens on press and commits the highlighted row on release, so its
 # "All projects" row (the one row without buttons whose icon sits in a span) is placed right under the Clear pill.
+# The row is fixed to the popup (contain:layout makes the popup its box), so neither the old scroll area nor the
+# virtual list of newer T3 (rows absolutely placed in boxes with contain:content, which clipped it) can move it.
+# The pill is T3's touch-target span, which T3 puts at z-index -10: lifted, or light mode's opaque chip hides it.
 FT = ':is([aria-label^="Filter threads by project:"],[aria-label^="Projects: "])'
 FC = f"{H}>div.shrink-0>{FT}"
 PILL = ("display:flex!important;align-items:center;justify-content:center;width:64px!important;height:24px!important;"
@@ -259,7 +262,7 @@ extra += (
     "&>span:first-child{position:absolute;left:11px;top:50%;translate:0 -50%;width:15px;height:15px;background:var(--ot);"
     f"-webkit-mask:{FUNNEL} center/contain no-repeat;&>*{{display:none!important}}}}"
     f"&>span:last-child{{position:absolute!important;left:auto!important;right:5px;top:5px!important;translate:none!important;"
-    f"pointer-events:auto!important;{PILL}&::after{{{CLEAR}}}&:hover{{{HOT}}}}}}}"
+    f"pointer-events:auto!important;z-index:1!important;{PILL}&::after{{{CLEAR}}}&:hover{{{HOT}}}}}}}"
     f'{H}>div.shrink-0>[aria-label^="Projects: "]::before{{text-indent:calc(100% - 30px)}}'
     f"{FO}{{"
     # capped before the side is chosen, so short windows do not flip it away from the chip
@@ -267,10 +270,10 @@ extra += (
     f"{FP}{{&>span{{width:var(--anchor-width)!important;max-width:none!important;top:-40px}}"
     "& [data-slot=combobox-popup]>:has([data-slot=combobox-input]){padding-top:5px!important}"
     "& [data-slot=combobox-input]{padding-right:64px!important}"
-    "& [data-slot=combobox-popup]>div:has(>[data-slot=scroll-area-viewport]){position:static!important}"
+    "& [data-slot=combobox-popup]{contain:layout}& [data-slot=combobox-list] div:has(>[data-slot=combobox-item]){contain:none!important}"
     "& [data-slot=scroll-area-viewport]{mask-image:none!important}"
     "& [data-slot=scroll-area-scrollbar]{top:44px!important}"
-    f"{ALL}{{position:absolute;top:5px;right:5px;{PILL}&>div{{display:none}}&:is(:hover,[data-highlighted]){{{HOT}}}"
+    f"{ALL}{{position:fixed!important;top:4px;right:4px;z-index:2;{PILL}&>div{{display:none}}&:is(:hover,[data-highlighted]){{{HOT}}}"
     f"&::after{{{CLEAR};{CLEAR}/\"All projects, clear filter\"}}}}}}}}"
     # the placement rules stop matching when it closes: do not let it jump back during the exit animation
     '[data-slot=combobox-positioner][data-closed]:has([aria-label="Search projects"]){visibility:hidden}'
@@ -577,7 +580,13 @@ print("css chars", len(c))
 p = {k: t[k] for k in ("version", "appearance", "canvas", "accent", "colors", "variants")}
 p["name"] = "BolaLabs Palette"
 p["css"] = ('body{font-family:"IBM Plex Sans","Segoe UI Variable Text","Segoe UI",ui-sans-serif,system-ui,sans-serif}'
-            "::selection{background:color-mix(in srgb,#7FC528 30%,transparent)}")
+            "::selection{background:color-mix(in srgb,#7FC528 30%,transparent)}"
+            # An active project filter is easy to miss on stock T3 (the funnel becomes a small project badge): ring it,
+            # and tint the picker's "All projects" row, the way to clear it. Colour only, no layout.
+            f"[data-slot=combobox-trigger]{FT}{{box-shadow:inset 0 0 0 1.5px #7FC528;"
+            "background:color-mix(in srgb,#7FC528 14%,transparent)}"
+            f"body:has({FT}[aria-expanded=true]) [data-slot=combobox-item]:not(:has(button)):has([data-slot=combobox-item-content]>span:first-child)"
+            "{background:color-mix(in srgb,#7FC528 14%,transparent);font-weight:600}")
 with open(dst.with_name("bolalabs-palette.json"), "w", encoding="utf-8") as f:
     json.dump({"version": p.pop("version"), "name": p.pop("name"), **p}, f, ensure_ascii=False, indent=2)
 print("palette written")

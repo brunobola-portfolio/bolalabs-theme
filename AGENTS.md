@@ -62,7 +62,11 @@ called T3 Code Labs up to v0.9.0; T3's TRADEMARK.md forbids "T3 Code" in a proje
   in T3 builds since pingdotgg/t3code#33057 (which also drops Add project from the header). The chip prints the name from
   that label. Its picker's "All projects" row is the only `[data-slot=combobox-item]` with no `button` and a `span` as first
   child (Add project starts with an `svg`). Base UI opens the picker on press and commits the highlighted row on release.
-  Keep the row exactly under the chip's Clear pill (both at top 5px, right 5px; chip 36px high).
+  Keep the row exactly under the chip's Clear pill (both at top 5px, right 5px; chip 36px high). The row is
+  `position:fixed` inside the popup (`contain:layout`): newer T3 virtualises the list into absolute boxes with
+  `contain:content`, which moved and clipped it. `npm run check` measures that the two pills overlap.
+- T3's touch-target `span[aria-hidden]` inside buttons has `z-index:-10`; lift it when the theme shows it (Clear pill,
+  New chat hints), or light mode's opaque backgrounds hide it.
 - New thread screen: the project switcher is `[data-draft-project-trigger]`; "or start without a project" is
   `div:has(>div>h1 [data-draft-project-trigger])>p>button`.
 - Composer strip: `[data-slot=composer-context-strip]` with `[data-composer-context-control]`, the branch

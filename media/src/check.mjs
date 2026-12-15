@@ -63,7 +63,6 @@ const CHECKS = {
     ["filter chip icon and pill", ':is([aria-label^="Filter threads by project:"],[aria-label^="Projects: "])>span:first-child~span:last-child'],
     ["picker below the chip", "[data-slot=combobox-positioner][data-side=bottom]>span"],
     ["picker All projects row", "[data-slot=combobox-item]:not(:has(button)):has([data-slot=combobox-item-content]>span:first-child)"],
-    ["picker scroll root", "[data-slot=combobox-popup]>div>[data-slot=scroll-area-viewport]"],
     ["picker search", '[data-slot=combobox-popup] [data-slot=combobox-input]'],
   ],
   picker: [
@@ -137,9 +136,20 @@ await page.waitForTimeout(500);
 await filter.click({ position: { x: 60, y: 18 } });
 await page.waitForTimeout(600);
 await run("filter");
-await page.locator(CHECKS.filter[3][1]).click();
+// the picker's Clear row must sit on the chip's Clear pill, or a press on Clear opens the picker and does nothing
+const pills = await page.evaluate(([chip, all]) => [chip, all].map((s) => {
+  const r = document.querySelector(s)?.getBoundingClientRect();
+  return r && [r.left, r.top, r.right, r.bottom];
+}), [CHECKS.filter[1][1], CHECKS.filter[3][1]]);
+const aligned = pills.every(Boolean) && pills[0].every((v, i) => Math.abs(v - pills[1][i]) <= 2);
+results.push({ group: "filter", label: "picker Clear sits on the chip's Clear", sel: CHECKS.filter[3][1], n: aligned ? 1 : 0 });
+const clicked = await page.locator(CHECKS.filter[3][1]).click({ timeout: 5000 }).then(() => true, () => false);
 await page.waitForTimeout(500);
-const cleared = await page.locator(CHECKS.filter[0][1]).count() === 0;
+const cleared = clicked && await page.locator(CHECKS.filter[0][1]).count() === 0;
+if (!cleared) { // leave a clean page for the next checks: close the picker and drop the filter
+  await page.goto(URL + "/");
+  await page.waitForTimeout(2500);
+}
 results.push({ group: "filter", label: "Clear removes the filter", sel: CHECKS.filter[3][1], n: cleared ? 1 : 0 });
 // the project picker New thread opens
 await page.locator('[aria-label="New thread"]').first().click();
@@ -156,6 +166,9 @@ if (await page.getByText("Show agent usage?").count()) {
   await run("usage");
   const bars = results.at(-1);
   if (bars.n < 1) { bars.n = null; bars.note = "skipped: the demo has not allowed agent usage (Usage dialog)"; }
+  // the thread's usage meters read the same data, so they are empty for the same reason
+  const meters = results.find((r) => r.label === "usage meters");
+  if (meters?.n < 1) { meters.n = null; meters.note = "skipped: the demo has not allowed agent usage"; }
 } else await run("usage");
 await browser.close();
 
