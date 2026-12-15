@@ -138,6 +138,11 @@ async function fixtures() {
     document.body.append(li);
     ok("foot counts closed folders in", getComputedStyle(foot, "::before").content.includes("more in folders"));
     li.remove();
+    // T3's closed Working shelf: the threads are not in the list, only its toggle
+    const shelf = document.createElement("button"); shelf.dataset.testid = "sidebar-working-shelf-toggle"; shelf.ariaExpanded = "false";
+    document.body.append(shelf);
+    ok("foot and beacon see a closed Working shelf", getComputedStyle(foot, "::before").content.includes("agents working") && getComputedStyle(document.body).getPropertyValue("--bk") !== "");
+    shelf.remove();
     probe.remove();
     return res;
   });

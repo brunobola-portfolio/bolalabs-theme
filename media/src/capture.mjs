@@ -13,6 +13,10 @@ import os from "node:os";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, "out");
+// Coverage and audit runs go on without the demo meter values, so their frames must never reach the README or the film:
+// they get their own folder, which nothing else reads.
+const LENIENT = !!(process.env.T3_CSS_COVERAGE || process.env.T3_IMPORTANT_AUDIT);
+const FRAMES = LENIENT ? join(OUT, "audit-frames") : OUT;
 const URL = process.env.T3_DEMO_URL ?? "http://127.0.0.1:3791";
 const HOME = process.env.T3_DEMO_HOME ?? "D:\\t3-demo\\.home";
 const W = 1440, H = 810, DSF = 4 / 3; // 1920x1080 output
@@ -152,12 +156,12 @@ const pageInit = (args) => {
 
 async function main() {
   // stills are overwritten one by one; a previous run's Usage stills survive when that step is skipped
-  rmSync(join(OUT, "seq"), { recursive: true, force: true });
-  for (const d of ["stills", "seq/meters", "seq/composer", "seq/menu"]) mkdirSync(join(OUT, d), { recursive: true });
+  rmSync(join(FRAMES, "seq"), { recursive: true, force: true });
+  for (const d of ["stills", "seq/meters", "seq/composer", "seq/menu"]) mkdirSync(join(FRAMES, d), { recursive: true });
 
   const browser = await chromium.launch({ executablePath: chromePath() });
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DSF, colorScheme: "dark" });
-  await ctx.addInitScript(pageInit, { forbidden: FORBIDDEN, demoMachine: DEMO_MACHINE, lenient: !!(process.env.T3_CSS_COVERAGE || process.env.T3_IMPORTANT_AUDIT) });
+  await ctx.addInitScript(pageInit, { forbidden: FORBIDDEN, demoMachine: DEMO_MACHINE, lenient: LENIENT });
   const page = await ctx.newPage();
   const coverage = process.env.T3_CSS_COVERAGE ? await trackThemeCss(page) : null;
   const audit = process.env.T3_IMPORTANT_AUDIT ? await auditImportant(page) : null;
@@ -183,7 +187,7 @@ async function main() {
   const shot = async (path) => {
     const leaks = await page.evaluate(() => window.__labs.leak());
     if (leaks.length) throw new Error(`private text on screen (${leaks.join(", ")}), refusing to capture ${path}`);
-    await page.screenshot({ path: join(OUT, path) });
+    await page.screenshot({ path: join(FRAMES, path) });
     shotN++;
   };
   const scheme = async (s) => { await page.emulateMedia({ colorScheme: s }); await page.waitForTimeout(500); };
@@ -290,7 +294,7 @@ async function main() {
   // machine): keep the Usage stills from an earlier run instead.
   if (await page.getByText("Show agent usage?").count()) {
     const kept = ["stills/usage-after-dark.png", "stills/usage-before-dark.png"].map((f) => join(OUT, f));
-    if (process.env.T3_KEEP_USAGE_STILLS !== "1" || !kept.every((f) => existsSync(f)))
+    if (!LENIENT && (process.env.T3_KEEP_USAGE_STILLS !== "1" || !kept.every((f) => existsSync(f))))
       throw new Error("The demo has not allowed agent usage. To reuse the earlier Usage stills (look at them first), set T3_KEEP_USAGE_STILLS=1");
     console.log("Usage: agent usage not allowed on the demo, reusing the earlier Usage stills (T3_KEEP_USAGE_STILLS=1)");
   } else {
@@ -409,7 +413,7 @@ async function main() {
   await page.locator('[data-model-picker-effort] [data-effort-level="Medium"]').click();
   await page.keyboard.press("Escape");
 
-  console.log(`captured ${shotN} frames into ${OUT}`);
+  console.log(`captured ${shotN} frames into ${FRAMES}`);
   if (coverage) await coverage.report(join(OUT, "css-coverage.json"));
   if (audit) await audit.report(join(OUT, "important-audit.json"));
   await browser.close();

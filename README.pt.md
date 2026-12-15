@@ -34,7 +34,7 @@ O BolaLabs dá ao T3 Code um visual azul-noite e ardósia, a letra IBM Plex e um
 
 **Observabilidade**
 - **Estado das conversas de relance**: uma cor por estado, numa barra curta ao lado da conversa e na etiqueta do próprio T3 Code. Lima: o agente está a trabalhar. Âmbar: precisa de ti. Vermelho: falhou. Verde: acabou e ainda não viste. Cinzento: sem ligação.
-- **Contagem ao vivo no fundo da barra lateral**: "2 waiting for you  1 failed  3 working  1 done", do mais urgente para o menos. Também avisa quando uma pasta de projeto fechada esconde uma conversa que precisa de ti. As conversas escondidas por um filtro ou numa secção fechada não entram na conta.
+- **Contagem ao vivo no fundo da barra lateral**: "2 waiting for you  1 failed  3 working  1 done", do mais urgente para o menos. Também avisa quando uma pasta de projeto fechada esconde uma conversa que precisa de ti, ou quando há agentes a trabalhar na secção Working fechada. As conversas escondidas por um filtro ou numa secção fechada não entram na conta.
 - **O farol**: o ponto do selo **Labs** fica com a cor do estado mais urgente, e cinzento quando não se passa nada. Com a barra lateral fechada, passa para o botão que a abre.
 - Na conversa, um pedido de aprovação pendente ganha uma moldura âmbar e um erro uma margem vermelha.
 - **Raciocínio de relance**: no seletor de modelos, os níveis enchem-se como um medidor até ao escolhido, em âmbar de Extra High para cima (respostas lentas e caras), e uma linha diz o que esse nível troca ("Balanced · a good default", "Maximum depth · slow, uses the most tokens"). A caixa de texto mostra o nível em barras de sinal.

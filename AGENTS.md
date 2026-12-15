@@ -86,7 +86,9 @@ called T3 Code Labs up to v0.9.0; T3's TRADEMARK.md forbids "T3 Code" in a proje
   offline. Do not use lime for a dot or rail that is not a working agent.
 - The count is CSS counters set on `[data-thread-item]` (its `content-visibility` isolates counters set deeper) and
   printed by `[data-sidebar=footer]::before`. Closed folders render no rows; T3 marks them with a dot (`.bg-warning`,
-  `.bg-error`, `.bg-info`, `.bg-success`) inside the folder button.
+  `.bg-error`, `.bg-info`, `.bg-success`) inside the folder button. A closed
+  Working shelf renders none either: `[data-testid=sidebar-working-shelf-toggle][aria-expanded=false]` (only exists while
+  agents work; threads that need the user stay in the main list).
 - Closed sidebar: `[data-sidebar=trigger][aria-pressed=false]`. Timeline: `[data-v2-item-type=approval_request]` and
   `[data-v2-item-type=error]`.
 - Model picker: `[data-model-picker-content]` (providers `[data-model-picker-provider]`, models

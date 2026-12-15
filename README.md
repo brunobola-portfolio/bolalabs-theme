@@ -34,7 +34,7 @@ BolaLabs gives T3 Code a navy and slate look, IBM Plex type, and a lime accent u
 
 **Observability**
 - **Thread states at a glance**: one colour per state, on a short bar beside the thread and on T3 Code's own label. Lime: the agent is working. Amber: it needs you. Red: it failed. Green: it finished and you have not looked yet. Grey: offline.
-- **A live count at the foot of the sidebar**: "2 waiting for you  1 failed  3 working  1 done", most urgent first. It also says when a closed project folder hides a thread that needs you. A filter or a closed shelf hides threads from the count too.
+- **A live count at the foot of the sidebar**: "2 waiting for you  1 failed  3 working  1 done", most urgent first. It also says when a closed project folder hides a thread that needs you, or when agents run in T3 Code's closed Working section. A filter or a closed shelf hides threads from the count too.
 - **The beacon**: the dot in the **Labs** pill takes the most urgent state's colour, and goes grey when nothing is going on. Close the sidebar and it moves to the button that opens it.
 - A pending approval in the conversation gets an amber frame, and an error a red edge.
 - **Reasoning at a glance**: in the model picker the levels fill like a gauge up to the one you chose, amber from Extra High up (slow and costly turns), with a line that says what the level trades ("Balanced · a good default", "Maximum depth · slow, uses the most tokens"). The composer shows the level as signal bars.

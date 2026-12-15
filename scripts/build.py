@@ -496,6 +496,8 @@ extra += (
     "body{counter-reset:a f r d}"
     f"body:has({R}{DONE}){{--bk:var(--ok);--cd:counter(d) \"\\A0 done   \"}}"
     f"body:has({R}{RUN}){{--bk:var(--ot);--cr:counter(r) \"\\A0 working   \"}}"
+    # T3's closed Working shelf renders no rows either, and shows its own number beside its title
+    "body:has([data-testid=sidebar-working-shelf-toggle][aria-expanded=false]){--bk:var(--ot);--cr:\"agents working   \"}"
     f"body:has({R}{BAD}){{--bk:var(--err);--ct:var(--hi);--cf:counter(f) \"\\A0 failed   \"}}"
     # a closed project folder renders no rows; T3 puts its threads' most urgent state on the folder as a dot
     f"body:has({F}>.bg-error){{--bk:var(--err);--ct:var(--hi);--cg:\"more in folders\"}}"

@@ -29,7 +29,7 @@ def theme(mode):
 for mode in ("probe", "verify", "verify", "verify"):
     theme(mode)
     AUDIT.unlink(missing_ok=True)
-    out = run(["node", "capture.mjs"], T3_IMPORTANT_AUDIT="1", T3_KEEP_USAGE_STILLS="1")
+    out = run(["node", "capture.mjs"], T3_IMPORTANT_AUDIT="1")
     print(mode, [l for l in out.splitlines() if l.startswith("important audit")])
     out = run([sys.executable, str(ROOT / "scripts" / "important.py"), str(AUDIT)])
     print(" ", out.strip(), flush=True)

@@ -5,7 +5,7 @@
 ### Added
 - A live count at the foot of the sidebar: "2 waiting for you  1 failed  3 working  1 done", most urgent first, with a
   dot in the most urgent state's colour. It adds "more in folders" when a closed project folder hides a thread that
-  needs you or failed. It counts the threads in the list, so a filter or a closed shelf leaves some out.
+  needs you or failed, and "agents working" when T3 Code's Working section is closed. It counts the threads in the list, so a filter or a closed shelf leaves some out.
 - With the sidebar closed, the beacon shows on the button that opens it.
 - Finished threads you have not opened get a green rail, offline ones a grey rail, and `Needs you` the amber one.
 - In the conversation, a pending approval gets an amber frame and an error a red edge.
