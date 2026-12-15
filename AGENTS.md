@@ -65,6 +65,9 @@ called T3 Code Labs up to v0.9.0; T3's TRADEMARK.md forbids "T3 Code" in a proje
   Keep the row exactly under the chip's Clear pill (both at top 5px, right 5px; chip 36px high). The row is
   `position:fixed` inside the popup (`contain:layout`): newer T3 virtualises the list into absolute boxes with
   `contain:content`, which moved and clipped it. `npm run check` measures that the two pills overlap.
+- Blabs adds a real clear button after the filter trigger, `[data-project-scope-clear]` (label "All projects"), only
+  while a filter is on. The theme lays it on the chip as the Clear pill and hides the stand-in. The CSS is within
+  ~35 characters of the 50,000 cap: trim before adding anything.
 - T3's touch-target `span[aria-hidden]` inside buttons has `z-index:-10`; lift it when the theme shows it (Clear pill,
   New chat hints), or light mode's opaque backgrounds hide it.
 - New thread screen: the project switcher is `[data-draft-project-trigger]`; "or start without a project" is

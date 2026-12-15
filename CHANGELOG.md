@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [0.11.3] - 2026-12-15
+
+### Added
+- Project filter: forks that render a real clear button beside the filter (`[data-project-scope-clear]`, as Blabs
+  does from this release) get it as the chip's Clear pill. It clears in one click, every time, also from the
+  keyboard. The stand-in pill steps aside. Stock T3 Code keeps the stand-in from 0.11.2.
+
+### Changed
+- The project picker no longer moves its scrollbar below the search field on T3 Code builds before `0.1.17`, to make
+  room for the above under the 50,000-character limit.
+
 ## [0.11.2] - 2026-12-15
 
 ### Fixed
