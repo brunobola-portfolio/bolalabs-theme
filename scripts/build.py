@@ -451,6 +451,9 @@ extra += (
     # every other list popup (project switcher, branch picker, menus) gets the same accent row
     ":is([data-slot=combobox-popup] [data-slot=combobox-item],[data-slot=menu-popup] [data-slot=menu-item])[data-highlighted]{"
     "background:color-mix(in srgb,var(--o) 12%,transparent)!important}"
+    # the project under the pointer wears the same icon ring as a hovered sidebar folder
+    ":is([data-slot=command-item],[data-slot=combobox-item])[data-highlighted] [data-slot=project-monogram]{"
+    "outline:1.5px solid color-mix(in srgb,var(--o) 75%,transparent);outline-offset:1.5px}"
     f"{P}:has([aria-label=Back]) [data-slot=command-footer]::after{{"
     "content:\"\\21E7  click New chat to skip this\";font-size:11px;color:var(--mu2);white-space:nowrap}"
     f"@media (max-width:700px){{{P} [data-slot=command-footer]::after{{display:none}}}}"

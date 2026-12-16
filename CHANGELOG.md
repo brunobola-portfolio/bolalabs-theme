@@ -2,12 +2,15 @@
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-16
+
 ### Changed
 - Project folders ("boring" sidebar), on hover or keyboard focus: an accent wash, a ring on the project's icon and a
   lime chevron. The status dot spells itself out ("● needs you", "● failed", "● working", "● done"), and a folded
   folder keeps its thread count beside the New button instead of hiding it. The New button is a compact "+" (T3 Code's
   tooltip still names the project) that fills in solid when pointed at, and room is kept for it, so it no longer covers
   long project names.
+- The project under the pointer in the project picker and the project filter wears the same accent ring on its icon.
 
 ### Fixed
 - Project folders: the folded count is a pill again on T3 Code `0.1.17`, which nests it one level deeper.
