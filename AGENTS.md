@@ -36,14 +36,15 @@ called T3 Code Labs up to v0.9.0; T3's TRADEMARK.md forbids "T3 Code" in a proje
 ## Selectors this theme relies on
 
 - Header: `a[aria-label="T3 Code home"]`, or `[data-sidebar-brand]` in forks that mark their home link (they keep
-  their wordmark and get the beacon as a plain dot, no Labs pill; the back/forward buttons are hidden in both).
+  their wordmark and get the same beacon dot; the back/forward buttons are hidden in both).
 - Multi-select menu: `[data-context-menu][data-level="0"]` with no item that starts with an `svg` and two
   `[role=separator]`, the second right before the last item (Delete). One separator is not enough: Blabs' status bar menu
   ends in separator + item. Items carry no id, so icons hang off Snooze (`aria-haspopup`), the separators and the last
   item, following T3's order: [Unpin] [Snooze ▸] Settle [Mark unread] | [Regenerate titles] [group items] | Delete.
 - Never put `[style*=…]` or `[class*=…]` inside `:has()`: Base UI rewrites inline styles while popups open and each
   rewrite re-tests the page (110 ms per model picker opening). Give `:has()` a subject (`div:has(…)`, not `:has(…)`).
-- Usage meters: `section[aria-label="Usage limits"] [aria-label$="% left"]` (label like `Session: 97% left`). An `a` in newer
+- Usage meters: `section[aria-label="Usage limits"] [aria-label*="% left"]` (label like `Session: 97% left`; newer T3 adds
+  `. Under pace · … Resets in …`, so never anchor on the end). Folded into one summary row until opened. An `a` in newer
   T3 (fill behind the row, label, value, hidden details), a `div` with a bar before. "Show used" makes it `% used`.
 - Context meter: `section[aria-label="Context window"] [aria-label$="% used"]`.
 - Details card sections: `[data-thread-details-card] section[aria-label]`, whose first child holds a hidden `h3`

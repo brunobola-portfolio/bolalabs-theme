@@ -20,7 +20,7 @@ O BolaLabs dá ao T3 Code um visual azul-noite e ardósia, a letra IBM Plex e um
 - Azul-noite e ardósia no modo escuro, ardósia clara no modo claro, com o verde-lima da BolaLabs como cor de destaque. O texto sobre o verde é azul-escuro, e o verde, o âmbar e o vermelho dos indicadores distinguem-se do verde-lima.
 - Superfícies calmas: preenchimentos suaves em vez de contornos, linhas finas e discretas, e cor só onde tem significado (estado, limites, contexto, a escolha atual).
 - IBM Plex Sans e Plex Mono, a letra da BolaLabs, se estiverem instaladas; senão, Segoe UI Variable e Cascadia Code. Os títulos das secções são maiúsculas pequenas em letra mono.
-- Cabeçalho "T3 Code" com um pequeno selo **Labs**; o ponto dele é o farol da barra lateral (ver Observabilidade).
+- Cabeçalho "T3 Code" seguido de um pequeno ponto: o farol da barra lateral (ver Observabilidade).
 - O ecrã de conversa nova tem uma grelha de pontos e um brilho verde suave atrás da pergunta, e o nome do projeto na cor de destaque.
 - Cabeçalho da barra lateral compacto: pesquisa, Projects e Add project numa só linha e, por baixo, **New chat…** com os atalhos ao lado. Um clique ou **Ctrl N** abre o seletor de projetos do T3 (Enter escolhe o atual); **⇧ project** (Shift+clique ou Ctrl+Shift+N) cria logo a conversa no projeto atual.
 - Quando a barra lateral agrupa as conversas por projeto, cada pasta mostra um botão **New** ao passar o rato: um clique abre logo uma conversa nesse projeto, sem seletor.
@@ -35,7 +35,7 @@ O BolaLabs dá ao T3 Code um visual azul-noite e ardósia, a letra IBM Plex e um
 **Observabilidade**
 - **Estado das conversas de relance**: uma cor por estado, numa barra curta ao lado da conversa e na etiqueta do próprio T3 Code. Lima: o agente está a trabalhar. Âmbar: precisa de ti. Vermelho: falhou. Verde: acabou e ainda não viste. Cinzento: sem ligação.
 - **Contagem ao vivo no fundo da barra lateral**: "2 waiting for you  1 failed  3 working  1 done", do mais urgente para o menos. Também avisa quando uma pasta de projeto fechada esconde uma conversa que precisa de ti, ou quando há agentes a trabalhar na secção Working fechada. As conversas escondidas por um filtro ou numa secção fechada não entram na conta.
-- **O farol**: o ponto do selo **Labs** fica com a cor do estado mais urgente, e cinzento quando não se passa nada. Com a barra lateral fechada, passa para o botão que a abre.
+- **O farol**: o ponto a seguir a "T3 Code" fica com a cor do estado mais urgente, e cinzento quando não se passa nada. Com a barra lateral fechada, passa para o botão que a abre.
 - Na conversa, um pedido de aprovação pendente ganha uma moldura âmbar e um erro uma margem vermelha.
 - **Raciocínio de relance**: no seletor de modelos, os níveis enchem-se como um medidor até ao escolhido, em âmbar de Extra High para cima (respostas lentas e caras), e uma linha diz o que esse nível troca ("Balanced · a good default", "Maximum depth · slow, uses the most tokens"). A caixa de texto mostra o nível em barras de sinal.
 - As barras de limite de uso no cartão de detalhes ficam **verdes** com folga, **âmbar** abaixo de 35% restante e **vermelhas** abaixo de 15%.
@@ -73,7 +73,7 @@ O BolaLabs dá ao T3 Code um visual azul-noite e ardósia, a letra IBM Plex e um
 
 ![Filtro de projeto antes e depois](media/project-filter.png)
 
-**Estado das conversas**, antes e depois (barras por estado, e o farol Labs fica âmbar quando uma conversa precisa de ti)
+**Estado das conversas**, antes e depois (barras por estado, e o farol fica âmbar quando uma conversa precisa de ti)
 
 ![Estado das conversas antes e depois](media/thread-states.png)
 

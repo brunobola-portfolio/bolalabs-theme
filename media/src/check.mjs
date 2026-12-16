@@ -41,7 +41,7 @@ const CHECKS = {
     ["sidebar header", 'div:has(>div.shrink-0>[aria-label="New thread"])'],
     ["sidebar New thread touch target", '[aria-label="New thread"]>span[aria-hidden]'],
     ["breadcrumb crumb", 'nav[aria-label="Thread breadcrumb"] button[aria-label^="New thread in "]'],
-    ["usage meters", 'section[aria-label="Usage limits"] [aria-label$="% left"]'],
+    ["usage meters", 'section[aria-label="Usage limits"] [aria-label*="% left"]'],
     ["context meter", 'section[aria-label="Context window"] [aria-label$="% used"]'],
     ["details card sections", "[data-thread-details-card] section[aria-label]"],
     ["sidebar foot (state counts)", "[data-sidebar=footer]"],

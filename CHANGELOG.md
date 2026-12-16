@@ -16,6 +16,7 @@
 ### Changed
 - One colour per state: T3 Code's label in the row matches the rail (Working was blue beside a lime rail, Input indigo
   beside an amber one).
+- The header drops the "Labs" pill, which read as the theme's old name: "T3 Code" is followed by the beacon dot alone.
 - The beacon is grey when nothing is going on, so lime always means an agent is working. It no longer blinks.
 - A usage-limited thread keeps its amber rail but no longer counts as waiting for you.
 - The Settle button is grey until hovered, so it does not read as a state. A healthy context meter is green, like a
@@ -35,6 +36,8 @@
   On older builds without separators the menu shows no icons.
 - Usage limits in the thread details card: newer T3 Code draws each limit as a link, and the theme squashed its name
   to 5 px high. The name, fill and value are styled for both layouts.
+- Usage limits keep their green, amber and red on T3 Code `0.1.17`, whose labels add the pace and reset time after the
+  value ("Session: 81% left. Under pace · …"): the theme matched only labels ending in "% left".
 - The context meter's auto-compaction tick is visible again; the theme painted it in the fill's colour.
 
 ## [0.11.3] - 2026-12-15

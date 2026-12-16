@@ -30,14 +30,11 @@ def rep(old, new):
 rep(":has(>[data-model-picker-effort]){", "div:has(>[data-model-picker-effort]){")
 rep(":has(>[data-model-picker-effort])+*{", "div:has(>[data-model-picker-effort])+*{")
 
-# 1. Header: "T3 Code" + "Labs" badge
+# 1. Header: "T3 Code" + the beacon dot (no "Labs" pill since 0.12: it read as the old theme name)
 rep('&::before{content:"T3";font-size:14.5px;font-weight:700;letter-spacing:-.02em}'
     '&::after{content:"Clawd";font-size:14.5px;font-weight:500;letter-spacing:-.01em;color:var(--o)}',
     '&::before{content:"T3 Code";font-size:14.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}'
-    # BolaLabs eyebrow pill: mono caps, a lime dot on a soft lime tint
-    '&::after{content:"Labs";font:600 9.5px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;'
-    'padding:3px 7px 3px 15px;border-radius:999px;color:var(--ot);'
-    'background:radial-gradient(circle at 7.5px 50%,var(--bk,var(--mu3)) 2.5px,transparent 3px),color-mix(in srgb,var(--o) 13%,transparent)}')
+    '&::after{content:"";width:7px;height:7px;margin-left:3px;border-radius:50%;background:var(--bk,var(--mu3))}')
 
 
 def icon(body):
@@ -104,8 +101,9 @@ extra = (
     "[data-thread-details-card]{border-color:transparent!important;box-shadow:var(--csh)!important}"
 )
 # Observability: traffic-light usage + context meters (rows expose "Name: N% left|used")
-U = 'section[aria-label="Usage limits"] [aria-label$="% left"]'
-X = ':is(section[aria-label="Usage limits"],section[aria-label="Context window"]) [aria-label$="% used"]'  # usage too, with T3's "show used"
+# *= not $=: newer T3 adds the pace and reset time after the value ("Session: 81% left. Under pace · …")
+U = 'section[aria-label="Usage limits"] [aria-label*="% left"]'
+X = ':is(section[aria-label="Usage limits"],section[aria-label="Context window"]) [aria-label*="% used"]'  # usage too, with T3's "show used"
 def any_pct(base, nums, suffix):
     # " 5% l" is unique in "Session: 5% left" and "Claude: 5% left, resets…" (" 15% l" has a digit before the 5).
     # A whole decade from 20 up is one test: ": 2" but not ": 2%" is 20-29 (no value has three digits there).
@@ -146,6 +144,9 @@ extra += (
     "margin:0 0 3px!important;padding:2px 10px 0!important}"
     f"{D} section[aria-label]>div:first-child>h3{{{EYEBROW}}}"
     f"{U}:not(a)>span:last-child::after,{U}:is(a)>span:nth-child(3)::after{{content:\"left\";margin-left:3px;font-weight:400;font-size:11px;color:var(--mu2)}}"
+    # two limits share a row in narrow cards: there the label stays on one line and the value drops "left"
+    f"{U}:is(a){{container-type:inline-size;&>span:nth-child(2){{white-space:nowrap}}}}"
+    f"@container (max-width:200px){{{U}:is(a)>span:nth-child(3)::after{{display:none}}}}"
     # the closed summary reads "27% left": T3 keeps the word for screen readers only
     "section[aria-label=\"Usage limits\"] [aria-expanded=false]>span>.sr-only{position:static;width:auto;height:auto;margin:0 0 0 -4px;"
     "clip:auto;clip-path:none;font-size:11px;color:var(--mu2);text-transform:lowercase}"
@@ -544,9 +545,9 @@ rep(HB + "{gap:5px;align-items:center;&>span{display:none!important}&::before{co
     "font-weight:600;letter-spacing:-.02em;white-space:nowrap}",
     HB + "{gap:5px;align-items:center;&:not([data-sidebar-brand]){&>span{display:none!important}&::before{content:\"T3 Code\";"
     "font-size:14.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}")
-# The Labs pill is for stock T3 Code; a fork with its own wordmark (Blabs) keeps only the beacon dot.
-rep("3px),color-mix(in srgb,var(--o) 13%,transparent)}}",
-    "3px),color-mix(in srgb,var(--o) 13%,transparent)}}"
+# A fork with its own wordmark (Blabs) keeps it and gets the same beacon dot.
+rep("border-radius:50%;background:var(--bk,var(--mu3))}}",
+    "border-radius:50%;background:var(--bk,var(--mu3))}}"
     "&[data-sidebar-brand]::after{content:\"\";width:6px;height:6px;border-radius:50%;background:var(--bk,var(--mu3))}}")
 c = c.replace(HB, ':is(' + HB + ',[data-sidebar-brand])')  # stock T3 Code, and Blabs
 

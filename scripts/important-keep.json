@@ -139,6 +139,30 @@
   "seen": true,
   "keep": []
  },
+ ":is(section[aria-label=\"Usage limits\"] [aria-label*=\"% left\"],:is(section[aria-label=\"Usage limits\"],section[aria-label=\"Context window\"]) [aria-label*=\"% used\"])": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(section[aria-label=\"Usage limits\"] [aria-label*=\"% left\"],:is(section[aria-label=\"Usage limits\"],section[aria-label=\"Context window\"]) [aria-label*=\"% used\"]) > &:is(a) > &>span:first-child>span:first-child": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(section[aria-label=\"Usage limits\"] [aria-label*=\"% left\"],:is(section[aria-label=\"Usage limits\"],section[aria-label=\"Context window\"]) [aria-label*=\"% used\"]) > &:is(a) > &>span:nth-child(3)": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(section[aria-label=\"Usage limits\"] [aria-label*=\"% left\"],:is(section[aria-label=\"Usage limits\"],section[aria-label=\"Context window\"]) [aria-label*=\"% used\"]) > &:not(a) > &>span:last-child": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(section[aria-label=\"Usage limits\"] [aria-label*=\"% left\"],:is(section[aria-label=\"Usage limits\"],section[aria-label=\"Context window\"]) [aria-label*=\"% used\"]) > &:not(a) > &>span:nth-child(2)": {
+  "seen": true,
+  "keep": []
+ },
+ ":is(section[aria-label=\"Usage limits\"] [aria-label*=\"% left\"],:is(section[aria-label=\"Usage limits\"],section[aria-label=\"Context window\"]) [aria-label*=\"% used\"]) > &:not(a) > &>span:nth-child(2) > &>span:not([aria-hidden])": {
+  "seen": true,
+  "keep": []
+ },
  ":is(section[aria-label=\"Usage limits\"],section[aria-label=\"Context window\"])": {
   "seen": true,
   "keep": []
