@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [0.12.8] - 2026-12-16
+
+### Changed
+- New thread screen: with no project, the switcher under the question is the same pill as a chosen project's,
+  dashed while empty. Both states take the sidebar folder's hover (accent wash and ring) and answer without animation.
+
+### Performance
+- The CSS is 48,023 characters (0.12.7: 48,067).
+
 ## [0.12.7] - 2026-12-16
 
 ### Changed

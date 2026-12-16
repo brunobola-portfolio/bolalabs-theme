@@ -347,6 +347,15 @@ extra += (
 
 # New thread screen: the project name is a switcher (a pill on its own line), and "or start without a project" gets
 # its shortcut (T3's tooltip: Ctrl+Alt+N).
+# With no project T3 puts the switcher under the question (p>, not in the h1): the same pill, dashed while empty,
+# and the folder hover's wash and ring when pointed at, so both states read as one control.
+rep("padding:3px 9px!important;border-radius:7px!important;font-size:13px!important;",
+    "padding:5px 12px!important;border-radius:999px!important;font-size:13px!important;outline:1px dashed rgba(127,127,127,.4);outline-offset:-1px;")
+rep("&:hover,&[data-popup-open]{background:rgba(127,127,127,.14)!important;color:var(--hi)!important}",
+    "&:is(:hover,[data-popup-open]){background:color-mix(in srgb,var(--o) 14%,transparent)!important;color:var(--hi)!important;"
+    "outline:1.5px solid color-mix(in srgb,var(--o) 75%,transparent)}")
+rep("[data-draft-project-trigger]{cursor:pointer;transition:color .15s,background-color .15s,text-decoration-color .15s}",
+    "[data-draft-project-trigger]{cursor:pointer}")  # a switcher answers at once, like the folders
 DH = "div:has(>div>h1 [data-draft-project-trigger])"
 H1 = "h1:has([data-draft-project-trigger])"
 extra += (
@@ -357,13 +366,13 @@ extra += (
     "&>span:last-child{font-size:15px!important;letter-spacing:0!important;max-width:min(520px,100%)}}"
     "h1 [data-draft-project-trigger]{color:var(--ot)!important;gap:8px;padding:6px 13px 6px 11px;border-radius:999px;text-decoration:none!important;"
     "background:color-mix(in srgb,var(--o) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--o) 20%,transparent);"
-    "transition:background .15s,box-shadow .15s;"
     "&::before{content:\"\";width:6px;height:6px;flex:none;border-radius:50%;background:currentColor;"
     "box-shadow:0 0 0 3px color-mix(in srgb,currentColor 18%,transparent)}"
     "&::after{content:\"\";width:5px;height:5px;flex:none;margin-left:2px;border:solid currentColor;border-width:0 1.5px 1.5px 0;"
-    "rotate:45deg;translate:0 -2px;opacity:.6;transition:opacity .15s,translate .15s}"
-    "&:hover,&[data-popup-open]{background:color-mix(in srgb,var(--o) 15%,transparent);"
-    "box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--o) 34%,transparent);&::after{opacity:1;translate:0 0}}"
+    "rotate:45deg;translate:0 -2px;opacity:.6}"
+    # hover and open read like a hovered sidebar folder: a stronger wash and the accent ring, no animation
+    "&:is(:hover,[data-popup-open]){background:color-mix(in srgb,var(--o) 14%,transparent);"
+    "box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--o) 75%,transparent);&::after{opacity:1;translate:0}}"
     "&>span{text-decoration:none!important}}"
     f'{DH}>p>button::after{{content:"Ctrl Alt N";margin-left:8px;font-size:10.5px;font-weight:500;'
     "padding:2px 5px;border-radius:5px;background:rgba(127,127,127,.12);color:var(--mu2)}"
