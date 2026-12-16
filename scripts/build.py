@@ -159,21 +159,37 @@ extra += (
     # tooltips: the first line (the meter's own label) stands out
     "[data-slot=tooltip-viewport]>div>span:first-child:not(:only-child){font-weight:600}"
 )
-# Sidebar project folders: bigger icons, count as a pill, stronger open folder, live "working" dot.
+# Sidebar project folders: bigger icons, count as a pill, stronger open folder, live "working" dot. Hover (or keyboard
+# focus) is the folder's inspect state: accent wash and monogram ring, the status dot spelled out, the hidden count kept
+# beside the "+" (room is reserved, so it never covers the name). The folder's threads are not tinted: a sibling rule
+# made each hover restyle the whole list (16 ms per hover with 250 rows).
 F = "li[data-testid=sidebar-project-folder]>button[data-sidebar-row]"
+FL = "li[data-testid=sidebar-project-folder]"
+FW = 24  # room for the New button, right of the count
 extra += (
     f"{F}{{height:34px!important;border-radius:9px!important;gap:10px!important;transition:background-color .12s;"
     "&>:first-child{width:20px!important;height:20px!important;flex:0 0 20px!important;"
-    "border-radius:6px!important;overflow:hidden;& :is(img,svg){width:100%!important;height:100%!important}}"
+    "border-radius:6px!important;overflow:hidden;transition:outline-color .12s;outline:1.5px solid transparent;outline-offset:1.5px;"
+    "& :is(img,svg){width:100%!important;height:100%!important}}"
     "&[aria-expanded=true]>span.truncate{font-weight:600!important;color:var(--hi)!important}"
-    "&>span.tabular-nums{display:inline-flex;align-items:center;justify-content:center;min-width:20px;"
+    "& .tabular-nums{display:inline-flex;align-items:center;justify-content:center;min-width:20px;"
     "height:18px;padding:0 6px;border-radius:999px;font-size:11px!important;font-weight:500;"
     "background:rgba(127,127,127,.13);color:var(--mc)!important}"
-    "&[aria-expanded=true]>span.tabular-nums{background:color-mix(in srgb,var(--o) 14%,transparent);"
-    "color:var(--ot)!important}"
-    "&>span.bg-info:has(>.sr-only){animation:t3lp 1.6s ease-in-out infinite}}"
+    "&>.bg-warning{--fd:var(--warn);--fl:\"needs you\"}&>.bg-error{--fd:var(--err);--fl:\"failed\"}"
+    "&>.bg-success{--fd:var(--ok);--fl:\"done\"}"
+    "&>.bg-info{--fd:var(--ot);--fl:\"working\";animation:t3lp 1.6s ease-in-out infinite}}"
     "@keyframes t3lp{50%{opacity:.6}}"
-    f"@media (prefers-reduced-motion:reduce){{{F}>span:has(>.sr-only){{animation:none}}}}"
+    f"@media (prefers-reduced-motion:reduce){{{F}>.bg-info{{animation:none}}}}"
+    f":is({FL}:hover,{FL}:has(:focus-visible))>button[data-sidebar-row]{{"
+    "background:color-mix(in srgb,var(--o) 10%,transparent)!important;"
+    "&>span.truncate{color:var(--hi)!important}"
+    "&>:first-child{outline-color:color-mix(in srgb,var(--o) 75%,transparent)}"
+    "&>svg:last-child{color:var(--ot)!important}"
+    "&>span:last-of-type{min-width:0!important;margin-left:0!important;padding-right:" + str(FW) + "px}"
+    "& .tabular-nums{visibility:visible!important;background:color-mix(in srgb,var(--o) 16%,transparent);color:var(--ot)!important}"
+    "&>span:has(>.sr-only){width:auto!important;height:auto!important;display:inline-flex;align-items:center;gap:4px;"
+    "margin-right:-3px;font-size:11.5px;font-weight:600;white-space:nowrap;animation:none;color:var(--fd);background:none!important;"
+    "&::before{content:\"\";width:6px;height:6px;border-radius:50%;background:var(--fd)}&::after{content:var(--fl)}}}"
 )
 # Usage → Limits dialog: one card per limit, a bar per account. Each bar is a button whose label reads
 # "<account>: N% left, resets in …"; the fill keeps the account's colour, so the status rides on a ring instead.
@@ -309,16 +325,15 @@ extra += (
     '&:hover{background:rgba(127,127,127,.1);&::after{display:inline}}}'
 )
 
-# Project folders: the hover action is T3's one-click "New thread in <project>" (no picker). Make it a labelled
-# accent pill so it reads as the quick way in.
+# Project folders: the hover action is T3's one-click "New thread in <project>" (no picker; T3's tooltip names it). A
+# compact accent "+" that fills in solid when pointed at, so the project's name keeps the room.
 extra += (
-    'li[data-testid=sidebar-project-folder] button[aria-label^="New thread in "]{'
-    "width:auto!important;height:24px!important;padding:0 7px 0 5px!important;gap:3px!important;"
-    "border-radius:6px!important;border-color:transparent!important;font-size:11.5px!important;font-weight:600!important;"
-    "color:var(--ot)!important;background:color-mix(in srgb,var(--o) 13%,transparent)!important;"
-    "& svg{width:13px!important;height:13px!important}"
-    '&::after{content:"New";position:static!important;min-width:0!important;min-height:0!important}'
-    "&:hover{background:color-mix(in srgb,var(--o) 24%,transparent)!important}}"
+    f'{FL} button[aria-label^="New thread in "]{{'
+    "width:20px!important;height:20px!important;min-width:0!important;min-height:0!important;padding:0!important;"
+    "border-radius:6px!important;border-color:transparent!important;"
+    "color:var(--ot)!important;background:color-mix(in srgb,var(--o) 18%,transparent)!important;transition:background-color .1s,color .1s;"
+    "& svg{width:13px!important;height:13px!important;margin:0!important;stroke-width:2.2}"
+    "&:is(:hover,:focus-visible){background:var(--o)!important;color:var(--on)!important}}"
 )
 
 # New thread screen: the project name is a switcher (a pill on its own line), and "or start without a project" gets

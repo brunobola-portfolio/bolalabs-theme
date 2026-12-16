@@ -137,6 +137,7 @@ async function fixtures() {
     li.innerHTML = '<button data-sidebar-row="x"><span class="bg-warning"><span class="sr-only">, needs you</span></span></button>';
     document.body.append(li);
     ok("foot counts closed folders in", getComputedStyle(foot, "::before").content.includes("more in folders"));
+    ok("folder dot names its state on hover", getComputedStyle(li.querySelector(".bg-warning")).getPropertyValue("--fl").includes("needs you"));
     li.remove();
     // T3's closed Working shelf: the threads are not in the list, only its toggle
     const shelf = document.createElement("button"); shelf.dataset.testid = "sidebar-working-shelf-toggle"; shelf.ariaExpanded = "false";

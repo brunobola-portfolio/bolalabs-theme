@@ -50,8 +50,11 @@ called T3 Code Labs up to v0.9.0; T3's TRADEMARK.md forbids "T3 Code" in a proje
 - Details card sections: `[data-thread-details-card] section[aria-label]`, whose first child holds a hidden `h3`
   title the theme shows; Add project script is `button[aria-label="Add project script"]`.
 - Sidebar project folders ("boring" sidebar): `li[data-testid=sidebar-project-folder]>button[data-sidebar-row]`, with
-  `[aria-expanded]`, the icon as first child, the count as `span.tabular-nums` and the working dot as the span holding
-  `.sr-only`.
+  `[aria-expanded]`, the icon as first child, the count as `span.tabular-nums` inside the last `span` (only while folded;
+  T3 hides it on hover) and the status dot as the span holding `.sr-only` (`.bg-warning`, `.bg-error`, `.bg-success`,
+  `.bg-info`). The New button sits outside the button, absolute over that last span; on hover the theme pads the
+  span so the "+" never covers the name. Never tint the folder's threads with a sibling rule: it restyles the list on
+  every hover.
 - Usage → Limits dialog: `[role=dialog][aria-label=Usage]`. Each limit is a `section>div` card; each account bar is a
   `button` labelled `<account>: N% left, resets in …` (a `div[role=img]` for a single account in newer builds) whose first hidden child holds the fill (keeps the account's
   colour) and the hatched rest of the window. Pace icons are `[role=img]` labelled `Ahead of pace…`, `Under pace…`,
