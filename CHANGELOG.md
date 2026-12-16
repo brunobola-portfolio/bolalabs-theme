@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-16
+
 ### Added
 - A live count at the foot of the sidebar: "2 waiting for you  1 failed  3 working  1 done", most urgent first, with a
   dot in the most urgent state's colour. It adds "more in folders" when a closed project folder hides a thread that
