@@ -723,6 +723,10 @@
   "seen": true,
   "keep": []
  },
+ "li[data-testid=sidebar-project-folder]>button[data-sidebar-row] > & .tabular-nums": {
+  "seen": true,
+  "keep": []
+ },
  "li[data-testid=sidebar-project-folder]>button[data-sidebar-row] > &>:first-child": {
   "seen": true,
   "keep": []

@@ -385,6 +385,11 @@ async function main() {
   await page.waitForTimeout(400);
   await shot("stills/newthread-after-dark.png");
   await themed(false); await shot("stills/newthread-before-dark.png"); await themed(true);
+  // a folded folder under the pointer: its status spelled out, the count kept beside the "+"
+  const fold = page.locator("li[data-testid=sidebar-project-folder]").last().locator(">button");
+  await fold.click(); await fold.hover(); await page.waitForTimeout(400);
+  await shot("stills/folder-folded-after-dark.png");
+  await fold.click(); await mouseAway();
   // the project picker New chat opens, with the tip on how to skip it
   await page.locator('[aria-label="New thread"]').first().click();
   await page.waitForTimeout(900);
