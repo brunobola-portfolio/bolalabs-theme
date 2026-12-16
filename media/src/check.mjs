@@ -60,6 +60,10 @@ const CHECKS = {
     ["permissions chip (new thread)", '[data-slot=composer-context-strip] button[aria-label^="Permissions:"]'],
     ["start without a project", "div:has(>div>h1 [data-draft-project-trigger])>p>button"],
   ],
+  // the same screen while the draft has no project: the switcher sits under the question
+  noProject: [
+    ["project switcher (no project)", "h1+p>[data-draft-project-trigger]"],
+  ],
   filter: [
     ["project filter chip", 'div:has(>div.shrink-0>[aria-label="New thread"])>div.shrink-0>:is([aria-label^="Filter threads by project:"],[aria-label^="Projects: "])'],
     ["filter chip icon and pill", ':is([aria-label^="Filter threads by project:"],[aria-label^="Projects: "])>span:first-child~span:last-child'],
@@ -184,6 +188,17 @@ await page.evaluate(() => {
 });
 await page.goto(URL + "/");
 await page.waitForTimeout(2500);
+// T3 opens the draft with the last choice: check the no-project state, then choose a project for the rest
+const switcher = page.locator("[data-draft-project-trigger]");
+if (await switcher.getAttribute("aria-label").catch(() => null) !== "No project") {
+  await page.locator("div:has(>div>h1 [data-draft-project-trigger])>p>button").click().catch(() => {});
+  await page.waitForTimeout(1000);
+}
+await run("noProject");
+await switcher.click().catch(() => {});
+await page.waitForTimeout(800);
+await page.locator("[data-slot=combobox-item]:has([data-slot=project-monogram]),[data-slot=command-item]:has([data-slot=project-monogram])").first().click().catch(() => {});
+await page.waitForTimeout(1500);
 await run("folders");
 // the project filter chip, and its picker opened over it
 const filter = page.locator('[aria-label^="Filter threads by project"], [aria-label^="Projects"][data-slot=combobox-trigger]').first();

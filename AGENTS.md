@@ -75,7 +75,8 @@ called T3 Code Labs up to v0.9.0; T3's TRADEMARK.md forbids "T3 Code" in a proje
   while a filter is on. The theme lays it on the chip as the Clear pill and hides the stand-in.
 - T3's touch-target `span[aria-hidden]` inside buttons has `z-index:-10`; lift it when the theme shows it (Clear pill,
   New chat hints), or light mode's opaque backgrounds hide it.
-- New thread screen: the project switcher is `[data-draft-project-trigger]`; "or start without a project" is
+- New thread screen: the project switcher is `[data-draft-project-trigger]`, inside the `h1` once a project is chosen
+  and in the `p` under it (`h1+p>`) while the draft has none; "or start without a project" is
   `div:has(>div>h1 [data-draft-project-trigger])>p>button`.
 - Composer strip: `[data-slot=composer-context-strip]` with `[data-composer-context-control]`, the branch
   `[data-slot=combobox-trigger]` (`aria-label="Branch: …"`) and `button[aria-label^="Permissions:"]`.
