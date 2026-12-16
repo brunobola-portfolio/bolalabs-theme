@@ -112,7 +112,7 @@ function shot(im, s, d, { radius = 22, alpha = 1, clip = null, shadow = true } =
 }
 const FULL = { x: 0, y: 0, w: 1920, h: 1080 };
 // the Usage limits + Context window sections of the thread details card, in 1920x1080 capture pixels
-const MCROP = { x: 1528, y: 360, w: 378, h: 240 };
+const MCROP = { x: 1528, y: 405, w: 378, h: 262 }; // Usage limits and Context window in the details card
 const fit = (s, cx, cy, w) => ({ x: cx - w / 2, y: cy - (w * s.h / s.w) / 2, w, h: w * s.h / s.w });
 const mix = (a, b, t) => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), w: lerp(a.w, b.w, t), h: lerp(a.h, b.h, t) });
 function show(id, o, dy = 0, scale = 1) { const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${(1 - o) * 24 + dy}px) scale(${scale})`; }

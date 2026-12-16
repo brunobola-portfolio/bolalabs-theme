@@ -105,20 +105,53 @@ const pageInit = (args) => {
     },
     // Sets a meter row: label like "Session", value 0-100, kind "left" | "used".
     meter(sectionLabel, name, pct, kind) {
+      // older T3 names the per-model limit "Weekly · Fable", newer just "Fable"
       const rows = [...document.querySelectorAll(`section[aria-label="${sectionLabel}"] [aria-label]`)]
-        .filter((r) => r.getAttribute("aria-label").startsWith(name + ":"));
+        .filter((r) => [name + ":", "Weekly · " + name + ":"].some((p) => r.getAttribute("aria-label").startsWith(p)));
       // fail closed: a meter the demo values cannot reach would show the machine's live usage
       if (!rows.length && args.lenient) return; // coverage runs keep going; their frames are not for publishing
       if (!rows.length) throw new Error(`meter "${name}" not found in ${sectionLabel}`);
       for (const r of rows) {
-        r.setAttribute("aria-label", `${name}: ${pct}% ${kind}`);
-        const bar = r.querySelector(":scope > span:nth-child(2) > span");
-        if (bar) bar.style.width = `max(${pct}%, 6px)`;
-        const val = r.querySelector(":scope > span.tabular-nums");
+        // keep the rest of the label (pace, reset time): newer T3 adds it after the value
+        r.setAttribute("aria-label", r.getAttribute("aria-label").replace(/^([^:]+): \d+% (left|used)/, `$1: ${pct}% ${kind}`));
+        r.dataset.demo = String(pct);
+        // a div with label, bar, value; or (newer) a link with the fill behind it, label, value
+        const bar = r.querySelector(":scope > span[aria-hidden] > span:first-child, :scope > span:nth-child(2) > span");
+        if (bar) bar.style.width = r.matches("a") ? `${pct}%` : `max(${pct}%, 6px)`;
+        const val = r.querySelector(":scope > span.tabular-nums") ?? (r.matches("a") ? r.querySelector(":scope > span:nth-child(3)") : null);
         if (!val) throw new Error(`meter "${name}": value not found, the row layout changed`);
-        if (kind === "left") val.textContent = `${pct}%`;
-        if (kind === "used") val.textContent = `${Math.round(pct * 2)}k / 200k`;
+        // React writes "81" and "%" as separate text nodes: drop them all, keep any icon
+        for (const n of [...val.childNodes]) if (n.nodeType === 3) n.remove();
+        val.append(kind === "left" ? `${pct}%` : `${Math.round(pct * 2)}k / 200k`);
       }
+      // the collapsed summary shows the tightest limit
+      const sum = document.querySelector(`section[aria-label="${sectionLabel}"] [data-slot=collapsible-trigger]`);
+      const left = [...document.querySelectorAll(`section[aria-label="${sectionLabel}"] [data-demo]`)].map((e) => +e.dataset.demo);
+      const leaf = sum && [...sum.querySelectorAll("span")].find((e) => !e.children.length && /^\d+%$/.test(e.textContent.trim()));
+      if (leaf && left.length) leaf.textContent = `${Math.min(...left)}%`;
+    },
+    // Gives every usage value on screen a demo number, unless a step set its own: the demo reads this machine's usage.
+    demoUsage() {
+      const sec = 'section[aria-label="Usage limits"]';
+      for (const r of document.querySelectorAll(`${sec} [aria-label*="% left"]:not([data-demo])`)) {
+        const name = r.getAttribute("aria-label").split(":")[0].replace(/^Weekly · /, "");
+        this.meter("Usage limits", name, { Session: 72, Weekly: 41, Fable: 88 }[name] ?? 60, "left");
+      }
+      for (const sum of document.querySelectorAll(`${sec} [data-slot=collapsible-trigger]`)) {
+        const leaf = [...sum.querySelectorAll("span")].find((e) => !e.children.length && /^\d+%$/.test(e.textContent.trim()));
+        if (!leaf) continue;
+        const left = [...document.querySelectorAll(`${sec} [data-demo]`)].map((e) => +e.dataset.demo);
+        leaf.textContent = `${left.length ? Math.min(...left) : 41}%`;
+        leaf.dataset.demo = "1";
+      }
+    },
+    // Usage values still showing the machine's own numbers (none may reach a published frame).
+    liveUsage() {
+      const sec = 'section[aria-label="Usage limits"]';
+      const rows = document.querySelectorAll(`${sec} [aria-label*="% left"]:not([data-demo]),${sec} [aria-label*="% used"]:not([data-demo])`).length;
+      const sums = [...document.querySelectorAll(`${sec} [data-slot=collapsible-trigger] span`)]
+        .filter((e) => !e.children.length && /^\d+%$/.test(e.textContent.trim()) && !e.dataset.demo).length;
+      return rows + sums;
     },
     // Shows the i-th visible sidebar row in a run state, as T3 would: the status in its label ("<title>, <status>,
     // <project>") and the coloured pill in its status slot. The demo has no live agents to put rows in these states.
@@ -187,21 +220,28 @@ async function main() {
   const shot = async (path) => {
     const leaks = await page.evaluate(() => window.__labs.leak());
     if (leaks.length) throw new Error(`private text on screen (${leaks.join(", ")}), refusing to capture ${path}`);
+    if (!LENIENT && await page.evaluate(() => { window.__labs.demoUsage(); return window.__labs.liveUsage(); })) throw new Error(`live usage values on screen, refusing to capture ${path}`);
     await page.screenshot({ path: join(FRAMES, path) });
     shotN++;
   };
   const scheme = async (s) => { await page.emulateMedia({ colorScheme: s }); await page.waitForTimeout(500); };
   const themed = async (on) => { await page.evaluate((v) => (v ? window.__labs.on() : window.__labs.off()), on); await page.waitForTimeout(250); };
   const mouseAway = () => page.mouse.move(W - 5, H - 5);
+  // newer T3 folds the usage limits into one summary row: open it, so every limit gets a demo value
+  const expandUsage = async () => {
+    const t = page.locator('section[aria-label="Usage limits"] [data-slot=collapsible-trigger][aria-expanded=false]');
+    if (await t.count()) { await t.first().click(); await page.waitForTimeout(700); }
+  };
 
   // ---- thread view: before / after, light / dark
   await page.getByText("Add rate limiting to the public API").first().click();
   await page.waitForTimeout(3000);
   await page.evaluate(() => window.__labs.on());
+  await expandUsage();
   await page.evaluate(() => { // calm, readable demo values
     window.__labs.meter("Usage limits", "Session", 72, "left");
     window.__labs.meter("Usage limits", "Weekly", 41, "left");
-    window.__labs.meter("Usage limits", "Weekly · Fable", 88, "left");
+    window.__labs.meter("Usage limits", "Fable", 88, "left");
     window.__labs.meter("Context window", "Context", 34, "used");
   });
   await mouseAway();
@@ -224,7 +264,7 @@ async function main() {
     await page.evaluate(([a, b, c]) => {
       window.__labs.meter("Usage limits", "Session", a, "left");
       window.__labs.meter("Usage limits", "Weekly", b, "left");
-      window.__labs.meter("Usage limits", "Weekly · Fable", Math.max(40, b + 22), "left");
+      window.__labs.meter("Usage limits", "Fable", Math.max(40, b + 22), "left");
       window.__labs.meter("Context window", "Context", c, "used");
     }, [session, weekly, ctxUsed]);
     await shot(`seq/meters/${String(i).padStart(4, "0")}.png`);
@@ -316,10 +356,11 @@ async function main() {
   await page.waitForTimeout(2000);
   await page.getByText("Add rate limiting to the public API").first().click();
   await page.waitForTimeout(2500);
+  await expandUsage();
   await page.evaluate(() => { // the same calm demo values as the thread view, not the machine's live usage
     window.__labs.meter("Usage limits", "Session", 72, "left");
     window.__labs.meter("Usage limits", "Weekly", 41, "left");
-    window.__labs.meter("Usage limits", "Weekly · Fable", 88, "left");
+    window.__labs.meter("Usage limits", "Fable", 88, "left");
     window.__labs.meter("Context window", "Context", 34, "used");
   });
   await page.locator("[data-testid=composer-editor]").click();
@@ -370,7 +411,7 @@ async function main() {
   await mouseAway();
   await shot("stills/filter-cleared-dark.png");
 
-  // ---- thread states (dark): rows in each run state, so the rails and the Labs beacon show. Stock T3 has the
+  // ---- thread states (dark): rows in each run state, so the rails and the beacon show. Stock T3 has the
   // same pills, without the rails.
   await page.goto(URL + "/");
   await page.waitForTimeout(2500);
