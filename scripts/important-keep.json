@@ -587,11 +587,19 @@
   "seen": true,
   "keep": []
  },
+ "body:has(:is([aria-label^=\"Filter threads by project:\"],[aria-label^=\"Projects: \"])[aria-expanded=true]) > & [data-slot=combobox-positioner][data-side=bottom] > & [data-slot=combobox-popup]>label:has([data-slot=combobox-input])": {
+  "seen": true,
+  "keep": []
+ },
  "body:has(:is([aria-label^=\"Filter threads by project:\"],[aria-label^=\"Projects: \"])[aria-expanded=true]) > & [data-slot=combobox-positioner][data-side=bottom] > &>span": {
   "seen": true,
   "keep": []
  },
  "div:has(:is(a[aria-label=\"T3 Code home\"],[data-sidebar-brand]))>div:has(>[data-environment-identification=pill]),:is(a[aria-label=\"T3 Code home\"],[data-sidebar-brand])~div:has([aria-label=\"Go back\"]),[data-slot=sidebar] :is([aria-label=\"Go back\"],[aria-label=\"Go forward\"])": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(:is(a[aria-label=\"T3 Code home\"],[data-sidebar-brand]))>div:has(>[data-environment-identification=pill]),:is(a[aria-label=\"T3 Code home\"],[data-sidebar-brand])~div:has([aria-label=\"Go back\"]),[data-slot=sidebar] button:is([aria-label=\"Go back\"],[aria-label=\"Go forward\"])": {
   "seen": true,
   "keep": []
  },
@@ -612,6 +620,10 @@
   "keep": []
  },
  "div:has(>[data-model-picker-effort])+* > & :is(button,[data-slot=button])": {
+  "seen": true,
+  "keep": []
+ },
+ "div:has(>[data-model-picker-effort])+* > & [data-composer-permissions-trigger]": {
   "seen": true,
   "keep": []
  },
@@ -772,6 +784,14 @@
   "keep": []
  },
  "span.relative.flex.shrink-0>span.absolute.rounded-full.place-items-center > & svg": {
+  "seen": true,
+  "keep": []
+ },
+ "ul:has(>li[data-thread-item])": {
+  "seen": true,
+  "keep": []
+ },
+ "ul:has(>li[data-thread-item]) > &::before": {
   "seen": true,
   "keep": []
  }

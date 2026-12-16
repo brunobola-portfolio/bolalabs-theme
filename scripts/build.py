@@ -307,7 +307,7 @@ extra += (
     # capped before the side is chosen, so short windows do not flip it away from the chip
     "& [data-slot=combobox-popup]{max-height:min(23rem,calc(100dvh - 210px))!important}"
     f"{FP}{{&>span{{width:var(--anchor-width)!important;max-width:none!important;top:-40px}}"
-    "& [data-slot=combobox-popup]>:has([data-slot=combobox-input]){padding-top:5px!important}"
+    "& [data-slot=combobox-popup]>label:has([data-slot=combobox-input]){padding-top:5px!important}"
     "& [data-slot=combobox-input]{padding-right:64px!important}"
     "& [data-slot=combobox-popup]{contain:layout}& [data-slot=combobox-list] div{contain:none!important}"
     "& [data-slot=scroll-area-viewport]{mask-image:none!important}"
@@ -327,6 +327,15 @@ extra += (
 # Settle sits where the status shows: grey at rest, so it does not read as a lime state
 rep('[aria-label="Settle thread"]{color:var(--o)!important;font-weight:500!important;border-radius:6px!important;& svg{color:var(--o)!important;stroke:var(--o)!important}',
     '[aria-label="Settle thread"]{color:var(--mu)!important;font-weight:500!important;border-radius:6px!important;& svg{color:inherit!important;stroke:currentColor!important}')
+
+# Style work: a selector whose last part is bare (*, :has(), :not()) is tested against every element, and an ancestor
+# the browser cannot rule out quickly (a :has() or a sibling combinator) is walked for each of them. Traced with
+# Chrome's selector stats while pointing along the sidebar; each of these was among the costliest.
+rep("& *{flex-wrap:nowrap!important;white-space:nowrap}", "white-space:nowrap;")  # inherits; nothing in it wraps
+rep("& :has([data-composer-permissions-trigger]),& [data-composer-permissions-trigger]{", "& [data-composer-permissions-trigger]{")
+rep(":has(>li[data-thread-item]){display:flex", "ul:has(>li[data-thread-item]){display:flex")
+rep("[data-testid*=working-h]~:not(", "[data-testid*=working-h]~li:not(")
+rep('[data-slot=sidebar] :is([aria-label="Go back"],[aria-label="Go forward"])', '[data-slot=sidebar] button:is([aria-label="Go back"],[aria-label="Go forward"])')
 
 # Breadcrumb: the project crumb starts a new thread in that project; say so with a "+" on hover.
 extra += (

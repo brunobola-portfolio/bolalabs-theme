@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [0.12.6] - 2026-12-16
+
+### Performance
+- Pointing along the sidebar costs less style work: 144 ms now, 163 ms with 0.12.5 and 173 ms with 0.12.0 (one run on
+  the demo: 180 hovers over a 246-row list, median of 7; a second run gave 148, 161 and 199 ms). Chrome's selector
+  stats showed five selectors the browser tested against every element: a `& *` under the model picker footer, whose
+  `:has()` parent it walked for each ancestor, the "Recents" list, the rows after T3 Code's Working header, the
+  permissions button's wrapper and the project filter's search row. Each now names its element (`ul`, `li`, `label`,
+  `button`), or was dropped where T3 Code no longer needs it.
+- The CSS is 48,302 characters (0.12.0: 48,362).
+
 ## [0.12.5] - 2026-12-16
 
 ### Performance

@@ -106,7 +106,10 @@ called T3 Code Labs up to v0.9.0; T3's TRADEMARK.md forbids "T3 Code" in a proje
 
 `build.py` drops the `!important` flags that `scripts/important-keep.json` does not list. After adding or renaming rules,
 run `npm run audit` in `media/src` against the demo (about 10 minutes): a rule it has not seen keeps all its flags.
-`npm run perf` times the browser's style work against stock T3; run it after adding `:has()`.
+`npm run perf` times the browser's style work against stock T3; run it after adding `:has()`. A selector whose last part
+is bare (`*`, `:has()`, `:not()`) is tested against every element: give it an element or attribute, and never put `& *`
+under a parent the browser cannot rule out quickly (`:has()`, `+`, `~`). Chrome's selector stats (trace category
+`disabled-by-default-blink.debug`) name the costly ones.
 
 After a T3 Code update, run `npm run check` in `media/src` against the demo: it lists any selector above that no longer matches.
 The Usage → Limits bars show as `skip` until T3 is allowed to read agent usage. Do not allow it on the demo: it reads
