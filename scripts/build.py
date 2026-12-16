@@ -311,6 +311,7 @@ extra += (
     "& [data-slot=combobox-input]{padding-right:64px!important}"
     "& [data-slot=combobox-popup]{contain:layout}& [data-slot=combobox-list] div{contain:none!important}"
     "& [data-slot=scroll-area-viewport]{mask-image:none!important}"
+    "& [data-slot=combobox-item][aria-selected=true]{background:color-mix(in srgb,var(--o) 9%,transparent);color:var(--hi)}"
     f"{ALL}{{position:fixed!important;top:4px;right:4px;z-index:2;{PILL}&>div{{display:none}}&:is(:hover,[data-highlighted]){{{HOT}}}"
     f"&::after{{{CLEAR};{CLEAR}/\"All projects, clear filter\"}}}}}}}}"
     # the placement rules stop matching when it closes: do not let it jump back during the exit animation
@@ -350,11 +351,11 @@ DH = "div:has(>div>h1 [data-draft-project-trigger])"
 H1 = "h1:has([data-draft-project-trigger])"
 extra += (
     # the question on one line, the project under it as a pill switcher (dot, name, chevron); T3's "?" goes
-    f"{H1}{{flex-direction:column!important;gap:14px!important;"
+    f"{H1}{{flex-direction:column!important;gap:14px!important;font-weight:600!important;letter-spacing:-.025em;"
     "&>span:first-child>span:first-child{display:inline!important}&>span:first-child>span:last-child,"
     "&>span:last-child>span:last-child{display:none!important}"
     "&>span:last-child{font-size:15px!important;letter-spacing:0!important;max-width:min(520px,100%)}}"
-    "h1 [data-draft-project-trigger]{gap:8px;padding:6px 13px 6px 11px;border-radius:999px;text-decoration:none!important;"
+    "h1 [data-draft-project-trigger]{color:var(--ot)!important;gap:8px;padding:6px 13px 6px 11px;border-radius:999px;text-decoration:none!important;"
     "background:color-mix(in srgb,var(--o) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--o) 20%,transparent);"
     "transition:background .15s,box-shadow .15s;"
     "&::before{content:\"\";width:6px;height:6px;flex:none;border-radius:50%;background:currentColor;"
@@ -474,8 +475,6 @@ extra += (
     "background:radial-gradient(ellipse 34% 26% at 50% 40%,color-mix(in srgb,var(--o) 7%,transparent),transparent 70%),"
     "radial-gradient(circle,var(--dot) 1px,transparent 1.5px) 0 0/28px 28px;"
     "-webkit-mask:radial-gradient(ellipse 65% 60% at 50% 42%,#000 25%,transparent 80%)}"
-    "h1:has([data-draft-project-trigger]){font-weight:600!important;letter-spacing:-.025em}"
-    "h1 [data-draft-project-trigger]{color:var(--ot)!important}"
     # numbers line up
     ":is([aria-label$=\"% left\"],[aria-label$=\"% used\"],span.tabular-nums,[data-slot=badge]){font-variant-numeric:tabular-nums}"
     "::selection{background:color-mix(in srgb,var(--o) 30%,transparent)}"

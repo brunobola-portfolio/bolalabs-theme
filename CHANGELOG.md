@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+- The project filter list marks the project in use with a soft lime wash, as the model picker does, so the current
+  filter is visible while you search.
+- The new thread screen's heading rules are merged into one block each (two fewer rules, same look).
+
 ## [0.12.6] - 2026-12-16
 
 ### Performance
