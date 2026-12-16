@@ -645,6 +645,8 @@ t["name"] = "BolaLabs"
 c = re.sub(r"rgba\(127,127,127,(0?\.\d+)\)", lambda m: "#7f7f7f%02x" % round(float(m[1]) * 255), c)
 # Same colour, shorter: transparent -> #0000 (only the keyword, never a class name such as bg-transparent).
 c = re.sub(r"(?<![\w-])transparent(?![\w-])", "#0000", c)
+# Same colour, shorter: color-mix(in srgb,X N%,#0000) -> rgb(from X r g b/N%) (relative colour; not for currentColor).
+c = re.sub(r"color-mix\(in srgb,((?:var\([^()]*\)|#[0-9a-fA-F]+)) (\d+%),#0000\)", r"rgb(from \1 r g b/\2)", c)
 # Drop the !important flags the audit found unneeded (scripts/important.py). LABS_IMPORTANT=probe|verify keeps the full
 # CSS in the theme and writes the CSS to test against it to media/src/out for `npm run audit`.
 import os

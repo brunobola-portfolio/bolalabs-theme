@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.12.4] - 2026-12-16
+
+### Performance
+- The CSS is 351 characters shorter (49,102 to 48,751): a colour faded to transparent is written as a relative colour,
+  `rgb(from var(--o) r g b/24%)` in place of `color-mix(in srgb,var(--o) 24%,#0000)`. Same colours; needs Chromium 119
+  or later (T3 Code and Blabs ship a newer one).
+
 ## [0.12.3] - 2026-12-16
 
 ### Performance
