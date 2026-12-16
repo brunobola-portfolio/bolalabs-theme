@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.12.2] - 2026-12-16
+
+### Performance
+- Project folder hover: about 11% less style work than 0.12.0 while pointing along the folders (one run on the demo,
+  180 hovers over a 246-row list, median of 5: 187 ms with 0.12.0, 166 ms now). The row and icon ring switch at once
+  instead of fading, and the status label no longer uses `:has()`.
+
 ## [0.12.1] - 2026-12-16
 
 ### Changed

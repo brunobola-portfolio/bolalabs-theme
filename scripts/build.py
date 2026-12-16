@@ -162,14 +162,14 @@ extra += (
 # Sidebar project folders: bigger icons, count as a pill, stronger open folder, live "working" dot. Hover (or keyboard
 # focus) is the folder's inspect state: accent wash and monogram ring, the status dot spelled out, the hidden count kept
 # beside the "+" (room is reserved, so it never covers the name). The folder's threads are not tinted: a sibling rule
-# made each hover restyle the whole list (16 ms per hover with 250 rows).
+# made each hover restyle the whole list (16 ms per hover with 250 rows). No transitions here: they restyle every frame.
 F = "li[data-testid=sidebar-project-folder]>button[data-sidebar-row]"
 FL = "li[data-testid=sidebar-project-folder]"
 FW = 24  # room for the New button, right of the count
 extra += (
-    f"{F}{{height:34px!important;border-radius:9px!important;gap:10px!important;transition:background-color .12s;"
+    f"{F}{{height:34px!important;border-radius:9px!important;gap:10px!important;transition:none!important;"
     "&>:first-child{width:20px!important;height:20px!important;flex:0 0 20px!important;"
-    "border-radius:6px!important;overflow:hidden;transition:outline-color .12s;outline:1.5px solid transparent;outline-offset:1.5px;"
+    "border-radius:6px!important;overflow:hidden;outline-offset:1.5px;"
     "& :is(img,svg){width:100%!important;height:100%!important}}"
     "&[aria-expanded=true]>span.truncate{font-weight:600!important;color:var(--hi)!important}"
     "& .tabular-nums{display:inline-flex;align-items:center;justify-content:center;min-width:20px;"
@@ -183,11 +183,11 @@ extra += (
     f":is({FL}:hover,{FL}:has(:focus-visible))>button[data-sidebar-row]{{"
     "background:color-mix(in srgb,var(--o) 10%,transparent)!important;"
     "&>span.truncate{color:var(--hi)!important}"
-    "&>:first-child{outline-color:color-mix(in srgb,var(--o) 75%,transparent)}"
+    "&>:first-child{outline:1.5px solid color-mix(in srgb,var(--o) 75%,transparent)}"
     "&>svg:last-child{color:var(--ot)!important}"
     "&>span:last-of-type{min-width:0!important;margin-left:0!important;padding-right:" + str(FW) + "px}"
     "& .tabular-nums{visibility:visible!important;background:color-mix(in srgb,var(--o) 16%,transparent);color:var(--ot)!important}"
-    "&>span:has(>.sr-only){width:auto!important;height:auto!important;display:inline-flex;align-items:center;gap:4px;"
+    "&>:is(.bg-warning,.bg-error,.bg-success,.bg-info){width:auto!important;height:auto!important;display:inline-flex;align-items:center;gap:4px;"
     "margin-right:-3px;font-size:11.5px;font-weight:600;white-space:nowrap;animation:none;color:var(--fd);background:none!important;"
     "&::before{content:\"\";width:6px;height:6px;border-radius:50%;background:var(--fd)}&::after{content:var(--fl)}}}"
 )
