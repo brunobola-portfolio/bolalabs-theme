@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.12.3] - 2026-12-16
+
+### Performance
+- The CSS is 398 characters shorter (49,500 to 49,102): `transparent` is written as `#0000`, the same colour, and the
+  `!important` audit now also visits a folded project folder under the pointer. Nothing you see changes.
+
 ## [0.12.2] - 2026-12-16
 
 ### Performance

@@ -643,6 +643,8 @@ t["canvas"], t["accent"] = DARK["canvas"], DARK["accent"]
 t["name"] = "BolaLabs"
 # Same grey, shorter: rgba(127,127,127,.1) -> #7f7f7f1a. Keeps the CSS under T3's 50,000-character cap.
 c = re.sub(r"rgba\(127,127,127,(0?\.\d+)\)", lambda m: "#7f7f7f%02x" % round(float(m[1]) * 255), c)
+# Same colour, shorter: transparent -> #0000 (only the keyword, never a class name such as bg-transparent).
+c = re.sub(r"(?<![\w-])transparent(?![\w-])", "#0000", c)
 # Drop the !important flags the audit found unneeded (scripts/important.py). LABS_IMPORTANT=probe|verify keeps the full
 # CSS in the theme and writes the CSS to test against it to media/src/out for `npm run audit`.
 import os
