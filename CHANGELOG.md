@@ -6,6 +6,11 @@
 - The project filter list marks the project in use with a soft lime wash, as the model picker does, so the current
   filter is visible while you search.
 - The new thread screen's heading rules are merged into one block each (two fewer rules, same look).
+- The accent's tints snap to three steps (9% at rest, 14% on hover or chosen, 22% pressed), held once on `:root`.
+
+### Performance
+- The CSS is 48,067 characters, 235 fewer than 0.12.6 with the new filter mark included. On the demo workload
+  (`npm run perf`, 5 rounds) style recalculation took 303 ms against 318 ms for 0.12.6 (stock T3: 179 ms); one run.
 
 ## [0.12.6] - 2026-12-16
 
