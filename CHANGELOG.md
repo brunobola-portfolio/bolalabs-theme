@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.12.7] - 2026-12-16
+
 ### Changed
 - The project filter list marks the project in use with a soft lime wash, as the model picker does, so the current
   filter is visible while you search.
