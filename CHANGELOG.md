@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.12.5] - 2026-12-16
+
+### Performance
+- The CSS is now smaller than in 0.12.0, new project hover included: 48,352 characters (0.12.0: 48,362; 0.12.4:
+  48,751). The project folder rules sit under one selector, and the hover rules drop `!important` flags they never
+  needed (the audit cannot see `:hover`, so it kept them all).
+- Correction to 0.12.2: a longer run (7 rounds, three builds side by side) puts the folder hover within noise of 0.12.0
+  (209 ms for 0.12.0, 200 ms for 0.12.2, 203 ms now, for 180 hovers over 246 rows). The new hover shows more and costs
+  the same; the 11% measured then was partly noise.
+
 ## [0.12.4] - 2026-12-16
 
 ### Performance

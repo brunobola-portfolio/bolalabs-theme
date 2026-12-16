@@ -166,30 +166,40 @@ extra += (
 F = "li[data-testid=sidebar-project-folder]>button[data-sidebar-row]"
 FL = "li[data-testid=sidebar-project-folder]"
 FW = 24  # room for the New button, right of the count
+# One nested block under the folder's li, so its long selector is written once. The hover rules carry no !important:
+# they only beat T3's layered Tailwind classes, and the audit cannot see :hover (it would keep every flag).
 extra += (
-    f"{F}{{height:34px!important;border-radius:9px!important;gap:10px!important;transition:none!important;"
+    f"{FL}{{&>button[data-sidebar-row]{{height:34px!important;border-radius:9px!important;gap:10px!important;"
     "&>:first-child{width:20px!important;height:20px!important;flex:0 0 20px!important;"
     "border-radius:6px!important;overflow:hidden;outline-offset:1.5px;"
     "& :is(img,svg){width:100%!important;height:100%!important}}"
     "&[aria-expanded=true]>span.truncate{font-weight:600!important;color:var(--hi)!important}"
-    "& .tabular-nums{display:inline-flex;align-items:center;justify-content:center;min-width:20px;"
-    "height:18px;padding:0 6px;border-radius:999px;font-size:11px!important;font-weight:500;"
+    "& .tabular-nums{display:inline-block;min-width:20px;line-height:18px;text-align:center;"
+    "padding:0 6px;border-radius:9px;font-size:11px!important;font-weight:500;"
     "background:rgba(127,127,127,.13);color:var(--mc)!important}"
     "&>.bg-warning{--fd:var(--warn);--fl:\"needs you\"}&>.bg-error{--fd:var(--err);--fl:\"failed\"}"
     "&>.bg-success{--fd:var(--ok);--fl:\"done\"}"
-    "&>.bg-info{--fd:var(--ot);--fl:\"working\";animation:t3lp 1.6s ease-in-out infinite}}"
-    "@keyframes t3lp{50%{opacity:.6}}"
-    f"@media (prefers-reduced-motion:reduce){{{F}>.bg-info{{animation:none}}}}"
-    f":is({FL}:hover,{FL}:has(:focus-visible))>button[data-sidebar-row]{{"
-    "background:color-mix(in srgb,var(--o) 10%,transparent)!important;"
-    "&>span.truncate{color:var(--hi)!important}"
+    "&>.bg-info{--fd:var(--ot);--fl:\"working\";animation:t3lp 1.6s ease-in-out infinite;"
+    "@media (prefers-reduced-motion:reduce){animation:none}}}"
+    "&:is(:hover,:has(:focus-visible))>button[data-sidebar-row]{"
+    "background:color-mix(in srgb,var(--o) 10%,transparent);"
+    "&>span.truncate{color:var(--hi)}"
     "&>:first-child{outline:1.5px solid color-mix(in srgb,var(--o) 75%,transparent)}"
-    "&>svg:last-child{color:var(--ot)!important}"
-    "&>span:last-of-type{min-width:0!important;margin-left:0!important;padding-right:" + str(FW) + "px}"
-    "& .tabular-nums{visibility:visible!important;background:color-mix(in srgb,var(--o) 16%,transparent);color:var(--ot)!important}"
-    "&>:is(.bg-warning,.bg-error,.bg-success,.bg-info){width:auto!important;height:auto!important;display:inline-flex;align-items:center;gap:4px;"
-    "margin-right:-3px;font-size:11.5px;font-weight:600;white-space:nowrap;animation:none;color:var(--fd);background:none!important;"
+    "&>svg:last-child{color:var(--ot)}"
+    "&>span:last-of-type{min-width:0;margin-left:0;padding-right:" + str(FW) + "px}"
+    "& .tabular-nums{visibility:visible;background:color-mix(in srgb,var(--o) 16%,transparent);color:var(--ot)}"
+    "&>:is(.bg-warning,.bg-error,.bg-success,.bg-info){width:auto;height:auto;display:inline-flex;align-items:center;gap:4px;"
+    "margin-right:-3px;font-size:11.5px;font-weight:600;white-space:nowrap;animation:none;color:var(--fd);background:none;"
     "&::before{content:\"\";width:6px;height:6px;border-radius:50%;background:var(--fd)}&::after{content:var(--fl)}}}"
+    # the hover action is T3's one-click "New thread in <project>" (no picker; T3's tooltip names it): a compact accent
+    # "+" that fills in solid when pointed at, so the project's name keeps the room
+    '& button[aria-label^="New thread in "]{'
+    "width:20px!important;height:20px!important;min-width:0!important;min-height:0!important;padding:0!important;"
+    "border-radius:6px!important;"
+    "color:var(--ot)!important;background:color-mix(in srgb,var(--o) 18%,transparent)!important;"
+    "& svg{width:13px!important;height:13px!important;margin:0!important;stroke-width:2.2}"
+    "&:is(:hover,:focus-visible){background:var(--o);color:var(--on)}}}"
+    "@keyframes t3lp{50%{opacity:.6}}"
 )
 # Usage → Limits dialog: one card per limit, a bar per account. Each bar is a button whose label reads
 # "<account>: N% left, resets in …"; the fill keeps the account's colour, so the status rides on a ring instead.
@@ -323,17 +333,6 @@ extra += (
     'nav[aria-label="Thread breadcrumb"] button[aria-label^="New thread in "]{border-radius:6px;transition:background-color .12s;'
     '&::after{content:"+";display:none;margin-left:2px;font-weight:600;color:var(--o)}'
     '&:hover{background:rgba(127,127,127,.1);&::after{display:inline}}}'
-)
-
-# Project folders: the hover action is T3's one-click "New thread in <project>" (no picker; T3's tooltip names it). A
-# compact accent "+" that fills in solid when pointed at, so the project's name keeps the room.
-extra += (
-    f'{FL} button[aria-label^="New thread in "]{{'
-    "width:20px!important;height:20px!important;min-width:0!important;min-height:0!important;padding:0!important;"
-    "border-radius:6px!important;border-color:transparent!important;"
-    "color:var(--ot)!important;background:color-mix(in srgb,var(--o) 18%,transparent)!important;transition:background-color .1s,color .1s;"
-    "& svg{width:13px!important;height:13px!important;margin:0!important;stroke-width:2.2}"
-    "&:is(:hover,:focus-visible){background:var(--o)!important;color:var(--on)!important}}"
 )
 
 # New thread screen: the project name is a switcher (a pill on its own line), and "or start without a project" gets

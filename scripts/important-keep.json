@@ -707,6 +707,34 @@
   "seen": true,
   "keep": []
  },
+ "li[data-testid=sidebar-project-folder] > & button[aria-label^=\"New thread in \"]": {
+  "seen": true,
+  "keep": []
+ },
+ "li[data-testid=sidebar-project-folder] > & button[aria-label^=\"New thread in \"] > & svg": {
+  "seen": true,
+  "keep": []
+ },
+ "li[data-testid=sidebar-project-folder] > &>button[data-sidebar-row]": {
+  "seen": true,
+  "keep": []
+ },
+ "li[data-testid=sidebar-project-folder] > &>button[data-sidebar-row] > & .tabular-nums": {
+  "seen": true,
+  "keep": []
+ },
+ "li[data-testid=sidebar-project-folder] > &>button[data-sidebar-row] > &>:first-child": {
+  "seen": true,
+  "keep": []
+ },
+ "li[data-testid=sidebar-project-folder] > &>button[data-sidebar-row] > &>:first-child > & :is(img,svg)": {
+  "seen": true,
+  "keep": []
+ },
+ "li[data-testid=sidebar-project-folder] > &>button[data-sidebar-row] > &[aria-expanded=true]>span.truncate": {
+  "seen": true,
+  "keep": []
+ },
  "li[data-testid=sidebar-project-folder] button[aria-label^=\"New thread in \"]": {
   "seen": true,
   "keep": []
