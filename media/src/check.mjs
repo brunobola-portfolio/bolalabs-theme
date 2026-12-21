@@ -229,7 +229,11 @@ await page.locator('[aria-label="New thread"]').first().click();
 await page.waitForTimeout(900);
 await run("projectPicker");
 await page.keyboard.press("Escape");
-// Usage -> Limits
+// Usage -> Limits (from a clean page: a picker or dialog left open makes the sidebar inert)
+if (await page.locator('[role=dialog], [data-command-palette]').count()) {
+  await page.goto(URL + "/");
+  await page.waitForTimeout(2500);
+}
 await page.locator('[aria-label="Usage"]').first().click();
 await page.waitForTimeout(1500);
 await page.locator('[role=dialog][aria-label=Usage] [data-slot=toggle][title^="Limits"]').first().click().catch(() => {});
