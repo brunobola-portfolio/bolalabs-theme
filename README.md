@@ -8,9 +8,9 @@ A calm theme for [T3 Code](https://github.com/pingdotgg/t3code), with quiet surf
 
 [Português](README.pt.md)
 
-> **New name.** This theme was called T3 Code Labs up to v0.9.0. If you had it installed, install `bolalabs.json` and pick **BolaLabs** once in **Settings → Appearance**. Old download links still work for now.
-
 [![BolaLabs: watch the launch film](media/poster.png)](media/bolalabs-film.mp4)
+
+**Try it in 30 seconds:** download [`bolalabs.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json), then run `t3 theme set ./bolalabs.json`. Commands for PowerShell, cmd and macOS/Linux are in [Install](#install).
 
 BolaLabs gives T3 Code a navy and slate look, IBM Plex type, and a lime accent used sparingly. Colour is kept for what needs your attention: thread states, usage and context meters, and reasoning levels.
 
@@ -135,6 +135,7 @@ For cost per model, tokens and cache savings, open T3 Code's built-in usage page
 - On the desktop app, right-click menus are native OS menus, which themes cannot style. The menu icons show up when T3 Code runs in the browser. Everything else (sidebar, composer, model picker, meters, Usage page) looks the same on desktop and web.
 - Themes are CSS only, so Clear works through T3's own project picker: it opens right under the pointer and choosing happens on release. With a perfectly still mouse, or on touch, it takes a second click. The chip needs T3 Code in English; in other languages the filter keeps its icon.
 - The key hints show T3 Code's default shortcuts (Windows and Linux labels). If you remapped them, the hints do not know.
+- This theme was called T3 Code Labs up to v0.9.0. If you had it installed, install `bolalabs.json` and pick **BolaLabs** once in **Settings → Appearance**.
 - T3 Code styles can change between releases. The theme uses T3's stable selectors where it can; if something looks off after an update, [open an issue](https://github.com/brunobola-portfolio/bolalabs-theme/issues).
 
 ## Build from source

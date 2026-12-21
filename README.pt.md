@@ -8,9 +8,9 @@ Um tema calmo para o [T3 Code](https://github.com/pingdotgg/t3code), com superf�
 
 [English](README.md)
 
-> **Novo nome.** Este tema chamava-se T3 Code Labs até à v0.9.0. Se o tinhas instalado, instala o `bolalabs.json` e escolhe **BolaLabs** uma vez em **Settings → Appearance**. Os links de download antigos continuam a funcionar, por agora.
-
 [![BolaLabs: ver o filme de apresentação](media/poster.png)](media/bolalabs-film.mp4)
+
+**Experimenta em 30 segundos:** descarrega o [`bolalabs.json`](https://github.com/brunobola-portfolio/bolalabs-theme/releases/latest/download/bolalabs.json) e corre `t3 theme set ./bolalabs.json`. Os comandos para PowerShell, cmd e macOS/Linux estão em [Instalar](#instalar).
 
 O BolaLabs dá ao T3 Code um visual azul-noite e ardósia, a letra IBM Plex e um verde-lima usado com moderação. A cor fica para o que precisa da tua atenção: o estado das conversas, os indicadores de uso e de contexto e os níveis de raciocínio.
 
@@ -135,6 +135,7 @@ Para custos por modelo, tokens e poupança de cache, abre a página de uso do T3
 - Na app de desktop, os menus de clique direito são menus nativos do sistema e um tema não os consegue alterar. Os ícones aparecem quando o T3 Code corre no browser. Tudo o resto (barra lateral, caixa de texto, seletor de modelos, indicadores, página Usage) fica igual no desktop e na web.
 - Um tema é só CSS, por isso o Clear usa o seletor de projetos do próprio T3: abre debaixo do rato e a escolha faz-se ao largar. Com o rato totalmente parado, ou em ecrã tátil, precisa de um segundo clique. A etiqueta só aparece com o T3 Code em inglês; noutras línguas o filtro mantém o ícone.
 - As dicas de teclado mostram os atalhos predefinidos do T3 Code (com nomes de teclas de Windows e Linux). Se os mudaste, as dicas não sabem.
+- Este tema chamava-se T3 Code Labs até à v0.9.0. Se o tinhas instalado, instala o `bolalabs.json` e escolhe **BolaLabs** uma vez em **Settings → Appearance**.
 - O aspeto interno do T3 Code pode mudar entre versões. O tema usa os seletores estáveis do T3 sempre que possível; se algo ficar estranho depois de uma atualização, [abre uma issue](https://github.com/brunobola-portfolio/bolalabs-theme/issues).
 
 ## Gerar a partir do código
