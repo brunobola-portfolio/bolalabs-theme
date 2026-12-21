@@ -131,7 +131,7 @@ For cost per model, tokens and cache savings, open T3 Code's built-in usage page
 
 ## Requirements and notes
 
-- Needs a T3 Code build whose themes accept `css`. It was tested on Nightly `0.1.15-nightly.20261207`; older nightlies import the colours only.
+- Needs a T3 Code build whose themes accept `css`. Tested on stable `0.1.17` and Nightly `0.1.15-nightly.20261207`; older nightlies import the colours only.
 - On the desktop app, right-click menus are native OS menus, which themes cannot style. The menu icons show up when T3 Code runs in the browser. Everything else (sidebar, composer, model picker, meters, Usage page) looks the same on desktop and web.
 - Themes are CSS only, so Clear works through T3's own project picker: it opens right under the pointer and choosing happens on release. With a perfectly still mouse, or on touch, it takes a second click. The chip needs T3 Code in English; in other languages the filter keeps its icon.
 - The key hints show T3 Code's default shortcuts (Windows and Linux labels). If you remapped them, the hints do not know.

@@ -131,7 +131,7 @@ Para custos por modelo, tokens e poupança de cache, abre a página de uso do T3
 
 ## Requisitos e notas
 
-- Precisa de uma versão do T3 Code cujos temas aceitem `css`. Foi testado na Nightly `0.1.15-nightly.20261207`; nightlies mais antigas só importam as cores.
+- Precisa de uma versão do T3 Code cujos temas aceitem `css`. Testado na versão estável `0.1.17` e na Nightly `0.1.15-nightly.20261207`; nightlies mais antigas só importam as cores.
 - Na app de desktop, os menus de clique direito são menus nativos do sistema e um tema não os consegue alterar. Os ícones aparecem quando o T3 Code corre no browser. Tudo o resto (barra lateral, caixa de texto, seletor de modelos, indicadores, página Usage) fica igual no desktop e na web.
 - Um tema é só CSS, por isso o Clear usa o seletor de projetos do próprio T3: abre debaixo do rato e a escolha faz-se ao largar. Com o rato totalmente parado, ou em ecrã tátil, precisa de um segundo clique. A etiqueta só aparece com o T3 Code em inglês; noutras línguas o filtro mantém o ícone.
 - As dicas de teclado mostram os atalhos predefinidos do T3 Code (com nomes de teclas de Windows e Linux). Se os mudaste, as dicas não sabem.
